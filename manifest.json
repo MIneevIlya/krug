@@ -1,0 +1,1 @@
+{"name": "Квинтовый круг", "short_name": "Круг", "start_url": "./", "display": "standalone", "background_color": "#17222e", "theme_color": "#17222e", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
