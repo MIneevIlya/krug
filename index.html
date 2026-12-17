@@ -116,7 +116,7 @@ const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
 if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=pb.hidden=!bass;pa.hidden=bass;ba.setAttribute('aria-pressed',!bass);bb.setAttribute('aria-pressed',bass);
 f.innerHTML=bass?neck(a):sax(a);
-t.textContent=key+', '+M[mode][0].toLowerCase();
+t.textContent=key+' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+'), '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
 document.querySelectorAll('#c g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11].includes(mode)));
 s.value=mode}
