@@ -33,6 +33,8 @@ nav button{font-size:13px;padding:10px 2px}#me{text-align:center}#bpm{font:600 8
 .vol{display:block}.vol input{width:100%;accent-color:var(--brass)}
 #kbd{overflow-x:auto;padding-bottom:12px}#kbd>div{position:relative;height:160px}#kbd button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #kbd .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}#kbd .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}#kbd button.on{color:#17222e}#kbd button.root{border:3px solid #17222e;font-weight:700}#kbd button.down{filter:brightness(.75)}#kbd .wh:not(.on).down,#kbd .bk:not(.on).down{background:#c3b1e1;color:#17222e}
+*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}#kbd button{touch-action:pan-x}
 </style></head><body><main>
 <nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bm">Метроном</button></nav><div id="circle">
 <div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
@@ -144,10 +146,11 @@ function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.s
 async function start(){if(ac||busy)return;busy=true;
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+if(off){stream.getTracks().forEach(t=>t.stop());busy=false;return}
 ac=new AudioContext();ac.stream=stream;await ac.resume();an=ac.createAnalyser();an.fftSize=8192;ac.createMediaStreamSource(stream).connect(an);
 timer=setInterval(tick,100);info.textContent='играй'}catch(e){info.textContent='нет микрофона'}busy=false}
 go.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
-document.addEventListener('click',e=>{if(!off&&!go.contains(e.target))start()},true);
+document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function tab(t){me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
@@ -160,7 +163,7 @@ o.frequency.value=i?880:1320;g.gain.setValueAtTime(i?0.5:0.9,next);g.gain.expone
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
 next+=60/tempo.value;beat=(beat+1)%beats()}}
 play.onclick=async()=>{if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup();return}
-if(navigator.audioSession&&!ac)navigator.audioSession.type='playback';
+loud();
 if(!mc){mc=new AudioContext();master=mc.createGain();master.connect(mc.destination)}master.gain.value=(vol.value/100)**2*1.5;await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
 vol.oninput=()=>{if(master)master.gain.value=(vol.value/100)**2*1.5};
 tempo.oninput=()=>bpm.textContent=tempo.value;sig.onchange=setup;setup();
@@ -170,12 +173,14 @@ let wx=0,kb='';for(let w=58;w<=90;w++){const n=SN[w%12],black=n.length>1,label=n
 kb+=`<button class="${black?'bk':'wh'}" data-k="${w}" style="left:${black?wx-14:wx}px" aria-label="${label}"><span>${black?n:label}</span></button>`;if(!black)wx+=44}
 kbd.innerHTML=`<div style="width:${wx}px">${kb}</div>`;
 let ring=[];
+function loud(){off=true;const had=!!ac||busy;if(ac)stop();if(navigator.audioSession)navigator.audioSession.type='playback';
+if(had){if(kc){kc.close();kc=null;ring=[];voice=null}if(mc&&!mt){mc.close();mc=null}}}
 function fade({g,os},tau){const t=kc.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,tau);os.forEach(o=>o.stop(t+tau*6))}
 function hush(){if(!voice)return;voice.b.classList.remove('down');
 if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shift(),0.05)}else fade(voice,0.05);voice=null}
 ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
-kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;hush();kc=kc||new AudioContext();kc.resume();
-const hz=440*2**((+b.dataset.k-9-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.22:0.35,t+0.02);g.connect(kc.destination);
+kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;loud();hush();kc=kc||new AudioContext();kc.resume();
+const hz=440*2**((+b.dataset.k-9-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
 const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
 voice={g,os,b};b.classList.add('down')};
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,hush));
