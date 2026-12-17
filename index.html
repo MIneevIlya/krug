@@ -23,23 +23,20 @@ nav{display:flex;gap:8px;margin-bottom:12px}button{flex:1;font:inherit;padding:1
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo>div{background:var(--card);border-radius:8px}#alt{font:600 72px/1.7 Georgia,serif}#note{font-size:72px!important}
 nav button{font-size:13px;padding:10px 2px}#me{text-align:center}#bpm{font:600 80px/1.2 Georgia,serif}#tempo{width:100%;margin:16px 0;accent-color:var(--brass)}
 #dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0}#dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}#dots i.on{background:var(--brass)}#play{width:100%}
-:root[data-c=lav]{--brass:#c3b1e1!important;--other:#f5e3a6;--on:#17222e!important}
-:root[data-c=mint]{--brass:#a8d8c0!important;--other:#f3c6d3;--on:#17222e!important}
-:root[data-c=sky]{--brass:#a9cbe8!important;--other:#f8d3b5;--on:#17222e!important}
-:root[data-c=rose]{--brass:#eebbc8!important;--other:#bfe3d0;--on:#17222e!important}
-#th{margin-bottom:8px}
+:root,:root[data-c]{--brass:#c3b1e1!important;--other:#f5e3a6;--on:#17222e!important}
 
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.row button{flex:0 0 auto;min-width:52px;color:#17222e}.row button.tonic{font-weight:700;border:2px solid var(--ink)}.row button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 .vars{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}.vars figure{margin:0;background:var(--card);border-radius:8px;padding:6px;width:140px;text-align:center;font-size:13px}.vars svg{display:block;width:100%}
+.wrap{position:relative;max-width:400px;margin:auto}#go{position:absolute;left:31.5%;top:31.5%;width:37%;height:37%;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+#go #note{font:600 34px Georgia,serif!important}#go #scale{display:block;position:relative;width:70%;height:16px}#go #scale i{height:16px}#go #needle{height:14px}#go small{font-size:12px}#go.ok{background:#bfe3d0;color:#17222e}
+.vars{align-items:flex-start}.vars figure.staff{width:110px}
 </style></head><body><main>
-<select id="th" aria-label="Цвет оформления"><option value="lav">Лавандовая тема</option><option value="mint">Мятная тема</option><option value="sky">Голубая тема</option><option value="rose">Розовая тема</option></select><nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bt">Тюнер</button><button id="bm">Метроном</button></nav><div id="circle">
-<svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg>
+<nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bm">Метроном</button></nav><div id="circle">
+<div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
 <select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div>
-<p id="pa">Нажми на ноту в звукоряде. Цвет означает октаву, рамка тонику. Цифры октав даны по настоящему звучанию. Аппликатуры взяты из твоей таблицы для альта.</p><p id="pb">Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–12 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
-</div><section id="tu" hidden><button id="go">Включить микрофон</button>
-<div class="duo"><div><p>Концертный строй</p><div id="note" aria-live="polite">–</div></div><div><p>Альт-саксофон</p><div id="alt">–</div></div></div>
-<div id="scale"><i></i><b id="needle"></b></div><p id="info">Сыграй одну ноту.</p></section><section id="me" hidden><div id="bpm"></div><p>ударов в минуту</p>
+<p id="pa">Вкладка в саксофонном строе: C здесь это твоя C на альте (звучит как E♭). Нажми на ноту, цвет означает октаву. Тюнер в центре круга: коснись, чтобы включить или выключить.</p><p id="pb">Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
+</div><section id="me" hidden><div id="bpm"></div><p>ударов в минуту</p>
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
 <select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select>
 <div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section></main><script>
@@ -71,9 +68,9 @@ re('g',75,88,30,9);re('s',91,99,16,10);re('n',74,99,16,10);re('v',75,111,30,9);
 re('E',15,105,10,17);re('C',15,123,10,17);re('T',15,141,10,17);re('H',34,128,9,25);
 el('X',36,171,11,4);el('e',48,190,14,5);el('c',48,200,14,5);
 return s+'</svg>'}
-let sel=null;
+let sel=null,alts=false;
 function staff(midi,name,title){const L7='CDEFGAB',d=name.includes('#')?name.length-1:-(name.length-1),oct=Math.floor((midi-d)/12)-1,pos=oct*7+L7.indexOf(name[0]),Y=p=>100-(p-30)*5;
-let s=`<figure><figcaption>${title}: <b>${name}${oct}</b></figcaption><svg viewBox="0 0 150 160" role="img" aria-label="${name}${oct} на нотном стане">`;
+let s=`<figure class="staff"><figcaption>${title}: <b>${name}${oct}</b></figcaption><svg viewBox="0 0 150 160" role="img" aria-label="${name}${oct} на нотном стане">`;
 const ln=(x1,x2,y)=>s+=`<path d="M${x1} ${y}H${x2}" style="stroke:var(--ink);stroke-width:1"/>`;
 for(let p=30;p<=38;p+=2)ln(5,145,Y(p));
 for(let p=28;p>=pos;p-=2)ln(84,112,Y(p));for(let p=40;p<=pos;p+=2)ln(84,112,Y(p));
@@ -81,27 +78,27 @@ s+=`<text x="24" y="98" font-size="52">𝄞</text><ellipse cx="98" cy="${Y(pos)}
 if(d)s+=`<text x="78" y="${Y(pos)+5}" font-size="17">${(d>0?'♯':'♭').repeat(Math.abs(d))}</text>`;
 return s+'</svg></figure>'}
 const COL=['#f5e3a6','#f3c6d3','#a9cbe8','#a8d8c0','#c3b1e1','#f8d3b5'];
-function sax(a){const list=[];for(let w=58;w<=90;w++){const q=a.slice(0,-1).find(n=>(pc(key)+n.st)%12==(w+3)%12);if(!q)continue;
-const d=q.name.includes('#')?q.name.length-1:-(q.name.length-1);list.push({w,q,oct:Math.floor((w-9-d)/12)-1})}
+function sax(a){const list=[];for(let w=58;w<=90;w++){const q=a.slice(0,-1).find(n=>(pc(key)+n.st)%12==w%12);if(!q)continue;
+const d=q.name.includes('#')?q.name.length-1:-(q.name.length-1);list.push({w,q,oct:Math.floor((w-d)/12)-1})}
 const cur=list.find(x=>x.w==sel)||list.find(x=>x.q.st==0)||list[0];sel=cur.w;
-const written=SN[cur.w%12];
 return '<div class="row">'+list.map(x=>`<button data-w="${x.w}" aria-pressed="${x.w==sel}" class="${x.q.st?'':'tonic'}" style="background:${COL[x.oct%6]}">${x.q.name}${x.oct}</button>`).join('')+'</div>'+
-'<div class="vars">'+T[cur.w].split(' ').map((c,i)=>`<figure>${keys(c)}<figcaption>${i?'запасная':'основная'}${WHY[cur.w+','+i]?', '+WHY[cur.w+','+i]:''}${cur.w==90?', альтиссимо':''}</figcaption></figure>`).join('')+'</div>'+
-'<div class="vars">'+staff(cur.w-9,cur.q.name,'Концертная нота')+staff(cur.w,written,'В саксофонных нотах')+'</div>'}
+(T[cur.w].includes(' ')?`<label><input type="checkbox" id="al"${alts?' checked':''}> Запасные аппликатуры</label>`:'')+
+'<div class="vars">'+T[cur.w].split(' ').slice(0,alts?9:1).map((c,i)=>`<figure>${keys(c)}<figcaption>${i?'запасная':'основная'}${WHY[cur.w+','+i]?', '+WHY[cur.w+','+i]:''}${cur.w==90?', альтиссимо':''}</figcaption></figure>`).join('')+staff(cur.w,cur.q.name,'Ноты')+'</div>'}
 function neck(a){
 const r=(pc(key)+8)%12||12,off=[dd.checked?-2:0,5,10,15],box=new Set();
-const up=r+3+(dd.checked?2:0)>12?1:0,base=r-5*up;
+const up=r+3+(dd.checked?2:0)>14?1:0,base=r-5*up;
 a.forEach((x,i)=>{const st=i==a.length-1?12:x.st;let z=0;while(z<2&&st-5*z>3)z++;const s=z+up;box.add(s+','+(base+st-5*z+(s==0&&dd.checked?2:0)))});
 const X=i=>70+i*60,Y=k=>40+k*34;
-let v=`<svg viewBox="0 0 290 ${Y(13)+8}" role="img" aria-label="Гриф, 12 ладов">`;
+let v=`<svg viewBox="0 0 290 ${Y(15)+8}" role="img" aria-label="Гриф, 14 ладов">`;
 const line=(x1,y1,x2,y2,w)=>v+=`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:var(--dim);stroke-width:${w}"/>`;
-[...(dd.checked?'DADG':'EADG')].forEach((n,i)=>{v+=`<text x="${X(i)}" y="22" font-size="15">${n}</text>`;line(X(i),Y(1)-6,X(i),Y(13)-6,1.5)});
-for(let k=0;k<=12;k++){line(70,Y(k+1)-6,250,Y(k+1)-6,k?1:6);v+=`<text x="28" y="${Y(k)+16}" font-size="13">${k}</text>`;
+[...(dd.checked?'DADG':'EADG')].forEach((n,i)=>{v+=`<text x="${X(i)}" y="22" font-size="15">${n}</text>`;line(X(i),Y(1)-6,X(i),Y(15)-6,1.5)});
+for(let k=0;k<=14;k++){line(70,Y(k+1)-6,250,Y(k+1)-6,k?1:6);v+=`<text x="28" y="${Y(k)+16}" font-size="13">${k}</text>`;
 off.forEach((o,s)=>{const q=a.slice(0,-1).find(n=>(pc(key)+n.st)%12==(4+o+k+24)%12);if(!q)return;
 const x=X(s),y=Y(k)+11,st=`style="fill:var(${box.has(s+','+k)?'--brass':'--other'});stroke:var(--ink);stroke-width:1"`;
 v+=q.st==0?`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="3" ${st}/>`:`<circle cx="${x}" cy="${y}" r="13.5" ${st}/>`;
 if(nm.checked)v+=`<text x="${x}" y="${y+4}" font-size="12" style="fill:#17222e">${q.name}</text>`})}
 return v+'</svg>'}
+f.onchange=e=>{if(e.target.id=='al'){alts=e.target.checked;draw()}};
 f.onclick=e=>{const b=e.target.closest('button[data-w]');if(b){sel=+b.dataset.w;draw()}};
 function draw(){
 let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[key]}}
@@ -132,15 +129,19 @@ function tick(){const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
-note.textContent=SN[n%12];alt.textContent=SN[(n+9)%12];needle.style.left=(50+c)+'%';tu.classList.toggle('ok',Math.abs(c)<=5);
-info.textContent=(Math.abs(c)<=5?'Строит':c<0?'Ниже, подтяни вверх':'Выше, опусти')+' ('+(c>0?'+':'')+c+' центов, '+hz.toFixed(1)+' Гц)'}
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.close();ac=null}go.textContent='Включить микрофон'}
-go.onclick=async()=>{if(ac)return stop();if(navigator.audioSession)navigator.audioSession.type='play-and-record';
-try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+const w=bass?n:n+9;note.textContent=SN[w%12]+(Math.floor(w/12)-1);needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
+info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c}
+let off=false,busy=false;
+function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.close();ac=null}note.textContent='♪';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok')}
+async function start(){if(ac||busy)return;busy=true;
+try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
+const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
 ac=new AudioContext();ac.stream=stream;await ac.resume();an=ac.createAnalyser();an.fftSize=8192;ac.createMediaStreamSource(stream).connect(an);
-timer=setInterval(tick,100);go.textContent='Выключить микрофон'}catch(e){info.textContent='Нет доступа к микрофону. Разреши его в настройках и попробуй ещё раз.'}};
-function tab(t){tu.hidden=t!=1;me.hidden=t!=2;circle.hidden=!!t;bt.setAttribute('aria-pressed',t==1);bm.setAttribute('aria-pressed',t==2);if(t!=1)stop()}
-bt.onclick=()=>{tab(1);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false)};
+timer=setInterval(tick,100);info.textContent='играй'}catch(e){info.textContent='нет микрофона'}busy=false}
+go.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
+document.addEventListener('click',e=>{if(!off&&!go.contains(e.target))start()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function tab(t){me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
 let mc,mt,next=0,beat=0;
@@ -155,8 +156,5 @@ if(navigator.audioSession&&!ac)navigator.audioSession.type='playback';
 mc=mc||new AudioContext();await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
 tempo.oninput=()=>bpm.textContent=tempo.value;sig.onchange=setup;setup();
 bm.onclick=()=>{tab(2);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false)};
-const paint=c=>{document.documentElement.dataset.c=c;th.value=c};
-let saved='lav';try{saved=localStorage.getItem('color')||'lav'}catch(e){}paint(saved);
-th.onchange=()=>{paint(th.value);try{localStorage.setItem('color',th.value)}catch(e){}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
