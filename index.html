@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}
 main{max-width:760px;margin:auto}h1{font:600 1.5rem/1.2 Georgia,serif;margin:0 0 8px}h2{font:600 1.25rem Georgia,serif;margin:16px 0 4px}
 :is(#c,#c2){display:block;width:100%;max-width:400px;margin:auto}
-:is(#c,#c2) g{cursor:pointer}:is(#c,#c2) circle{fill:var(--card);stroke:var(--line)}:is(#c,#c2) .m circle{fill:var(--min)}:is(#c,#c2) g.sel circle{fill:var(--brass)}:is(#c,#c2) g.sel text{fill:var(--on)}:is(#c,#c2) g:focus-visible circle{stroke:var(--ink);stroke-width:3}
+:is(#c,#c2) g{cursor:pointer}:is(#c,#c2) path{fill:var(--card);stroke:var(--line)}:is(#c,#c2) .m path{fill:var(--min)}:is(#c,#c2) g.sel path{fill:var(--brass)}:is(#c,#c2) g.sel text{fill:var(--on)}:is(#c,#c2) g:focus-visible path{stroke:var(--ink);stroke-width:3}
 text{fill:var(--ink);text-anchor:middle;font-family:system-ui,sans-serif}
 select{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 
@@ -36,18 +36,25 @@ nav button{font-size:13px;padding:10px 2px}#me{text-align:center}#bpm{font:600 8
 *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 button{touch-action:manipulation}:is(#kbd,#kb2) button{touch-action:pan-x}
 #c2{display:block;width:100%;max-width:400px;margin:auto}:is(#kbd,#kb2){overflow-x:auto}#types button,#dia button{flex:0 0 auto;font-size:14px}
+.cols{display:grid;grid-template-columns:1.25fr 1.15fr .8fr;gap:6px;align-items:start}.cols b{display:block;font-size:13px;margin-bottom:4px}.cols button{display:block;width:100%;margin-bottom:3px;padding:7px 2px;font-size:13px}.cols button:disabled{opacity:.35;text-decoration:line-through}#no{font-size:13px}
+#go{left:26.5%!important;top:26.5%!important;width:47%!important;height:47%!important}#conc{font-size:15px;min-height:18px}#tapb{width:100%;padding:24px;margin-bottom:8px}
+:is(#c,#c2) path{stroke:var(--ink)!important;stroke-width:1}:is(#c,#c2) g:focus{outline:none}:is(#c,#c2) g:focus-visible path{stroke-width:3}
+#s{margin-top:15px}
 </style></head><body><main>
 <nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bc">Аккорды</button><button id="bm">Метроном</button></nav><div id="circle">
-<div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
+<div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
 <select id="s" aria-label="Лад"></select>
-<h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><div id="pn"><h2>Клавиши</h2><p>Саксофонный строй: удерживай клавишу C, и прозвучит твоя C на альте.</p><label><input type="checkbox" id="ped"> Педаль</label><div id="kbd"></div></div>
-<p id="pa">Вкладка в саксофонном строе: C здесь это твоя C на альте (звучит как E♭). Нажми на ноту, цвет означает октаву. Тюнер в центре круга: коснись, чтобы включить или выключить.</p><p id="pb">Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
+<h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><div id="pn"><h2>Клавиши</h2><p><span id="khint">Саксофонный строй: удерживай клавишу C, и прозвучит твоя C на альте.</span></p><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="kbd"></div></div>
+<p id="pa">Вкладка в саксофонном строе: C здесь это твоя C на альте (звучит как E♭). Нажми на ноту, цвет означает октаву. Тюнер в центре круга: коснись, чтобы включить или выключить.</p><p id="pb">Нажми на ноту на грифе, чтобы услышать её. Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
 </div><section id="me" hidden><div id="bpm"></div><p>ударов в минуту</p>
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
 <select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select>
-<label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section><section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Квинтовый круг для аккордов"></svg>
-<p>Выбери тональность в круге или ноту на клавишах. Строй концертный.</p><div id="dia" class="row"></div><div id="kb2" class="kb"></div>
-<h2 id="cname" aria-live="polite"></h2><p id="chow"></p><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div><div id="types" class="row"></div></section></main><script>
+<label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="tapb">Tap (настучи темп)</button> <button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section><section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Выбор основной ноты"></svg>
+<p>Нажми ноту в круге (или клавишу): от неё строится аккорд. Строй концертный.</p>
+<h2 id="cname" aria-live="polite"></h2><p id="chow"></p>
+<div class="cols"><div><b>Тип</b><div id="types"></div></div><div><b>Добавочные</b><div id="adds"></div></div><div><b>Бас</b><div id="bassn"></div></div></div>
+<p id="no"></p><div id="kb2" class="kb"></div><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div>
+<h2 id="dh"></h2><p>Это аккорды, построенные только из нот выбранной гаммы, на каждой её ступени по порядку (римская цифра это номер ступени). Они хорошо звучат вместе, из них собирают песни, например I – V – vi – IV.</p><div id="dia" class="row"></div></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
 const maj=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'],mn=['A','E','B','F#','C#','G#','Eb','Bb','F','C','G','D'];
 const M=[
@@ -104,17 +111,28 @@ const line=(x1,y1,x2,y2,w)=>v+=`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke
 for(let k=0;k<=14;k++){line(70,Y(k+1)-6,250,Y(k+1)-6,k?1:6);v+=`<text x="28" y="${Y(k)+16}" font-size="13">${k}</text>`;
 off.forEach((o,s)=>{const q=a.slice(0,-1).find(n=>(pc(key)+n.st)%12==(4+o+k+24)%12);if(!q)return;
 const x=X(s),y=Y(k)+11,st=`style="fill:var(${box.has(s+','+k)?'--brass':'--other'});stroke:var(--ink);stroke-width:1"`;
+v+=`<g data-m="${[28,33,38,43][s]+(s==0&&dd.checked?-2:0)+k}" style="cursor:pointer" role="button" aria-label="${q.name}">`;
 v+=q.st==0?`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="3" ${st}/>`:`<circle cx="${x}" cy="${y}" r="13.5" ${st}/>`;
-if(nm.checked)v+=`<text x="${x}" y="${y+4}" font-size="12" style="fill:#17222e">${q.name}</text>`})}
+if(nm.checked)v+=`<text x="${x}" y="${y+4}" font-size="12" style="fill:#17222e">${q.name}</text>`;v+='</g>'})}
 return v+'</svg>'}
+let bctx;const bbuf={};
+function pluck(m){loud();bctx=bctx||new AudioContext();bctx.resume();const sr=bctx.sampleRate;
+if(!bbuf[m]){const N=Math.round(sr/(440*2**((m-69)/12))),len=sr*2,b=bctx.createBuffer(1,len,sr),d=b.getChannelData(0);let last=0;
+for(let i=0;i<N;i++){last=0.5*last+0.5*(Math.random()*2-1);d[i]=last}
+for(let i=N;i<len;i++)d[i]=0.498*(d[i-N]+d[i-N+1]);
+let peak=0;for(let i=0;i<len;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]*=0.9/(peak||1)*Math.min(1,(len-i)/(sr*0.1));bbuf[m]=b}
+const src=bctx.createBufferSource();src.buffer=bbuf[m];src.connect(bctx.destination);src.start()}
+f.addEventListener('click',e=>{const g=e.target.closest('g[data-m]');if(g)pluck(+g.dataset.m)});
 f.onchange=e=>{if(e.target.id=='al'){alts=e.target.checked;draw()}};
 f.onclick=e=>{const b=e.target.closest('button[data-w]');if(b){sel=+b.dataset.w;draw()}};
 function draw(){
 let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[key]}}
 const start=60+(pc(key)+9)%12;
 a.push({...a[0],st:12});
-f.className=bass?'bass':'sax';pn.hidden=bass;
-kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=spell(key).find(n=>(pc(key)+n.st)%12==w%12);
+f.className=bass?'bass':'sax';pn.hidden=bass;if(bass)conc.textContent='';
+let kk=key;if(kcon.checked){const li=('CDEFGAB'.indexOf(key[0])+2)%7;let d=(pc(key)+3-P[li]+24)%12;if(d>6)d-=12;kk='CDEFGAB'[li]+acc(d);if(E[kk]&&cost(spell(E[kk]))<cost(spell(kk)))kk=E[kk]}
+const ks=spell(kk);khint.textContent=kcon.checked?'Концертный строй: клавиши звучат как на пианино. Подсвечены те же по звучанию ноты: '+kk+', '+M[mode][0].toLowerCase()+'.':'Саксофонный строй: удерживай клавишу C, и прозвучит твоя C на альте.';
+kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=ks.find(n=>(pc(kk)+n.st)%12==w%12);
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
 const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
@@ -122,11 +140,14 @@ if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%
 f.innerHTML=bass?neck(a):sax(a);
 t.textContent=key+' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+'), '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
-document.querySelectorAll(':is(#c,#c2) g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11].includes(mode)));
+document.querySelectorAll('#c g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11].includes(mode)));
 s.value=mode}
 const c=document.getElementById('c');
-[[maj,148,27,0],[mn,94,22,1]].forEach(([arr,R,r,m])=>arr.forEach((k,i)=>{const an=i*Math.PI/6-Math.PI/2,x=180+R*Math.cos(an),y=180+R*Math.sin(an);
-c.insertAdjacentHTML('beforeend',`<g class="${m?'m':''}" data-k="${k}" data-m="${m}" tabindex="0" role="button" aria-label="${k} ${m?'минор':'мажор'}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+5}" font-size="${m?14:18}">${k.replace('b','♭').replace('#','♯')}${m?'m':''}</text></g>`)}));
+const pt=(r,a)=>(180+r*Math.cos(a)).toFixed(2)+' '+(180+r*Math.sin(a)).toFixed(2);
+const lab=k=>k.replace(/^([A-G])b/,'$1<tspan dy="-6" font-size="70%">♭</tspan><tspan dy="6">​</tspan>').replace('#','♯');
+const ALT={Db:'C♯','F#':'F♯',B:'C♭'};
+[[maj,132,178,0],[mn,88,132,1]].forEach(([arr,r1,r2,m])=>arr.forEach((k,i)=>{const a=i*Math.PI/6-Math.PI/2,a1=a-Math.PI/12,a2=a+Math.PI/12,R=(r1+r2)/2,x=180+R*Math.cos(a),y=180+R*Math.sin(a),alt=m?null:ALT[k],shown=!m&&k=='F#'?'Gb':k;
+c.insertAdjacentHTML('beforeend',`<g class="${m?'m':''}" data-k="${k}" data-m="${m}" tabindex="0" role="button" aria-label="${k} ${m?'минор':'мажор'}"><path d="M${pt(r2,a1)}A${r2} ${r2} 0 0 1 ${pt(r2,a2)}L${pt(r1,a2)}A${r1} ${r1} 0 0 0 ${pt(r1,a1)}Z"/><text x="${x}" y="${y+(m?5:alt?2:8)}" font-size="${m?14:22}">${lab(shown)}${m?'m':''}</text>${alt?`<text x="${x}" y="${y+16}" font-size="11">${alt}</text>`:''}</g>`)}));
 c.querySelectorAll('g').forEach(g=>{g.onclick=()=>{key=g.dataset.k;mode=+g.dataset.m;draw()};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}});
 s.innerHTML=M.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
 s.onchange=()=>{mode=+s.value;draw()};
@@ -143,10 +164,10 @@ function tick(){const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
-const w=bass?n:n+9;note.textContent=SN[w%12]+(Math.floor(w/12)-1);needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
+const w=bass?n:n+9;note.textContent=SN[w%12]+(Math.floor(w/12)-1);conc.textContent=bass?'':'конц. '+SN[n%12]+(Math.floor(n/12)-1);needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
 info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c}
 let off=false,busy=false;
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.close();ac=null}note.textContent='♪';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok')}
+function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.close();ac=null}note.textContent='♪';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok')}
 async function start(){if(ac||busy)return;busy=true;
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
@@ -170,6 +191,9 @@ play.onclick=async()=>{if(mt){clearInterval(mt);mt=null;play.textContent='Ста
 loud();
 if(!mc){mc=new AudioContext();master=mc.createGain();master.connect(mc.destination)}master.gain.value=(vol.value/100)**2*1.5;await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
 vol.oninput=()=>{if(master)master.gain.value=(vol.value/100)**2*1.5};
+let taps=[];
+tapb.onpointerdown=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>6)taps.shift();
+if(taps.length>1){tempo.value=Math.round(60000*(taps.length-1)/(t-taps[0]));bpm.textContent=tempo.value}};
 tempo.oninput=()=>bpm.textContent=tempo.value;sig.onchange=setup;setup();
 bm.onclick=()=>{tab(2);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false)};
 let kc,voice;
@@ -178,49 +202,84 @@ kb+=`<button class="${black?'bk':'wh'}" data-k="${w}" style="left:${black?wx-14:
 kbd.innerHTML=`<div style="width:${wx}px">${kb}</div>`;
 let ring=[];
 function loud(){off=true;const had=!!ac||busy;if(ac)stop();if(navigator.audioSession)navigator.audioSession.type='playback';
-if(had){if(kc){kc.close();kc=null;ring=[];voice=null}if(mc&&!mt){mc.close();mc=null}}}
+if(had){if(bctx){bctx.close();bctx=null}if(kc){kc.close();kc=null;ring=[];voice=null}if(mc&&!mt){mc.close();mc=null}}}
 function fade({g,os},tau){const t=kc.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,tau);os.forEach(o=>o.stop(t+tau*6))}
 function hush(){if(!voice)return;voice.b.classList.remove('down');
 if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shift(),0.05)}else fade(voice,0.05);voice=null}
+kcon.onchange=()=>{hush();draw()};
 ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
 kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;loud();hush();kc=kc||new AudioContext();kc.resume();
-const hz=440*2**((+b.dataset.k-9-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
+const hz=440*2**((+b.dataset.k-(kcon.checked?0:9)-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
 const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
 voice={g,os,b};b.classList.add('down')};
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,hush));
 addEventListener('touchend',()=>{if(kc)kc.resume()});
 kbd.oncontextmenu=e=>e.preventDefault();
 draw();kbd.scrollLeft=44;
-const CH=[['Мажорное','',[0,4,7],[1,3,5]],['Минорное','m',[0,3,7],[1,3,5]],['Уменьшенное','dim',[0,3,6],[1,3,5]],['Увеличенное','aug',[0,4,8],[1,3,5]],
-['sus2','sus2',[0,2,7],[1,2,5]],['sus4','sus4',[0,5,7],[1,4,5]],['add9','add9',[0,4,7,14],[1,3,5,9]],['минор add9','m(add9)',[0,3,7,14],[1,3,5,9]],
-['Секстаккорд 6','6',[0,4,7,9],[1,3,5,6]],['Минорный 6','m6',[0,3,7,9],[1,3,5,6]],['Доминантсепт 7','7',[0,4,7,10],[1,3,5,7]],['Большой мажорный maj7','maj7',[0,4,7,11],[1,3,5,7]],
-['Малый минорный m7','m7',[0,3,7,10],[1,3,5,7]],['Полууменьшённый m7♭5','m7b5',[0,3,6,10],[1,3,5,7]],['Уменьшённый dim7','dim7',[0,3,6,9],[1,3,5,7]],['Нонаккорд 9','9',[0,4,7,10,14],[1,3,5,7,9]]];
-CH[8][0]='С секстой 6';
-const RN=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],RU=['До','Ре','Ми','Фа','Соль','Ля','Си'];
-let cr=60,cn='C',ct=0,cc=null,live=[];
-function tones(){const li='CDEFGAB'.indexOf(cn[0]);return CH[ct][2].map((st,i)=>{const deg=CH[ct][3][i],l=(li+deg-1)%7;let d=(pc(cn)+st-P[l]+24)%12;if(d>6)d-=12;return{m:cr+st,st,deg,name:'CDEFGAB'[l]+acc(d)}})}
+const TY=[['мажор (maj)','',[0,4,7],[1,3,5]],['минор (min)','m',[0,3,7],[1,3,5]],['уменьш. (dim)','dim',[0,3,6],[1,3,5]],['sus4 (кварта)','sus4',[0,5,7],[1,4,5]],['sus2 (секунда)','sus2',[0,2,7],[1,2,5]],['увелич. (aug)','aug',[0,4,8],[1,3,5]]];
+const AD={s7:'7',j7:'j7 (maj7)',b9:'♭9',9:'9',s9:'♯9',11:'11',b5:'♭5/♯11',s5:'♯5/♭13',6:'6/13'},ORDER=['s7','j7','b9','9','s9','11','b5','s5','6'];
+const RN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'],RU=['До','Ре','Ми','Фа','Соль','Ля','Си'];
+let cr=60,cn='C',ct=0,cb='C',cc=null,live=[];const ad=new Set();
+const seventh=()=>ad.has('s7')||ad.has('j7');
+function why(k){const t=ct;
+if(['b9','9','s9'].includes(k)&&t==4)return 'в sus2 вторая ступень (та же нота, что 9) уже есть или спорит с ней';
+if(k=='11'&&t==3)return 'кварта уже есть в sus4';
+if(k=='11'&&(t==0||t==5))return 'резко спорит с большой терцией';
+if(k=='s9'&&(t==1||t==2))return 'это та же нота, что минорная терция';
+if(k=='b5'&&t==2)return 'уменьшённая квинта уже есть';
+if(k=='b5'&&t==3)return '♯11 спорит с квартой';
+if(k=='s5'&&t==5)return 'увеличенная квинта уже есть';
+if(k=='s5'&&t==2)return 'квинта здесь уже понижена';
+return ''}
+function toggle(k){if(why(k))return;if(ad.has(k))ad.delete(k);else{ad.add(k);
+const off={s7:['j7'],j7:['s7'],b9:['9'],9:['b9','s9'],s9:['9'],11:['b5'],b5:['11'],s5:['6'],6:['s5']}[k]||[];off.forEach(x=>ad.delete(x))}
+if(!seventh()&&ad.has('b5')&&ad.has('s5'))ad.delete(k=='s5'?'b5':'s5')}
+function ctone(name,deg,st){const l=('CDEFGAB'.indexOf(cn[0])+deg-1)%7;let d=(pc(cn)+st-P[l]+48)%12;if(d>6)d-=12;return{m:cr+st,name:'CDEFGAB'[l]+acc(d),deg:name}}
+function tones(){const t=TY[ct],sev=seventh(),list=t[2].map((st,i)=>({st,deg:t[3][i],lab:String(t[3][i])}));
+if(ct==2){list[2].lab='♭5'} if(ct==5){list[2].lab='♯5'}
+const put=(st,deg,lab)=>list.push({st,deg,lab}),fifth=(st,lab)=>{list[2]={st,deg:5,lab}};
+if(ad.has('s7'))put(10,7,'♭7');if(ad.has('j7'))put(11,7,'7');
+if(ad.has('b9'))put(13,9,'♭9');if(ad.has('9'))put(14,9,'9');if(ad.has('s9'))put(15,9,'♯9');if(ad.has('11'))put(17,11,'11');
+if(ad.has('b5'))sev?put(18,11,'♯11'):fifth(6,'♭5');
+if(ad.has('s5'))sev?put(20,13,'♭13'):fifth(8,'♯5');
+if(ad.has('6'))sev?put(21,13,'13'):ct==2?put(9,7,'𝄫7'):put(9,6,'6');
+return list.sort((a,b)=>a.st-b.st).map(x=>({...ctone(x.lab,x.deg,x.st),st:x.st}))}
+function chordName(){const sev=seventh(),dim7=ct==2&&ad.has('6')&&!sev,half=ct==2&&ad.has('s7');
+let n=cn+(half?'m7♭5':dim7?'dim7':['','m','dim','','','aug'][ct]+(ad.has('j7')?(ct==2?'(maj7)':'maj7'):ad.has('s7')?'7':'')+(ct==3?'sus4':ct==4?'sus2':''));
+const x=[];if(ad.has('b9'))x.push('♭9');if(ad.has('9'))x.push(sev?'9':'add9');if(ad.has('s9'))x.push('♯9');if(ad.has('11'))x.push(sev?'11':'add11');
+if(ad.has('b5'))x.push(sev?'♯11':'♭5');if(ad.has('s5'))x.push(sev?'♭13':'♯5');if(ad.has('6')&&!dim7)x.push(sev?'13':'6');
+return n+(x.join()=='6'?'6':x.length?'('+x.join(', ')+')':'')+(pc(cb)!=pc(cn)?'/'+cb:'')}
+const voices=()=>{const m=tones().map(x=>x.m);if(pc(cb)!=pc(cn))m.unshift(48+pc(cb));return m};
 function sound(ms,gap){loud();cc=cc||new AudioContext();cc.resume();live.forEach(o=>{try{o.stop()}catch(e){}});live=[];
-ms.forEach((m,i)=>{const t=cc.currentTime+0.02+i*gap,g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.7/ms.length,t+0.02);g.gain.setTargetAtTime(0,t+0.6,0.7);g.connect(cc.destination);
+ms.forEach((m,i)=>{const t=cc.currentTime+0.02+i*gap,g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.8/ms.length,t+0.02);g.gain.setTargetAtTime(0,t+0.6,0.7);g.connect(cc.destination);
 [1,2,3].forEach((k,j)=>{const o=cc.createOscillator(),a=cc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,0.4,0.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+3.5);live.push(o)})})}
-function chords(){const T2=tones();
-kb2.querySelectorAll('button').forEach(b=>{const m=+b.dataset.k,q=T2.find(x=>x.m==m),n=SN[m%12];b.style.background=q?(q.st?'#c3b1e1':'#f5e3a6'):'';b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&!q.st);
-b.firstChild.textContent=q?q.name+' · '+q.deg:(n.length>1?n:n+(Math.floor(m/12)-1))});
-cname.textContent=cn+CH[ct][1]+' ('+RU['CDEFGAB'.indexOf(cn[0])]+({'#':'-диез',b:'-бемоль'}[cn.slice(1)]||'')+'), '+CH[ct][0].toLowerCase();
-chow.textContent='Ноты: '+T2.map(x=>x.name).join(' – ')+'. Ступени: '+T2.map(x=>x.deg).join(', ')+'. Полутоны от нижней ноты к следующей: '+T2.slice(1).map((x,i)=>'+'+(x.st-T2[i].st)).join(', ')+'.';
-types.innerHTML=CH.map((x,i)=>`<button data-t="${i}" aria-pressed="${i==ct}">${x[0]}</button>`).join('')}
-function setRoot(name,m){cn=name;cr=m}
-const play1=gap=>sound(tones().map(x=>x.m),gap);
+function chords(){const T2=tones(),bassM=pc(cb)!=pc(cn)?48+pc(cb):0;
+kb2.querySelectorAll('button').forEach(b=>{const m=+b.dataset.k,q=T2.find(x=>x.m==m),isB=m==bassM,n=SN[m%12];
+b.style.background=isB?'#bfe3d0':q?(q.st?'#c3b1e1':'#f5e3a6'):'';b.classList.toggle('on',!!q||isB);b.classList.toggle('root',!!q&&!q.st);
+b.firstChild.textContent=isB?cb+' бас':q?q.name+' · '+q.deg:(n.length>1?n:n+(Math.floor(m/12)-1))});
+cname.textContent=chordName();
+chow.textContent=RU['CDEFGAB'.indexOf(cn[0])]+({'#':'-диез',b:'-бемоль'}[cn.slice(1)]||'')+'. Ноты: '+T2.map(x=>x.name).join(' – ')+(bassM?', в басу '+cb:'')+'. Ступени: '+T2.map(x=>x.deg).join(', ')+'.';
+types.innerHTML=TY.map((x,i)=>`<button data-t="${i}" aria-pressed="${i==ct}">${x[0]}</button>`).join('');
+adds.innerHTML=ORDER.map(k=>`<button data-a="${k}" aria-pressed="${ad.has(k)}"${why(k)?' disabled':''}>${AD[k]}</button>`).join('');
+bassn.innerHTML=RN.map(x=>`<button data-b="${x}" aria-pressed="${pc(x)==pc(cb)}">${x}</button>`).join('');
+const bad=ORDER.filter(why);no.textContent=bad.length?'Нельзя добавить: '+bad.map(k=>AD[k]+' ('+why(k)+')').join('; ')+'.':''}
+function setRoot(name,m){cn=cb=name;cr=60+pc(name)}
+function setType(i){ct=i;[...ad].forEach(k=>{if(why(k))ad.delete(k)})}
+const play1=gap=>sound(voices(),gap);
 let ck='C',cm=0;
 function diatonic(){const li='CDEFGAB'.indexOf(ck[0]),sc=cm?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],q=cm?[1,2,0,1,1,0,0]:[0,1,1,0,0,1,2],num=cm?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];
-dia.innerHTML=sc.map((st,i)=>{const l=(li+i)%7;let d=(pc(ck)+st-P[l]+24)%12;if(d>6)d-=12;const n='CDEFGAB'[l]+acc(d);return `<button data-n="${n}" data-q="${q[i]}">${num[i]}: ${n}${CH[q[i]][1]}</button>`}).join('');
+dh.textContent='Аккорды тональности '+ck+(cm?' минор':' мажор');
+dia.innerHTML=sc.map((st,i)=>{const l=(li+i)%7;let d=(pc(ck)+st-P[l]+24)%12;if(d>6)d-=12;const n='CDEFGAB'[l]+acc(d);return `<button data-n="${n}" data-q="${q[i]}">${num[i]}: ${n}${TY[q[i]][1]}</button>`}).join('');
 c2.querySelectorAll('g').forEach(g=>g.classList.toggle('sel',g.dataset.k==ck&&+g.dataset.m==cm))}
-c2.innerHTML=c.innerHTML;c2.querySelectorAll('g').forEach(g=>{g.classList.remove('sel');g.onclick=()=>{ck=g.dataset.k;cm=+g.dataset.m;setRoot(ck,60+pc(ck));ct=cm;diatonic();chords();play1(0)};g.onkeydown=e=>{if(e.key=='Enter'){g.onclick()}}});
-dia.onclick=e=>{const b=e.target.closest('button');if(!b)return;setRoot(b.dataset.n,60+pc(b.dataset.n));ct=+b.dataset.q;chords();play1(0)};
-types.onclick=e=>{const b=e.target.closest('button');if(!b)return;ct=+b.dataset.t;chords();play1(0)};
+c2.innerHTML=c.innerHTML;c2.querySelectorAll('g').forEach(g=>{g.classList.remove('sel');g.onclick=()=>{ck=g.dataset.k;cm=+g.dataset.m;setRoot(ck);ad.clear();setType(cm);diatonic();chords();play1(0)};g.onkeydown=e=>{if(e.key=='Enter'){g.onclick()}}});
+dia.onclick=e=>{const b=e.target.closest('button');if(!b)return;setRoot(b.dataset.n);ad.clear();setType(+b.dataset.q);chords();play1(0)};
+types.onclick=e=>{const b=e.target.closest('button');if(!b)return;setType(+b.dataset.t);chords();play1(0)};
+adds.onclick=e=>{const b=e.target.closest('button');if(!b)return;toggle(b.dataset.a);chords();play1(0)};
+bassn.onclick=e=>{const b=e.target.closest('button');if(!b)return;cb=pc(b.dataset.b)==pc(cn)?cn:b.dataset.b;chords();play1(0)};
 pall.onclick=()=>play1(0);parp.onclick=()=>play1(0.35);
 let x2=0,k2='';for(let m=48;m<=97;m++){const n=SN[m%12],bk=n.length>1;k2+=`<button class="${bk?'bk':'wh'}" data-k="${m}" style="left:${bk?x2-14:x2}px"><span>${n}</span></button>`;if(!bk)x2+=44}
 kb2.innerHTML=`<div style="width:${x2}px">${k2}</div>`;
-kb2.onclick=e=>{const b=e.target.closest('button');if(!b)return;let m=+b.dataset.k;if(m>83)m-=12;setRoot(RN[m%12],m);chords();play1(0)};
+kb2.onclick=e=>{const b=e.target.closest('button');if(!b)return;setRoot(RN[+b.dataset.k%12]);chords();play1(0)};
 bc.onclick=()=>{tab(3);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false);bm.setAttribute('aria-pressed',false);kb2.scrollLeft=308};
 diatonic();chords();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
