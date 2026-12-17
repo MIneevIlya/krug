@@ -9,8 +9,8 @@
 :root[data-theme=dark]{--bg:#121a23;--card:#1b2632;--ink:#e8eef4;--dim:#99a9b9;--line:#3a4a5a;--brass:#c3b1e1;--on:#17222e;--min:#243343;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}
 main{max-width:760px;margin:auto}h1{font:600 1.5rem/1.2 Georgia,serif;margin:0 0 8px}h2{font:600 1.25rem Georgia,serif;margin:16px 0 4px}
-#c{display:block;width:100%;max-width:400px;margin:auto}
-#c g{cursor:pointer}#c circle{fill:var(--card);stroke:var(--line)}#c .m circle{fill:var(--min)}#c g.sel circle{fill:var(--brass)}#c g.sel text{fill:var(--on)}#c g:focus-visible circle{stroke:var(--ink);stroke-width:3}
+:is(#c,#c2){display:block;width:100%;max-width:400px;margin:auto}
+:is(#c,#c2) g{cursor:pointer}:is(#c,#c2) circle{fill:var(--card);stroke:var(--line)}:is(#c,#c2) .m circle{fill:var(--min)}:is(#c,#c2) g.sel circle{fill:var(--brass)}:is(#c,#c2) g.sel text{fill:var(--on)}:is(#c,#c2) g:focus-visible circle{stroke:var(--ink);stroke-width:3}
 text{fill:var(--ink);text-anchor:middle;font-family:system-ui,sans-serif}
 select{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 
@@ -31,12 +31,13 @@ nav button{font-size:13px;padding:10px 2px}#me{text-align:center}#bpm{font:600 8
 #go #note{font:600 34px Georgia,serif!important}#go #scale{display:block;position:relative;width:70%;height:16px}#go #scale i{height:16px}#go #needle{height:14px}#go small{font-size:12px}#go.ok{background:#bfe3d0;color:#17222e}
 .vars{align-items:flex-start}.vars figure.staff{width:110px}
 .vol{display:block}.vol input{width:100%;accent-color:var(--brass)}
-#kbd{overflow-x:auto;padding-bottom:12px}#kbd>div{position:relative;height:160px}#kbd button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#kbd .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}#kbd .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}#kbd button.on{color:#17222e}#kbd button.root{border:3px solid #17222e;font-weight:700}#kbd button.down{filter:brightness(.75)}#kbd .wh:not(.on).down,#kbd .bk:not(.on).down{background:#c3b1e1;color:#17222e}
+:is(#kbd,#kb2){overflow-x:auto;padding-bottom:12px}:is(#kbd,#kb2)>div{position:relative;height:160px}:is(#kbd,#kb2) button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:is(#kbd,#kb2) .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}:is(#kbd,#kb2) .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}:is(#kbd,#kb2) button.on{color:#17222e}:is(#kbd,#kb2) button.root{border:3px solid #17222e;font-weight:700}:is(#kbd,#kb2) button.down{filter:brightness(.75)}:is(#kbd,#kb2) .wh:not(.on).down,:is(#kbd,#kb2) .bk:not(.on).down{background:#c3b1e1;color:#17222e}
 *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}#kbd button{touch-action:pan-x}
+button{touch-action:manipulation}:is(#kbd,#kb2) button{touch-action:pan-x}
+#c2{display:block;width:100%;max-width:400px;margin:auto}:is(#kbd,#kb2){overflow-x:auto}#types button,#dia button{flex:0 0 auto;font-size:14px}
 </style></head><body><main>
-<nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bm">Метроном</button></nav><div id="circle">
+<nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bc">Аккорды</button><button id="bm">Метроном</button></nav><div id="circle">
 <div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
 <select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><div id="pn"><h2>Клавиши</h2><p>Саксофонный строй: удерживай клавишу C, и прозвучит твоя C на альте.</p><label><input type="checkbox" id="ped"> Педаль</label><div id="kbd"></div></div>
@@ -44,7 +45,9 @@ button{touch-action:manipulation}#kbd button{touch-action:pan-x}
 </div><section id="me" hidden><div id="bpm"></div><p>ударов в минуту</p>
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
 <select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select>
-<label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section></main><script>
+<label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section><section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Квинтовый круг для аккордов"></svg>
+<p>Выбери тональность в круге или ноту на клавишах. Строй концертный.</p><div id="dia" class="row"></div><div id="kb2" class="kb"></div>
+<h2 id="cname" aria-live="polite"></h2><p id="chow"></p><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div><div id="types" class="row"></div></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
 const maj=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'],mn=['A','E','B','F#','C#','G#','Eb','Bb','F','C','G','D'];
 const M=[
@@ -119,7 +122,7 @@ if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%
 f.innerHTML=bass?neck(a):sax(a);
 t.textContent=key+' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+'), '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
-document.querySelectorAll('#c g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11].includes(mode)));
+document.querySelectorAll(':is(#c,#c2) g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11].includes(mode)));
 s.value=mode}
 const c=document.getElementById('c');
 [[maj,148,27,0],[mn,94,22,1]].forEach(([arr,R,r,m])=>arr.forEach((k,i)=>{const an=i*Math.PI/6-Math.PI/2,x=180+R*Math.cos(an),y=180+R*Math.sin(an);
@@ -153,7 +156,7 @@ timer=setInterval(tick,100);info.textContent='играй'}catch(e){info.textCont
 go.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-function tab(t){me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
+function tab(t){chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
 let master,mc,mt,next=0,beat=0;
@@ -188,5 +191,37 @@ voice={g,os,b};b.classList.add('down')};
 addEventListener('touchend',()=>{if(kc)kc.resume()});
 kbd.oncontextmenu=e=>e.preventDefault();
 draw();kbd.scrollLeft=44;
+const CH=[['Мажорное','',[0,4,7],[1,3,5]],['Минорное','m',[0,3,7],[1,3,5]],['Уменьшенное','dim',[0,3,6],[1,3,5]],['Увеличенное','aug',[0,4,8],[1,3,5]],
+['sus2','sus2',[0,2,7],[1,2,5]],['sus4','sus4',[0,5,7],[1,4,5]],['add9','add9',[0,4,7,14],[1,3,5,9]],['минор add9','m(add9)',[0,3,7,14],[1,3,5,9]],
+['Секстаккорд 6','6',[0,4,7,9],[1,3,5,6]],['Минорный 6','m6',[0,3,7,9],[1,3,5,6]],['Доминантсепт 7','7',[0,4,7,10],[1,3,5,7]],['Большой мажорный maj7','maj7',[0,4,7,11],[1,3,5,7]],
+['Малый минорный m7','m7',[0,3,7,10],[1,3,5,7]],['Полууменьшённый m7♭5','m7b5',[0,3,6,10],[1,3,5,7]],['Уменьшённый dim7','dim7',[0,3,6,9],[1,3,5,7]],['Нонаккорд 9','9',[0,4,7,10,14],[1,3,5,7,9]]];
+CH[8][0]='С секстой 6';
+const RN=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],RU=['До','Ре','Ми','Фа','Соль','Ля','Си'];
+let cr=60,cn='C',ct=0,cc=null,live=[];
+function tones(){const li='CDEFGAB'.indexOf(cn[0]);return CH[ct][2].map((st,i)=>{const deg=CH[ct][3][i],l=(li+deg-1)%7;let d=(pc(cn)+st-P[l]+24)%12;if(d>6)d-=12;return{m:cr+st,st,deg,name:'CDEFGAB'[l]+acc(d)}})}
+function sound(ms,gap){loud();cc=cc||new AudioContext();cc.resume();live.forEach(o=>{try{o.stop()}catch(e){}});live=[];
+ms.forEach((m,i)=>{const t=cc.currentTime+0.02+i*gap,g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.7/ms.length,t+0.02);g.gain.setTargetAtTime(0,t+0.6,0.7);g.connect(cc.destination);
+[1,2,3].forEach((k,j)=>{const o=cc.createOscillator(),a=cc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,0.4,0.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+3.5);live.push(o)})})}
+function chords(){const T2=tones();
+kb2.querySelectorAll('button').forEach(b=>{const m=+b.dataset.k,q=T2.find(x=>x.m==m),n=SN[m%12];b.style.background=q?(q.st?'#c3b1e1':'#f5e3a6'):'';b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&!q.st);
+b.firstChild.textContent=q?q.name+' · '+q.deg:(n.length>1?n:n+(Math.floor(m/12)-1))});
+cname.textContent=cn+CH[ct][1]+' ('+RU['CDEFGAB'.indexOf(cn[0])]+({'#':'-диез',b:'-бемоль'}[cn.slice(1)]||'')+'), '+CH[ct][0].toLowerCase();
+chow.textContent='Ноты: '+T2.map(x=>x.name).join(' – ')+'. Ступени: '+T2.map(x=>x.deg).join(', ')+'. Полутоны от нижней ноты к следующей: '+T2.slice(1).map((x,i)=>'+'+(x.st-T2[i].st)).join(', ')+'.';
+types.innerHTML=CH.map((x,i)=>`<button data-t="${i}" aria-pressed="${i==ct}">${x[0]}</button>`).join('')}
+function setRoot(name,m){cn=name;cr=m}
+const play1=gap=>sound(tones().map(x=>x.m),gap);
+let ck='C',cm=0;
+function diatonic(){const li='CDEFGAB'.indexOf(ck[0]),sc=cm?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],q=cm?[1,2,0,1,1,0,0]:[0,1,1,0,0,1,2],num=cm?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];
+dia.innerHTML=sc.map((st,i)=>{const l=(li+i)%7;let d=(pc(ck)+st-P[l]+24)%12;if(d>6)d-=12;const n='CDEFGAB'[l]+acc(d);return `<button data-n="${n}" data-q="${q[i]}">${num[i]}: ${n}${CH[q[i]][1]}</button>`}).join('');
+c2.querySelectorAll('g').forEach(g=>g.classList.toggle('sel',g.dataset.k==ck&&+g.dataset.m==cm))}
+c2.innerHTML=c.innerHTML;c2.querySelectorAll('g').forEach(g=>{g.classList.remove('sel');g.onclick=()=>{ck=g.dataset.k;cm=+g.dataset.m;setRoot(ck,60+pc(ck));ct=cm;diatonic();chords();play1(0)};g.onkeydown=e=>{if(e.key=='Enter'){g.onclick()}}});
+dia.onclick=e=>{const b=e.target.closest('button');if(!b)return;setRoot(b.dataset.n,60+pc(b.dataset.n));ct=+b.dataset.q;chords();play1(0)};
+types.onclick=e=>{const b=e.target.closest('button');if(!b)return;ct=+b.dataset.t;chords();play1(0)};
+pall.onclick=()=>play1(0);parp.onclick=()=>play1(0.35);
+let x2=0,k2='';for(let m=48;m<=97;m++){const n=SN[m%12],bk=n.length>1;k2+=`<button class="${bk?'bk':'wh'}" data-k="${m}" style="left:${bk?x2-14:x2}px"><span>${n}</span></button>`;if(!bk)x2+=44}
+kb2.innerHTML=`<div style="width:${x2}px">${k2}</div>`;
+kb2.onclick=e=>{const b=e.target.closest('button');if(!b)return;let m=+b.dataset.k;if(m>83)m-=12;setRoot(RN[m%12],m);chords();play1(0)};
+bc.onclick=()=>{tab(3);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false);bm.setAttribute('aria-pressed',false);kb2.scrollLeft=308};
+diatonic();chords();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
