@@ -30,16 +30,19 @@ nav button{font-size:13px;padding:10px 2px}#me{text-align:center}#bpm{font:600 8
 .wrap{position:relative;max-width:400px;margin:auto}#go{position:absolute;left:31.5%;top:31.5%;width:37%;height:37%;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
 #go #note{font:600 34px Georgia,serif!important}#go #scale{display:block;position:relative;width:70%;height:16px}#go #scale i{height:16px}#go #needle{height:14px}#go small{font-size:12px}#go.ok{background:#bfe3d0;color:#17222e}
 .vars{align-items:flex-start}.vars figure.staff{width:110px}
+.vol{display:block}.vol input{width:100%;accent-color:var(--brass)}
+#kbd{overflow-x:auto;padding-bottom:12px}#kbd>div{position:relative;height:160px}#kbd button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#kbd .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}#kbd .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}#kbd button.on{color:#17222e}#kbd button.root{border:3px solid #17222e;font-weight:700}#kbd button.down{filter:brightness(.75)}#kbd .wh:not(.on).down,#kbd .bk:not(.on).down{background:#c3b1e1;color:#17222e}
 </style></head><body><main>
 <nav><button id="ba">Альт-саксофон</button><button id="bb">Бас-гитара</button><button id="bm">Метроном</button></nav><div id="circle">
 <div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
 <select id="s" aria-label="Лад"></select>
-<h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div>
+<h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><div id="pn"><h2>Клавиши</h2><p>Саксофонный строй: удерживай клавишу C, и прозвучит твоя C на альте.</p><label><input type="checkbox" id="ped"> Педаль</label><div id="kbd"></div></div>
 <p id="pa">Вкладка в саксофонном строе: C здесь это твоя C на альте (звучит как E♭). Нажми на ноту, цвет означает октаву. Тюнер в центре круга: коснись, чтобы включить или выключить.</p><p id="pb">Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
 </div><section id="me" hidden><div id="bpm"></div><p>ударов в минуту</p>
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
 <select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select>
-<div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section></main><script>
+<label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
 const maj=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'],mn=['A','E','B','F#','C#','G#','Eb','Bb','F','C','G','D'];
 const M=[
@@ -104,7 +107,12 @@ function draw(){
 let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[key]}}
 const start=60+(pc(key)+9)%12;
 a.push({...a[0],st:12});
-f.className=bass?'bass':'sax';opt.hidden=pb.hidden=!bass;pa.hidden=bass;ba.setAttribute('aria-pressed',!bass);bb.setAttribute('aria-pressed',bass);
+f.className=bass?'bass':'sax';pn.hidden=bass;
+kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=spell(key).find(n=>(pc(key)+n.st)%12==w%12);
+b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
+const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
+b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
+if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=pb.hidden=!bass;pa.hidden=bass;ba.setAttribute('aria-pressed',!bass);bb.setAttribute('aria-pressed',bass);
 f.innerHTML=bass?neck(a):sax(a);
 t.textContent=key+', '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
@@ -144,17 +152,35 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function tab(t){me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
-let mc,mt,next=0,beat=0;
+let master,mc,mt,next=0,beat=0;
 const beats=()=>parseInt(sig.value);
 function setup(){bpm.textContent=tempo.value;dots.innerHTML='<i></i>'.repeat(beats());beat=0}
 function plan(){while(next<mc.currentTime+0.1){const o=mc.createOscillator(),g=mc.createGain(),i=beat;
-o.frequency.value=i?880:1320;g.gain.setValueAtTime(i?0.5:0.9,next);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(mc.destination);o.start(next);o.stop(next+0.07);
+o.frequency.value=i?880:1320;g.gain.setValueAtTime(i?0.5:0.9,next);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(master);o.start(next);o.stop(next+0.07);
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
 next+=60/tempo.value;beat=(beat+1)%beats()}}
 play.onclick=async()=>{if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup();return}
 if(navigator.audioSession&&!ac)navigator.audioSession.type='playback';
-mc=mc||new AudioContext();await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
+if(!mc){mc=new AudioContext();master=mc.createGain();master.connect(mc.destination)}master.gain.value=(vol.value/100)**2*1.5;await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
+vol.oninput=()=>{if(master)master.gain.value=(vol.value/100)**2*1.5};
 tempo.oninput=()=>bpm.textContent=tempo.value;sig.onchange=setup;setup();
 bm.onclick=()=>{tab(2);ba.setAttribute('aria-pressed',false);bb.setAttribute('aria-pressed',false)};
+let kc,voice;
+let wx=0,kb='';for(let w=58;w<=90;w++){const n=SN[w%12],black=n.length>1,label=n+(Math.floor(w/12)-1);
+kb+=`<button class="${black?'bk':'wh'}" data-k="${w}" style="left:${black?wx-14:wx}px" aria-label="${label}"><span>${black?n:label}</span></button>`;if(!black)wx+=44}
+kbd.innerHTML=`<div style="width:${wx}px">${kb}</div>`;
+let ring=[];
+function fade({g,os},tau){const t=kc.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,tau);os.forEach(o=>o.stop(t+tau*6))}
+function hush(){if(!voice)return;voice.b.classList.remove('down');
+if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shift(),0.05)}else fade(voice,0.05);voice=null}
+ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
+kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;hush();kc=kc||new AudioContext();kc.resume();
+const hz=440*2**((+b.dataset.k-9-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.22:0.35,t+0.02);g.connect(kc.destination);
+const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
+voice={g,os,b};b.classList.add('down')};
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,hush));
+addEventListener('touchend',()=>{if(kc)kc.resume()});
+kbd.oncontextmenu=e=>e.preventDefault();
+draw();kbd.scrollLeft=44;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
