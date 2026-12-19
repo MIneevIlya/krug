@@ -48,7 +48,7 @@ button{touch-action:manipulation}:is(#kbd,#kb2) button{touch-action:pan-x}
 <div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
 <select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><div id="opt"><label><input type="checkbox" id="nm" checked> Названия нот</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
-<p id="pa"></p><p id="pb">Нажми на ноту на грифе, чтобы услышать её. Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
+<p id="pa"></p><p id="pb">Цвет темы: паттерн одной октавы. Второй цвет: остальные ноты гаммы на грифе, 0–14 лад. Квадрат: тоника. Струны слева направо: E (в drop D это D), A, D, G.</p>
 </div><section id="me" hidden><div id="rlist"></div><div id="rview" hidden><button id="rback">‹ Назад</button><h2 id="rname"></h2><div id="rsvg"></div><p id="rdesc"></p>
 <div id="rbpm"></div><input type="range" id="rtempo" min="40" max="360" aria-label="Темп ритма"><label><input type="checkbox" id="rclick"> Метроном</label><button id="rplay">▶ Играть</button></div><details><summary>Отдельный метроном</summary><div id="bpm"></div><p>ударов в минуту</p>
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
@@ -120,18 +120,12 @@ v+=q.st==0?`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="3" ${st}/>`
 if(nm.checked)v+=`<text x="${x}" y="${y+4}" font-size="12" style="fill:#17222e">${q.name}</text>`;v+='</g>'})}
 return v+'</svg>'}
 let bctx;const bbuf={};
-function pluck(m){loud();bctx=bctx||new AudioContext();bctx.resume();const sr=bctx.sampleRate;
-if(!bbuf[m]){const N=Math.round(sr/(440*2**((m-69)/12))),len=sr*2,b=bctx.createBuffer(1,len,sr),d=b.getChannelData(0);let last=0;
-for(let i=0;i<N;i++){last=0.5*last+0.5*(Math.random()*2-1);d[i]=last}
-for(let i=N;i<len;i++)d[i]=0.498*(d[i-N]+d[i-N+1]);
-let peak=0;for(let i=0;i<len;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]*=0.9/(peak||1)*Math.min(1,(len-i)/(sr*0.1));bbuf[m]=b}
-const src=bctx.createBufferSource();src.buffer=bbuf[m];src.connect(bctx.destination);src.start()}
-f.addEventListener('click',e=>{const g=e.target.closest('g[data-m]');if(g)pluck(+g.dataset.m)});
 f.onchange=e=>{if(e.target.id=='al'){alts=e.target.checked;draw()}};
 const NM=m=>['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'][m%12]+(Math.floor(m/12)-1);
 function showLab(s){plab.innerHTML=`<span><b>на альте:</b> ${NM(s+9)}</span><span><b>звучит как:</b> ${NM(s)}</span>`}
-function ding(m){loud();kc=kc||new AudioContext();kc.resume();const t=kc.currentTime,g=kc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.02);g.gain.setTargetAtTime(0,t+.5,.6);g.connect(kc.destination);
-[1,2,3].forEach((k,j)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,.4,.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+3)})}
+function route(){if(navigator.audioSession&&!ac)navigator.audioSession.type='playback'}
+function ding(m){route();tmute=performance.now()+1600;kc=kc||new AudioContext();kc.resume();const t=kc.currentTime,g=kc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.02);g.gain.setTargetAtTime(0,t+.35,.35);g.connect(kc.destination);
+[1,2,3].forEach((k,j)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,.4,.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+2.2)})}
 f.onclick=e=>{const b=e.target.closest('button[data-w]');if(b){sel=+b.dataset.w;draw();ding(sel-9);showLab(sel-9)}};
 function draw(){
 let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[key]}}
@@ -159,7 +153,7 @@ c.querySelectorAll('g').forEach(g=>{g.onclick=()=>{key=g.dataset.k;mode=+g.datas
 s.innerHTML=M.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
 s.onchange=()=>{mode=+s.value;draw()};
 nm.onchange=dd.onchange=draw;ba.onclick=()=>{bass=false;tab(0);draw()};bb.onclick=()=>{bass=true;tab(0);draw()};
-let ac,an,timer;
+let ac,an,timer,tmute=0;
 function pitch(x,sr){const W=x.length>>1,max=Math.min(W,Math.floor(sr/30)),d=new Float32Array(max);let sum=0,rms=0;
 for(let i=0;i<W;i++)rms+=x[i]*x[i];if(Math.sqrt(rms/W)<0.0012)return 0;
 d[0]=1;for(let l=1;l<max;l++){let s=0;for(let i=0;i<W;i++){const q=x[i]-x[i+l];s+=q*q}sum+=s;d[l]=s*l/(sum||1)}
@@ -167,7 +161,7 @@ const lo=Math.floor(sr/1200);let best=0;
 for(let l=lo;l<max-1;l++)if(d[l]<0.15){best=l;while(best<max-2&&d[best+1]<d[best])best++;break}
 if(!best){let m=0.3;for(let l=lo;l<max-1;l++)if(d[l]<m&&d[l]<=d[l-1]&&d[l]<=d[l+1]){m=d[l];best=l}}
 if(!best)return 0;const p=d[best-1],q=d[best],r=d[best+1],k=p-2*q+r;return sr/(best+(k?(p-r)/(2*k):0))}
-function tick(){const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData(buf);
+function tick(){if(performance.now()<tmute)return;const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData(buf);
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
@@ -211,11 +205,11 @@ let ring=[];
 function loud(){off=true;const had=!!ac||busy;if(ac)stop();if(navigator.audioSession)navigator.audioSession.type='playback';
 if(had){if(bctx){bctx.close();bctx=null}if(kc){kc.close();kc=null;ring=[];voice=null}if(mc&&!mt){mc.close();mc=null}}}
 function fade({g,os},tau){const t=kc.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,tau);os.forEach(o=>o.stop(t+tau*6))}
-function hush(){if(!voice)return;voice.b.classList.remove('down');
+function hush(){if(!voice)return;tmute=performance.now()+(ped.checked?1800:350);voice.b.classList.remove('down');
 if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shift(),0.05)}else fade(voice,0.05);voice=null}
 kcon.onchange=()=>{hush();draw()};
 ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
-kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;loud();hush();kc=kc||new AudioContext();kc.resume();
+kbd.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;route();hush();tmute=Infinity;kc=kc||new AudioContext();kc.resume();
 showLab(+b.dataset.k-(kcon.checked?0:9));const hz=440*2**((+b.dataset.k-(kcon.checked?0:9)-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
 const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
 voice={g,os,b};b.classList.add('down')};
@@ -292,7 +286,7 @@ diatonic();chords();
 const R=(n,sig,bpm,d,p,sw,g,grp)=>({n,sig,bpm,d,p,sw,g,grp});const E8='0 2 4 6 8 10 12 14',S16='0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15';
 const CL='Паттерны клаве это основа латиноамериканской музыки. Этот ритм есть во многих барабанных битах, даже когда его не играют на самих клаве.';
 const SH={h:'0! 4 6! 10 12! 16 18! 22'};
-const LIB=[['Афро-кубинские ритмы','Afro-Cuban',['Афро-кубинский 6/8','Болеро','Каскара','Ча-ча-ча','Гуагуанко','Мамбо','Мозамбик','Сонго']],
+const LIB=[['Афро-кубинские ритмы','Afro-Cuban',['Афро-кубинский 6/8',R('Болеро','4/4',110,'Ударник имитирует ритм кастаньет в этом традиционном баллады-стиле.'.replace('баллады-стиле','стиле баллады'),{h:'0 6 8 10 12 18 24 30 36 42',k:'18 24 36'},0,[48,12]),'Каскара','Ча-ча-ча','Гуагуанко','Мамбо','Мозамбик','Сонго']],
 ['Блюзовые ритмы','Blues',[
 R('Бэкдор-шаффл','12/8',100,'Отличительная черта: малый барабан постоянно звучит на последней доле каждой триоли. Но акценты держи на сильных долях, чтобы сохранить напор.',{...SH,s:'4 10 16 22',k:'0 6 12 18'}),
 R('Блюзовый шаффл 1','12/8',80,'Отлично подходит для блюза в среднем темпе.',{...SH,s:'6 18',k:'0 10 12 16'}),
@@ -314,11 +308,11 @@ R('Базовый фанк 1','4/4',110,'Хай-хэт четвертями зв
 R('Базовый фанк 2','4/4',110,'Держи удары бочки чёткими и точно в тайминге. Синкопированная нота на второй доле должна попасть ровно между двумя нотами хай-хэта.',{h:E8,k:'0 7 8 10',s:'4 12'}),
 R('Базовый R&B 1','4/4',110,'Похож на рок, но ощущение чуть-чуть другое. Сделай его пружинистым и точным.',{h:E8,k:'0 2 6 8 10 14',s:'4 12'}),
 R('Базовый R&B 2','4/4',90,'Версия шестнадцатыми. В отличие от рока шестнадцатыми, руки не чередуются: все ноты хай-хэта играются одной рукой, это даёт нужное звучание.',{h:S16,k:'0 2 8 10',s:'4 12'}),
-R('Фанковый хай-хэт 1','4/4',100,'Сделай по-настоящему фанково! Держи хай-хэт чётким.',{h:'0 1 2 4 5 6 7 8 9 10 11 13 14 15o',k:'0 6 8',s:'3 12'}),
-R('Фанковый хай-хэт 2','4/4',100,'Сделай по-настоящему фанково! Держи хай-хэт чётким, а удары бочки точными.',{h:'0 1 2 3 5 6 7 8 9 10 11 13 14 15o',k:'0 7 10',s:'4 12'}),
-R('R&B хай-хэт 1','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2 4 6 8 10o 12 14',k:'0 8',s:'4 7g 9g 12'}),
-R('R&B хай-хэт 2','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2o 4 6 8 10 12 14',k:'0 8',s:'1g 4 7g 12'}),
-R('R&B хай-хэт 3','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2 4 6o 8 10 12 14',k:'0 8',s:'4 9g 12 15g'})]],
+R('Фанковый хай-хэт 1','4/4',100,'Сделай по-настоящему фанково! Держи хай-хэт чётким.',{h:'0+ 1 2 4 5 6 7 8 9 10 11 13 14 15o',k:'0 6 8',s:'3 12'}),
+R('Фанковый хай-хэт 2','4/4',100,'Сделай по-настоящему фанково! Держи хай-хэт чётким, а удары бочки точными.',{h:'0+ 1 2 3 5 6 7 8 9 10 11 13 14 15o',k:'0 7 10',s:'4 12'}),
+R('R&B хай-хэт 1','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2 4 6 8 10o 12+ 14',k:'0 8',s:'4 7g 9g 12'}),
+R('R&B хай-хэт 2','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2o 4+ 6 8 10 12 14',k:'0 8',s:'1g 4 7g 12'}),
+R('R&B хай-хэт 3','4/4',110,'Держи хай-хэт чётким и точным, а партии малого должны грувить: они не должны звучать одинаково громко.',{h:'0 2 4 6o 8+ 10 12 14',k:'0 8',s:'4 9g 12 15g'})]],
 ['Хэви-метал','Heavy Metal',[
 R('Бласт-бит 1','4/4',180,'Начни медленно и наращивай скорость. Часто играется в ещё более быстрых темпах, чем в записи-примере.',{h:'0 2 4 6 8 10 12 14',s:'1 3 5 7 9 11 13 15',k:'0 2 4 6 8 10 12 14'}),
 R('Бласт-бит 2','4/4',180,'Малый барабан и хай-хэт играют вместе. Начни медленно и наращивай скорость.',{h:'0 2 4 6 8 10 12 14',s:'0 2 4 6 8 10 12 14',k:'1 3 5 7 9 11 13 15'}),
@@ -331,8 +325,11 @@ R('Хард-рок 2','4/4',140,'Быстрое ощущение в удвоен
 R('Основа свинга','4/4',120,'Хотя в названии есть «базовый», этот фундамент далёк от простого. Джазовый грув тонкий и неуловимый. Райд и хай-хэт должны быть заметны. Попробуй «облегчать» бочку: её нужно скорее чувствовать, чем слышать. Стремись к ровной четвертной пульсации, но с ощущением движения вперёд. Прежде всего слушай великих и находи… (текст в оригинале обрезан)',{h:'0 6 10 12 18 22',k:'0 6 12 18',p:'6 18'},0,[24,6]),
 R('Джазовый вальс (на 1)','3/4',120,'Дай сильной доле хороший толчок.',{h:'0 6 10 12',s:'16',k:'0',p:'6'},0,[18,6]),
 R('Джазовый вальс (на 3)','3/4',100,'«Облегчи» бочку. В отличие от вальса на 1, бочка здесь не ведущая сила. Веди бит райдом.',{h:'0 6 12 16',s:'10',k:'0 6 12',p:'6'},0,[18,6]),
-'Простой компинг на малом 1-4',
-R('Свинг «на 2»','4/4',120,'Вариация стандартного свинг-паттерна. Это не совсем халф-тайм, но ощущение более «открытое». Если басист играет половинными вместо четвертных, скорее всего, стоит играть что-то подобное.',{h:'0o 6 10 12o 18 22',k:'0 12',p:'6 18'},0,[24,6]),
+R('Простой компинг на малом 1','4/4',92,'Добавь вкуса свинговому грув, вставляя удары малого барабана. Чтобы он по-настоящему свинговал, едва заметно акцентируй третью часть каждой триоли (только в партии малого).',{h:'0 6 10 12 18 22',k:'0 6 12 18',p:'6 18',s:'0 10'},0,[24,6]),
+R('Простой компинг на малом 2','4/4',92,'Добавь вкуса свинговому грув, вставляя удары малого барабана. Чтобы он по-настоящему свинговал, едва заметно акцентируй третью часть каждой триоли (только в партии малого).',{h:'0 6 10 12 18 22',k:'0 6 12 18',p:'6 18',s:'10 16 18'},0,[24,6]),
+R('Простой компинг на малом 3','4/4',92,'Добавь вкуса свинговому грув, вставляя удары малого барабана. Чтобы он по-настоящему свинговал, едва заметно акцентируй третью часть каждой триоли (только в партии малого).',{h:'0 6 10 12 18 22',k:'0 6 12 18',p:'6 18',s:'4 10 16'},0,[24,6]),
+'Простой компинг на малом 4',
+R('Свинг «на 2»','4/4',120,'Вариация стандартного свинг-паттерна. Это не совсем халф-тайм, но ощущение более «открытое». Если басист играет половинными вместо четвертных, скорее всего, стоит играть что-то подобное.',{h:'0o 6+ 10 12o 18+ 22',k:'0 12',p:'6 18'},0,[24,6]),
 'Свинг-шаффл 1-3',
 R('Быстрый джаз','4/4',300,'На по-настоящему быстрых темпах свинговый рисунок райда как бы «выравнивается». Не забывай, что бочку не нужно «долбить»: она нужна для поддержки!',{h:'0 6 10 12 18 22',k:'0g 6g 12g 18g',p:'6 18'},0,[24,6])]],
 ['Рок в нечётных размерах','Odd Meter Rock',[
@@ -341,7 +338,7 @@ R('Рок 5/4 №2','5/4',100,'Фразировка здесь чуть тонь
 R('Рок 5/8 №1','5/8',200,'Похоже на урезанный 6/8. Думай как 3+2, чтобы следить за долей.',{h:'0! 1 2 3! 4',k:'0',s:'3!'},0,[5,1],[3,2]),
 R('Рок 5/8 №2','5/8',200,'Думай как 2+3, чтобы не терять этот асимметричный грув.',{h:'0! 1 2! 3 4',k:'0',s:'2!'},0,[5,1],[2,3]),
 R('Рок 7/4 №1','7/4',100,'Думай как 4+3. Уверенный удар бочки на сильной доле поможет тебе и группе не терять этот нечётный размер.',{h:'0 1 2 3 4 5 6 7 8 9 10 11 12 13',k:'0 4 8 12',s:'2 6 10'},0,[14,2]),
-'Рок 7/4 №2',
+R('Рок 7/4 №2','7/4',100,'Думай как 4+3. Уверенный удар бочки на сильной доле поможет тебе и группе не терять этот нечётный размер.',{h:'0+ 2 4 6 8 10 12 14 16 18 20 22 24 26o',k:'0 8 16 23',s:'4 12 20 24'},0,[28,4]),
 R('Рок 7/8 №1','7/8',200,'Рисунок 2+2+3 это по сути стандартный рок 4/4 с отрезанной последней восьмой. Но грув при этом ощущается совсем не как 4/4!',{h:'0! 1 2! 3 4! 5 6!',k:'0 4',s:'2 6'},0,[7,1],[2,2,3]),
 R('Рок 7/8 №2','7/8',200,'Рисунок 2+2+3 и расположение малого делают грув похожим на урезанный халф-тайм.',{h:'0! 1 2! 3 4! 5 6!',k:'0 2 6',s:'4'},0,[7,1],[2,2,3]),
 R('Рок 7/8 №3','7/8',200,'Разбей на 3+2+2, чтобы следить за грувом.',{h:'0! 1 2 3! 4 5! 6',k:'0',s:'3 5'},0,[7,1],[3,2,2]),
@@ -371,15 +368,16 @@ R('Сёрф 2','4/4',140,'Как «Сёрф 1», но с бочкой на ка�
 ['Мировые ритмы','World Beats',[
 R('Босса-нова 1','4/4',120,'Обычно более медленный и мягкий грув. Левая рука играет клаве 3-2, бочка рисует фигуру в духе самбы, хай-хэт идёт восьмыми.',{h:'0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30',c:'0 6 12 20 26',k:'0 6 8 14 16 22 24 30'}),
 R('Босса-нова 2','4/4',120,'Ещё одна вариация боссы с более насыщенной партией ударов по ободу.',{h:'0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30',c:'0 4 8 10 14 18 22 24 28',k:'0 6 8 14 16 22 24 30'}),
+R('Калипсо 1','4/4',100,'Отправься на Карибы с этим простым, но весёлым островным битом!',{h:'0 1 2! 3 4 5 6! 7 8 9 10! 11 12 13 14! 15',k:'0 3 8 11'}),
 R('Калипсо 2','4/4',100,'Добавь немного малого барабана, чтобы оживить стандартный калипсо, сохраняя акценты на слабых долях.',{h:'0 1 2! 3 4 5 7 8 9 10! 11 12 13 15',s:'6! 14!',k:'0 3 8 11'}),
-R('Диско 1','4/4',100,'В оригинале вместо описания стоит строчка из диско-песни.',{h:'0 1 2o 3g 4 5 6o 7g 8 9 10o 11g 12 13 14o 15g',s:'4 12',k:'0 8'}),
-R('Диско 2','4/4',100,'Эпоха диско, может, и прошла (или нет!?), но этот бит ещё пригодится, даже если на тебе нет костюма в стиле 70-х.',{h:'0 2o 4 6o 8 10o 12 14o',s:'4 12',k:'0 4 8 12'}),
+R('Диско 1','4/4',100,'В оригинале вместо описания стоит строчка из диско-песни.',{h:'0+ 1 2o 3g 4+ 5 6o 7g 8+ 9 10o 11g 12+ 13 14o 15g',s:'4 12',k:'0 8'}),
+R('Диско 2','4/4',100,'Эпоха диско, может, и прошла (или нет!?), но этот бит ещё пригодится, даже если на тебе нет костюма в стиле 70-х.',{h:'0+ 2o 4+ 6o 8+ 10o 12+ 14o',s:'4 12',k:'0 4 8 12'}),
 R('Регги 1','4/4',130,'Классический «one drop». Эта версия играется с небольшим свингом, но можно и ровно: зависит от характера песни.',{h:'0g 4! 6 8g 12! 14',c:'8 14',k:'8'},2),
 R('Регги 2','4/4',130,'Ещё одна версия «one drop» с более плотным хай-хэтом. Не забывай про акценты на слабых долях.',{h:'0 2 4! 6 8 10 12! 14',c:'8',k:'8'}),
 R('Самба','4/4',100,'Непростой, но отличный грув, когда всё сходится. Начни медленно, добейся точного совпадения рук и ног и удобства, только потом прибавляй темп.',{h:'0 2 3 4 6 7 8 10 11 12 14 15',c:'0 2 12 14',s:'5 7 9',k:'0 3 4 7 8 11 12 15',p:'2 6 10 14'}),
 R('Секонд-лайн','4/4',90,'Весёлый грув в духе Нового Орлеана с фигурой Бо Диддли на бочке. Добавь немного свинга, не играй шестнадцатые ровно.',{s:'0! 1 2 3! 4 5 6! 7 8 9 10 11 12 13 14!r',k:'0 3 6 10 12'},1),
-R('Сока 1','4/4',112,'Прямая бочка и малый на слабые доли дают этому груву его танцевальный характер.',{h:'0 2o 4 6o 8 10o 12 14o',s:'3! 6! 11! 14!',k:'0 4 8 12'}),
-R('Сока 2','4/4',112,'Более насыщенный хай-хэт даёт приятную вариацию стандартной соки.',{h:'0 1 2o 4 5 6o 8 9 10o 12 13 14o',s:'3! 6! 11! 14!',k:'0 4 8 12'})]]];
+R('Сока 1','4/4',112,'Прямая бочка и малый на слабые доли дают этому груву его танцевальный характер.',{h:'0+ 2o 4+ 6o 8+ 10o 12+ 14o',s:'3! 6! 11! 14!',k:'0 4 8 12'}),
+R('Сока 2','4/4',112,'Более насыщенный хай-хэт даёт приятную вариацию стандартной соки.',{h:'0+ 1 2o 4+ 5 6o 8+ 9 10o 12+ 13 14o',s:'3! 6! 11! 14!',k:'0 4 8 12'})]]];
 const per=(s,g)=>g||({'4/4':[16,4],'12/8':[24,6],'6/8':[6,1]})[s];
 const hits=r=>Object.entries(r.p).flatMap(([i,s])=>s.split(' ').map(x=>({i,n:parseInt(x),m:x.replace(/\d/g,'')})));
 let cur=null,cat=null,dc,noise,rt=null,pos=0,when=0;
@@ -398,7 +396,7 @@ const row=H.filter(x=>x.n>=b*bar&&x.n<(b+1)*bar);
 for(const q of row){const x=X(q.n),y=o+Y[q.i];
 if('hcp'.includes(q.i)){L(x-4.5,y-4.5,x+4.5,y+4.5,1.9);L(x-4.5,y+4.5,x+4.5,y-4.5,1.9)}else v+=`<ellipse cx="${x}" cy="${y}" rx="6.3" ry="4.8" transform="rotate(-24 ${x} ${y})" fill="${INK}"/>`;
 if(q.m.includes('g')){T(x-8,y+5,'(');T(x+8,y+5,')')}if(q.m.includes('!'))T(x,o+9,'>',15);
-if(q.m.includes('o'))T(x,o+21,'○',11);else if(open&&q.i=='h'&&!q.m.includes('g'))T(x,o+21,'+');
+if(q.m.includes('o'))T(x,o+21,'○',11);else if(q.m.includes('+'))T(x,o+21,'+');
 if(q.m.includes('r')){L(x,o+34,x+9,o+29,2);L(x,o+40,x+9,o+35,2)}}
 for(const up of[1,0]){const v2=row.filter(q=>(q.i!='k'&&q.i!='p')==!!up),ns=[...new Set(v2.map(q=>q.n))].sort((m,n)=>m-n),end=o+(up?24:108);
 for(const n of ns){const ys=v2.filter(q=>q.n==n).map(q=>o+Y[q.i]);L(X(n)+(up?4:-4),up?Math.max(...ys):Math.min(...ys),X(n)+(up?4:-4),end)}
@@ -426,5 +424,13 @@ rtempo.oninput=()=>rbpm.textContent=rtempo.value;
 rlist.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined){cat=b.dataset.c<0?null:+b.dataset.c;list()}else show(LIB[cat][2][+b.dataset.r])};
 rback.onclick=()=>{rstop();list()};
 list();
+function resetAudio(){
+try{stop()}catch(e){}try{rstop()}catch(e){}
+if(mt){clearInterval(mt);mt=null;play.textContent='Старт'}
+for(const x of[kc,dc,mc,cc,bctx])try{x&&x.state!='closed'&&x.close()}catch(e){}
+kc=dc=mc=cc=bctx=null;master=null;noise=null;voice=null;ring=[];live=[];tmute=0;
+try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}}
+document.addEventListener('visibilitychange',resetAudio);
+addEventListener('pageshow',e=>{if(e.persisted)resetAudio()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
