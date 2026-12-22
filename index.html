@@ -112,22 +112,32 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 </style>
 <style id="safari">
 .dline{display:flex;gap:6px;align-items:center;margin:6px 0}.dline button{padding:9px 6px;min-width:0}
-.dline label{margin:0}.dline select{flex:1;min-width:0;width:auto;padding-top:8px;padding-bottom:8px}#dsig{flex:0 0 92px}
+.dplayline{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-radius:12px;padding:4px}
 #dplay{flex:0 0 108px}#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
+#dbr button{font-size:14px}#dsave1{flex:2;font-size:14px}#dcopy,#dnew{font-size:14px}
+#dname{width:100%;font:700 18px Georgia,serif;color:var(--prim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=text]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 .dhint{font-size:12px;margin:4px 0}
-#dgrid{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 0;text-align:left}
-.dr{display:flex;gap:8px;width:max-content;margin-bottom:2px}
-.dr>b{position:sticky;left:0;z-index:2;flex:0 0 84px;height:30px;box-sizing:border-box;padding-left:6px;display:flex;align-items:center;font-size:11px;line-height:1.1;background:var(--card)}
-.dg{display:flex;gap:2px}
-#dgrid button{flex:0 0 auto;padding:0;box-shadow:none}
-#dgrid .dc{width:30px;height:30px;border-radius:7px;background:var(--min);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 16px/1 system-ui;color:var(--onprim);touch-action:manipulation}
+#dgrid{text-align:left}
+.bar{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px;margin-bottom:8px}.bar.act{border-color:var(--prim)}
+.bhead{display:flex;gap:4px;align-items:center;margin-bottom:4px}.bhead b{font-size:13px;white-space:nowrap;margin:0 2px}
+#dgrid .bhead select{width:auto;min-width:0;font-size:16px;height:34px;padding:2px 22px 2px 8px;background-position:right 12px center,right 7px center,0 0;background-size:5px 5px,5px 5px,auto}
+#dgrid .bsig{flex:0 0 72px}#dgrid .bdiv{flex:1}
+#dgrid .bhead button{flex:0 0 32px;height:34px;padding:0}
+.bscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.binner{width:max-content;min-width:100%}
+.dr{display:flex;gap:5px;margin-bottom:1px}
+.dr>b{position:sticky;left:0;z-index:2;flex:0 0 54px;height:21px;display:flex;align-items:center;font-size:10px;white-space:nowrap;background:var(--card)}
+.dg{display:flex;gap:1px;flex-basis:0;flex-shrink:0}
+#dgrid button{box-shadow:none}
+#dgrid .dc{flex:1 0 0;min-width:0;height:21px;padding:0;border-radius:4px;background:var(--min);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 13px/1 system-ui;color:var(--onprim)}
 #dgrid .dc.v2,#dgrid .dc.v3{background:var(--prim);border-color:var(--prim)}
 #dgrid .dc.v3::after{content:">"}
-#dgrid .dc.v1::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--prim)}
+#dgrid .dc.v1::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--prim)}
 #dgrid .dc.now{outline:2px solid var(--ink);outline-offset:-2px;filter:brightness(1.12)}
-#dgrid .dbeat{height:28px;border-radius:7px;font-size:13px;font-weight:700}
+#dgrid .dbeat{flex:1;min-width:0;height:22px;padding:0;border-radius:6px;font-size:12px;font-weight:700}
 #dgrid .dbeat[aria-pressed=true]{background:var(--prim);color:var(--onprim)}
-
+.mine{display:flex;gap:6px;margin-bottom:6px}#rlist .mine button{margin:0;width:auto;flex:0 0 44px;text-align:center}#rlist .mine button:first-child{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 :root{padding:0}
@@ -160,15 +170,15 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп">
 <select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select>
 <label class="vol">Громкость <input type="range" id="vol" min="0" max="100" value="80"></label><div id="dots"></div><button id="tapb">Tap (настучи темп)</button> <button id="play">Старт</button><p>Первая доля звучит выше. В размерах на 8 темп считается по восьмым.</p></details></div><div id="med" hidden>
-<div class="dline"><button id="dplay">▶ Играть</button><input type="range" id="dtempo" min="40" max="300" value="100" aria-label="Темп партии"><b id="dbpm"></b></div>
-<div class="dline" id="dbarrow"></div>
-<div class="dline"><label for="dsig">Размер</label><select id="dsig"></select><select id="ddiv" aria-label="Деление долей"></select></div>
-<p class="dhint">Деление: <b id="dscope"></b>. Нажми номер доли, чтобы менять только её.</p>
+<input type="text" id="dname" maxlength="40" placeholder="Название ритма" aria-label="Название ритма" autocomplete="off" enterkeyhint="done">
+<div class="dline"><button id="dsave1">Сохранить в библиотеку</button><button id="dcopy">Сохранить копию</button><button id="dnew">Новый</button></div>
+<p class="dhint" id="dmsg" aria-live="polite"></p>
+<div class="dline dplayline"><button id="dplay">▶ Играть</button><input type="range" id="dtempo" min="40" max="300" value="100" aria-label="Темп партии"><b id="dbpm"></b></div>
+<div class="dline" id="dbr"><button data-v="2" aria-pressed="true">Обычный</button><button data-v="3" aria-pressed="false">Акцент ></button><button data-v="1" aria-pressed="false">Тихий •</button></div>
 <div id="dgrid"></div>
-<div class="dline" id="dbr"><button data-v="2" aria-pressed="true">Обычный</button><button data-v="3" aria-pressed="false">Акцент</button><button data-v="1" aria-pressed="false">Тихий</button></div>
-<label><input type="checkbox" id="dclick"> Метроном</label><label><input type="checkbox" id="donly"> Повторять только этот такт</label>
-<div class="dline"><button id="dclear">Очистить такт</button></div>
-<p class="dhint">Темп считается по четвертям, а в размерах на 8 по восьмым. Партия сохраняется на этом устройстве.</p></div></section><section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Выбор основной ноты"></svg>
+<div class="dline"><button id="dadd">＋ Добавить такт</button></div>
+<label><input type="checkbox" id="dcompact"> Только занятые инструменты</label><label><input type="checkbox" id="dclick"> Метроном</label><label><input type="checkbox" id="donly"> Повторять только выбранный такт</label>
+<p class="dhint">Деление меняется для всего такта. Чтобы изменить одну долю, сначала нажми на её номер. Темп считается по четвертям, а в размерах на 8 по восьмым. Ритмы хранятся на этом устройстве.</p></div></section><section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Выбор основной ноты"></svg>
 <h2 id="cname" aria-live="polite"></h2><p id="chow"></p>
 <div class="cols"><div><b>Основная нота</b><div id="rootn"></div></div><div><b>Тип</b><div id="types"></div></div><div><b>Добавочные</b><div id="adds"></div></div><div><b>Бас</b><div id="bassn"></div></div></div>
 <p id="no"></p><div id="kb2" class="kb"></div><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div>
@@ -540,8 +550,8 @@ R('Сока 2','4/4',112,'Более насыщенный хай-хэт даёт
 const per=(s,g)=>g||({'4/4':[16,4],'12/8':[24,6],'6/8':[6,1]})[s];
 const hits=r=>Object.entries(r.p).flatMap(([i,s])=>s.split(' ').map(x=>({i,n:parseInt(x),m:x.replace(/\d/g,'')})));
 let cur=null,cat=null,dc,noise,rt=null,pos=0,when=0;
-function list(){rview.hidden=true;rlist.hidden=false;
-if(cat===null)rlist.innerHTML='<h2>Ритмы</h2>'+LIB.map((c,i)=>`<button data-c="${i}">${c[0]}<small> ${c[1]}${typeof c[2][0]=='string'?' · скоро':''}</small></button>`).join('');
+function list(){if(cat==='mine'&&typeof DSIG=='undefined')return;rview.hidden=true;rlist.hidden=false;
+if(cat==='mine')rlist.innerHTML=mineList();else if(cat===null)rlist.innerHTML='<h2>Ритмы</h2><button data-c="mine">★ Мои ритмы</button>'+LIB.map((c,i)=>`<button data-c="${i}">${c[0]}<small> ${c[1]}${typeof c[2][0]=='string'?' · скоро':''}</small></button>`).join('');
 else rlist.innerHTML=`<button data-c="-1">‹ Все категории</button><h2>${LIB[cat][0]}</h2>`+LIB[cat][2].map((r,i)=>typeof r=='string'?`<button disabled>${r} <small>· скоро</small></button>`:`<button data-r="${i}">${r.n}</button>`).join('')}
 function drawR(r){const[bar,beat]=per(r.sig,r.g),H=hits(r),bars=Math.ceil((Math.max(...H.map(x=>x.n))+1)/bar),Y={h:35,c:55,s:55,w:65,k:75,p:90},W=280/bar;
 const open=H.some(x=>x.m.includes('o'));let v=`<svg viewBox="0 0 340 ${bars*125}" role="img" aria-label="Нотный стан: ${r.n}">`;
@@ -580,7 +590,7 @@ rplay.onclick=()=>{if(rt)return rstop();dstop();loud();dc=dc&&dc.state!='closed'
 if(!noise){noise=dc.createBuffer(1,dc.sampleRate,dc.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
 pos=0;when=dc.currentTime+.08;rt=setInterval(sched,25);rplay.textContent='■ Стоп'};
 rtempo.oninput=()=>rbpm.textContent=rtempo.value;
-rlist.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined){cat=b.dataset.c<0?null:+b.dataset.c;list()}else show(LIB[cat][2][+b.dataset.r])};
+rlist.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mine)return mineClick(b);if(b.dataset.c!==undefined){cat=b.dataset.c=='mine'?'mine':b.dataset.c<0?null:+b.dataset.c;list()}else show(LIB[cat][2][+b.dataset.r])};
 rback.onclick=()=>{rstop();list()};
 list();
 function resetAudio(){
@@ -596,7 +606,7 @@ addEventListener('pageshow',e=>{if(e.persisted)resetAudio()});
 const KM={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11};
 let kbOct=4,heldKey=null;
 const showOct=()=>document.querySelectorAll('.ko').forEach(x=>x.textContent=kbOct);
-addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/^(SELECT|TEXTAREA)$/.test(t.tagName))return;
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(/^(SELECT|TEXTAREA)$/.test(t.tagName)||t.type=='text'))return;
 if(e.code=='KeyZ'||e.code=='KeyX'){kbOct=Math.max(0,Math.min(8,kbOct+(e.code=='KeyX'?1:-1)));showOct();e.preventDefault();return}
 if(!(e.code in KM))return;const where=!chd.hidden?'c':(!circle.hidden&&!bass&&!gtr)?'a':null;if(!where)return;
 const midi=12*(kbOct+1)+KM[e.code],b=(where=='c'?kb2:kbd).querySelector(`button[data-k="${midi}"]`);if(!b)return;e.preventDefault();
@@ -642,20 +652,24 @@ btst.onclick=()=>{tab(4);[ba,bb,bg,bc,bm].forEach(x=>x.setAttribute('aria-presse
 showOct();
 
 // ===== редактор барабанной партии =====
-const DI=[['cr','Крэш'],['rd','Райд'],['bl','Колокол райда'],['ho','Хай-хэт открытый'],['hc','Хай-хэт закрытый'],['cb','Ковбелл'],['ht','Альт-том'],['sn','Рабочий'],['ft','Напольный том'],['kk','Бас-бочка']];
+const DI=[['cr','Крэш','Крэш'],['rd','Райд','Райд'],['bl','Колокол райда','Колокол'],['ho','Хай-хэт открытый','ХХ откр.'],['hc','Хай-хэт закрытый','ХХ закр.'],['cb','Ковбелл','Ковбелл'],['ht','Альт-том','Альт-том'],['sn','Рабочий','Рабочий'],['ft','Напольный том','Нап. том'],['kk','Бас-бочка','Бочка']];
 const DSIG={'2/4':[1,1],'3/4':[1,1,1],'4/4':[1,1,1,1],'5/4':[1,1,1,1,1],'6/4':[1,1,1,1,1,1],'7/4':[1,1,1,1,1,1,1],'3/8':[3],'5/8':[3,2],'6/8':[3,3],'7/8':[2,2,3],'9/8':[3,3,3],'12/8':[3,3,3,3]};
 const DT=840,DMAX=4; // 840 делится на 1–8
 const DDIV4=[[1,'Четверти'],[2,'Восьмые'],[3,'Триоли'],[4,'16-е'],[5,'Квинтоли'],[6,'Секстоли'],[7,'Септоли'],[8,'32-е']];
 const DDIV8=[[1,'Восьмые'],[2,'16-е'],[3,'Триоли'],[4,'32-е']];
 const is8=sig=>sig.endsWith('/8');
 const cellsOf=(sig,bt,i)=>is8(sig)?DSIG[sig][i]*bt.div:bt.div;
-const tickOf=(bt,c)=>c*DT/bt.div; // позиция ноты внутри доли
+const tickOf=(bt,c)=>c*DT/bt.div;
 const newBeat=div=>({div,n:{}});
 const newBar=sig=>({sig,beats:DSIG[sig].map(()=>newBeat(is8(sig)?1:2))});
-let dbars=[newBar('4/4')],dbar=0,dsel=null,dbrush=2,dx=null,dout=null,dt=null,dpos=[0,0,0],dwhen=0,dopen=[],dtimers=[];
-function dload(){try{const s=JSON.parse(localStorage.getItem('krug-drums'));
-if(s&&Array.isArray(s.bars)&&s.bars.length&&s.bars.length<=DMAX&&s.bars.every(b=>DSIG[b.sig]&&b.beats.length==DSIG[b.sig].length&&b.beats.every(x=>x.div>0&&x.div<9&&x.n))){dbars=s.bars;dtempo.value=s.bpm||100}}catch(e){}}
-function dsave(){try{localStorage.setItem('krug-drums',JSON.stringify({bars:dbars,bpm:+dtempo.value}))}catch(e){}}
+const dclone=x=>JSON.parse(JSON.stringify(x));
+let dbars=[newBar('4/4')],dbar=0,dsel=null,dbrush=2,did=null,dx=null,dout=null,dt=null,dpos=[0,0,0],dwhen=0,dopen=[],dtimers=[];
+const dvalid=bars=>Array.isArray(bars)&&bars.length>0&&bars.length<=DMAX&&bars.every(b=>b&&DSIG[b.sig]&&Array.isArray(b.beats)&&b.beats.length==DSIG[b.sig].length&&b.beats.every(x=>x.div>0&&x.div<9&&x.n));
+function mine(){try{const a=JSON.parse(localStorage.getItem('krug-mine'));return Array.isArray(a)?a.filter(r=>r&&r.id&&dvalid(r.bars)):[]}catch(e){return[]}}
+function setMine(a){try{localStorage.setItem('krug-mine',JSON.stringify(a));return true}catch(e){return false}}
+function dload(){try{const x=JSON.parse(localStorage.getItem('krug-drums'));
+if(x&&dvalid(x.bars)){dbars=x.bars;dtempo.value=x.bpm||100;dname.value=x.name||'';did=x.id||null}}catch(e){}}
+function dsave(){try{localStorage.setItem('krug-drums',JSON.stringify({bars:dbars,bpm:+dtempo.value,name:dname.value,id:did}))}catch(e){}}
 
 // --- звук ---
 const dnoise=new WeakMap();
@@ -670,50 +684,82 @@ if(id=='kk'){dOsc(c,dEnv(c,out,t,1.2*v,.35),'sine',150,t,.35,45);dNz(c,dFilt(c,d
 else if(id=='sn'){dNz(c,dFilt(c,dEnv(c,out,t,.8*v,.2),'highpass',1800),t,.2);dOsc(c,dEnv(c,out,t,.55*v,.11),'triangle',240,t,.11,170)}
 else if(id=='hc'||id=='ho'){const dur=id=='ho'?.55:.055,g=dEnv(c,out,t,.3*v,dur),h=dFilt(c,g,'highpass',7000);metal(h,40,dur);dNz(c,h,t,dur);return g}
 else if(id=='cr'){const g=dEnv(c,out,t,.55*v,1.6),h=dFilt(c,g,'highpass',3500);dNz(c,h,t,1.6);metal(dFilt(c,dEnv(c,out,t,.12*v,1.1),'highpass',4000),103,1.1)}
-else if(id=='rd'){metal(dFilt(c,dEnv(c,out,t,.24*v,.9),'bandpass',5200,.8),80,.9);dOsc(c,dEnv(c,out,t,.18*v,.4),'triangle',3150,t,.4);dNz(c,dFilt(c,dEnv(c,out,t,.12*v,.5),'highpass',8000),t,.5)}
+else if(id=='rd'){metal(dFilt(c,dEnv(c,out,t,.13*v,.9),'bandpass',5200,.8),80,.9);dOsc(c,dEnv(c,out,t,.1*v,.4),'triangle',3150,t,.4);dNz(c,dFilt(c,dEnv(c,out,t,.07*v,.5),'highpass',8000),t,.5)}
 else if(id=='bl'){const g=dEnv(c,out,t,.28*v,.8);[[830,1],[1245,.8],[2090,.55],[3310,.3]].forEach(([f,a])=>{const k=c.createGain();k.gain.value=a;k.connect(g);dOsc(c,k,'sine',f,t,.8)});dOsc(c,dEnv(c,out,t,.07*v,.2),'square',1660,t,.2)}
 else if(id=='cb'){const g=dEnv(c,out,t,.6*v,.28),h=dFilt(c,g,'bandpass',800,1.2);dOsc(c,h,'square',545,t,.28);dOsc(c,h,'square',815,t,.28)}
 else{const hi=id=='ht';dOsc(c,dEnv(c,out,t,.9*v,hi?.3:.5),'sine',hi?260:130,t,hi?.3:.5,hi?165:75);dNz(c,dFilt(c,dEnv(c,out,t,.15*v,.05),'lowpass',hi?2500:1500),t,.05)}}
-const DVEL={1:.25,2:.7,3:1.15};
+const DVEL={1:.16,2:.6,3:1.5}; // тихий, обычный, акцент
+// мягкое ограничение только на пиках, чтобы разница в громкости сохранялась
+function dMaster(c){const w=c.createWaveShaper(),n=2048,cv=new Float32Array(n);
+for(let i=0;i<n;i++){const x=i/(n-1)*4-2,a=Math.abs(x);cv[i]=Math.sign(x)*(a<.8?a:.8+.2*Math.tanh((a-.8)/.2))}
+const pre=c.createGain(),half=c.createGain();pre.gain.value=.75;half.gain.value=.5;w.curve=cv;pre.connect(half).connect(w).connect(c.destination);return pre}
 function dctx(){if(ac||busy){loud();if(dx){dx.close();dx=null}}
-if(!dx||dx.state=='closed'){dx=new AudioContext();dout=dx.createDynamicsCompressor();dout.connect(dx.destination);dopen=[]}dx.resume();return dx}
+if(!dx||dx.state=='closed'){dx=new AudioContext();dout=dMaster(dx);dopen=[]}dx.resume();return dx}
 function dPlayHit(id,t,level){if(id=='hc'||id=='ho'){dopen.forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.012)});dopen=[]}
 const g=drumHit(dx,dout,id,t,DVEL[level]);if(id=='ho')dopen.push(g)}
 
-// --- сетка ---
-function drender(){const bar=dbars[dbar],e8=is8(bar.sig);if(dsel!==null&&dsel>=bar.beats.length)dsel=null;
-dbarrow.innerHTML=dbars.map((b,i)=>`<button data-bar="${i}" aria-pressed="${i==dbar}">${i+1}</button>`).join('')+
-`<button data-act="add" aria-label="Добавить пустой такт" ${dbars.length>=DMAX?'disabled':''}>＋</button><button data-act="copy" aria-label="Копировать такт" ${dbars.length>=DMAX?'disabled':''}>⧉</button><button data-act="del" aria-label="Удалить такт" ${dbars.length<2?'disabled':''}>✕</button>`;
-dsig.value=bar.sig;
-const sc=dsel===null?bar.beats:[bar.beats[dsel]],same=sc.every(x=>x.div==sc[0].div)?sc[0].div:0;
-ddiv.innerHTML=(same?'':'<option value="0" selected disabled>разные</option>')+(e8?DDIV8:DDIV4).map(([d,n])=>`<option value="${d}"${d==same?' selected':''}>${n}</option>`).join('');
-dscope.textContent=dsel===null?'все доли':'доля '+(dsel+1);
-let h='<div class="dr head"><b></b>'+bar.beats.map((bt,i)=>`<button class="dbeat" data-beat="${i}" aria-pressed="${i==dsel}" style="width:${cellsOf(bar.sig,bt,i)*32-2}px">${i+1}</button>`).join('')+'</div>';
-for(const[id,name]of DI)h+=`<div class="dr"><b>${name}</b>`+bar.beats.map((bt,i)=>'<span class="dg">'+Array.from({length:cellsOf(bar.sig,bt,i)},(_,c)=>{const v=(bt.n[id]||{})[tickOf(bt,c)]||0;
-return `<button class="dc v${v}" data-i="${id}" data-beat="${i}" data-c="${c}" aria-label="${name}, доля ${i+1}, позиция ${c+1}" aria-pressed="${!!v}"></button>`}).join('')+'</span>').join('')+'</div>';
-const x=dgrid.scrollLeft;dgrid.innerHTML=h;dgrid.scrollLeft=x}
-dgrid.onclick=e=>{const b=e.target.closest('button');if(!b)return;const bar=dbars[dbar],i=+b.dataset.beat;
-if(b.classList.contains('dbeat')){dsel=dsel===i?null:i;return drender()}
-const bt=bar.beats[i],id=b.dataset.i,k=tickOf(bt,+b.dataset.c),row=bt.n[id]||(bt.n[id]={});
+// --- поле с тактами ---
+const dmsgShow=t=>{dmsg.textContent=t};
+function drender(){
+const scroll=[...dgrid.querySelectorAll('.bscroll')].map(x=>x.scrollLeft);
+dbar=Math.min(dbar,dbars.length-1);
+const used=DI.filter(([id])=>dbars.some(b=>b.beats.some(x=>x.n[id]&&Object.keys(x.n[id]).length))),rows=dcompact.checked&&used.length?used:DI;
+dgrid.innerHTML=dbars.map((bar,b)=>{const e8=is8(bar.sig),sel=dsel&&dsel[0]==b?dsel[1]:null,sc=sel===null?bar.beats:[bar.beats[sel]],same=sc.every(x=>x.div==sc[0].div)?sc[0].div:0;
+const opts=(same?'':'<option value="0" selected disabled>разные</option>')+(e8?DDIV8:DDIV4).map(([d,n])=>`<option value="${d}"${d==same?' selected':''}>${n}</option>`).join('');
+const beat=(i,inner)=>{const n=cellsOf(bar.sig,bar.beats[i],i);return `<span class="dg" style="flex-grow:${DSIG[bar.sig][i]};min-width:${n*15-1}px">${inner(n)}</span>`};
+let h=`<div class="bar${b==dbar?' act':''}" data-bar="${b}"><div class="bhead"><b>Такт ${b+1}</b><select class="bsig" aria-label="Размер такта ${b+1}">${Object.keys(DSIG).map(x=>`<option${x==bar.sig?' selected':''}>${x}</option>`).join('')}</select><select class="bdiv" aria-label="Деление такта ${b+1}">${opts}</select>`+
+`<button data-act="copy" aria-label="Копировать такт ${b+1}" ${dbars.length>=DMAX?'disabled':''}>⧉</button><button data-act="clear" aria-label="Очистить такт ${b+1}">⌫</button><button data-act="del" aria-label="Удалить такт ${b+1}" ${dbars.length<2?'disabled':''}>✕</button></div><div class="bscroll"><div class="binner">`;
+h+='<div class="dr"><b></b>'+bar.beats.map((x,i)=>beat(i,()=>`<button class="dbeat" data-beat="${i}" aria-pressed="${i===sel}">${i+1}</button>`)).join('')+'</div>';
+for(const[id,name,short]of rows)h+=`<div class="dr"><b>${short}</b>`+bar.beats.map((bt,i)=>beat(i,n=>Array.from({length:n},(_,c)=>{const v=(bt.n[id]||{})[tickOf(bt,c)]||0;
+return `<button class="dc v${v}" data-i="${id}" data-beat="${i}" data-c="${c}" aria-label="${name}, такт ${b+1}, доля ${i+1}, позиция ${c+1}" aria-pressed="${!!v}"></button>`}).join(''))).join('')+'</div>';
+return h+'</div></div></div>'}).join('');
+dgrid.querySelectorAll('.bscroll').forEach((x,i)=>x.scrollLeft=scroll[i]||0);
+dadd.disabled=dbars.length>=DMAX;dcopy.disabled=!did;dsave1.textContent=did?'Сохранить изменения':'Сохранить в библиотеку'}
+const dchanged=()=>{dsave();dmsgShow('');drender()};
+dgrid.onclick=e=>{const box=e.target.closest('.bar');if(!box)return;const b=+box.dataset.bar,bar=dbars[b],btn=e.target.closest('button');
+dbar=b;if(!btn){dgrid.querySelectorAll('.bar').forEach(x=>x.classList.toggle('act',x==box));return}
+const act=btn.dataset.act;
+if(act=='copy'){if(dbars.length<DMAX){dbars.splice(b+1,0,dclone(bar));dbar=b+1;dsel=null}return dchanged()}
+if(act=='del'){if(dbars.length>1&&confirm('Удалить такт '+(b+1)+'?')){dbars.splice(b,1);dsel=null;dchanged()}return}
+if(act=='clear'){if(confirm('Очистить такт '+(b+1)+'?')){bar.beats.forEach(x=>x.n={});dchanged()}return}
+const i=+btn.dataset.beat;
+if(btn.classList.contains('dbeat')){dsel=dsel&&dsel[0]==b&&dsel[1]==i?null:[b,i];return drender()}
+const bt=bar.beats[i],id=btn.dataset.i,k=tickOf(bt,+btn.dataset.c),row=bt.n[id]||(bt.n[id]={});
 if(row[k]==dbrush)delete row[k];else{row[k]=dbrush;const other={hc:'ho',ho:'hc'}[id];if(other&&bt.n[other])delete bt.n[other][k];if(!dt){route();dctx();dPlayHit(id,dx.currentTime+.01,dbrush)}}
-dsave();drender()};
-dbarrow.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
-if(a=='add'&&dbars.length<DMAX){dbars.splice(dbar+1,0,newBar(dbars[dbar].sig));dbar++}
-else if(a=='copy'&&dbars.length<DMAX){dbars.splice(dbar+1,0,JSON.parse(JSON.stringify(dbars[dbar])));dbar++}
-else if(a=='del'&&dbars.length>1){if(!confirm('Удалить такт '+(dbar+1)+'?'))return;dbars.splice(dbar,1);dbar=Math.min(dbar,dbars.length-1)}
-else if(b.dataset.bar)dbar=+b.dataset.bar;
-dsel=null;dgrid.scrollLeft=0;dsave();drender()};
-dsig.onchange=()=>{const old=dbars[dbar],nb=newBar(dsig.value);
-if(is8(old.sig)==is8(nb.sig))nb.beats=nb.beats.map((b,i)=>{const o=old.beats[i];if(!o)return b;if(!is8(nb.sig))return o;
+dchanged()};
+dgrid.onchange=e=>{const box=e.target.closest('.bar');if(!box)return;const b=+box.dataset.bar,old=dbars[b];dbar=b;
+if(e.target.classList.contains('bsig')){const nb=newBar(e.target.value);
+if(is8(old.sig)==is8(nb.sig))nb.beats=nb.beats.map((x,i)=>{const o=old.beats[i];if(!o)return x;if(!is8(nb.sig))return o;
 const max=DSIG[nb.sig][i]*DT,n={};for(const id in o.n)for(const k in o.n[id])if(+k<max)(n[id]||(n[id]={}))[k]=o.n[id][k];return{div:o.div,n}});
-dbars[dbar]=nb;dsel=null;dsave();drender()};
-ddiv.onchange=()=>{const bar=dbars[dbar],d=+ddiv.value;bar.beats.forEach((bt,i)=>{if(dsel!==null&&i!=dsel)return;bt.div=d;
-// остаются только ноты, попадающие в новую сетку
-for(const id in bt.n)for(const k in bt.n[id])if(+k%(DT/d))delete bt.n[id][k]});dsave();drender()};
+dbars[b]=nb;dsel=null}
+else{const d=+e.target.value;old.beats.forEach((bt,i)=>{if(dsel&&dsel[0]==b&&i!=dsel[1])return;bt.div=d;
+for(const id in bt.n)for(const k in bt.n[id])if(+k%(DT/d))delete bt.n[id][k]})}
+dchanged()};
+dadd.onclick=()=>{if(dbars.length>=DMAX)return;dbars.push(newBar(dbars.at(-1).sig));dbar=dbars.length-1;dsel=null;dchanged();dgrid.lastElementChild.scrollIntoView({block:'nearest'})};
 dbr.onclick=e=>{const b=e.target.closest('button');if(!b)return;dbrush=+b.dataset.v;dbr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
-dclear.onclick=()=>{if(!confirm('Очистить такт '+(dbar+1)+'?'))return;dbars[dbar].beats.forEach(b=>b.n={});dsave();drender()};
+dcompact.onchange=drender;
 dtempo.oninput=()=>{dbpm.textContent=dtempo.value;dsave()};
+dname.oninput=()=>{dsave();dmsgShow('')};
+dname.onkeydown=e=>{if(e.key=='Enter')dname.blur()};
 
+// --- свои ритмы ---
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dhasNotes=()=>dbars.some(b=>b.beats.some(x=>Object.values(x.n).some(r=>Object.keys(r).length)));
+function dunsaved(){const r=mine().find(x=>x.id==did);return r?JSON.stringify([r.bars,r.bpm,r.name])!=JSON.stringify([dbars,+dtempo.value,dname.value]):dhasNotes()}
+function dstore(asCopy){const a=mine();let r=!asCopy&&a.find(x=>x.id==did);
+let name=dname.value.trim()||'Мой ритм '+(a.length+1);if(asCopy&&a.some(x=>x.name==name))name=(name+' (копия)').slice(0,40);
+if(!r){r={id:newId()};a.push(r)}Object.assign(r,{name,bpm:+dtempo.value,bars:dclone(dbars)});
+if(!setMine(a))return dmsgShow('Не получилось сохранить: браузер не разрешает запись (например, в частном режиме).');
+did=r.id;dname.value=name;dsave();drender();list();dmsgShow('Сохранено: «'+name+'» в разделе «Мои ритмы».')}
+dsave1.onclick=()=>dstore(false);dcopy.onclick=()=>dstore(true);
+dnew.onclick=()=>{if(dunsaved()&&!confirm('Несохранённые изменения пропадут. Начать новый ритм?'))return;dstop();dbars=[newBar('4/4')];dbar=0;dsel=null;did=null;dname.value='';dtempo.value=100;dbpm.textContent=100;dchanged()};
+function mineClick(b){const id=b.dataset.id,a=mine(),r=a.find(x=>x.id==id);if(!r)return list();
+if(b.dataset.mine=='open'){if(id!=did){if(dunsaved()&&!confirm('Несохранённые изменения в редакторе пропадут. Открыть «'+r.name+'»?'))return;
+dstop();dbars=dclone(r.bars);did=r.id;dname.value=r.name;dtempo.value=r.bpm;dbpm.textContent=r.bpm;dbar=0;dsel=null;dsave()}dmsgShow('');mview(true);scrollTo(0,0)}
+else if(b.dataset.mine=='ren'){const n=(prompt('Новое название ритма',r.name)||'').trim().slice(0,40);if(!n)return;r.name=n;if(setMine(a)){if(id==did){dname.value=n;dsave()}list()}}
+else if(confirm('Удалить ритм «'+r.name+'» из библиотеки?')){setMine(a.filter(x=>x.id!=id));if(id==did){did=null;dsave();drender()}list()}}
+function mineList(){const a=mine(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+return '<button data-c="-1">‹ Все категории</button><h2>Мои ритмы</h2>'+(a.length?a.map(r=>`<div class="mine"><button data-mine="open" data-id="${esc(r.id)}">${esc(r.name)} <small>· тактов: ${r.bars.length}</small></button><button data-mine="ren" data-id="${esc(r.id)}" aria-label="Переименовать">✎</button><button data-mine="del" data-id="${esc(r.id)}" aria-label="Удалить">✕</button></div>`).join(''):'<p>Пока пусто. Собери партию в редакторе и нажми «Сохранить в библиотеку».</p>')}
 // --- воспроизведение ---
 function dschedule(){while(dwhen<dx.currentTime+.12){
 let[b,i,c]=dpos;if(donly.checked)b=dbar;if(b>=dbars.length)b=0;const bar=dbars[b];if(i>=bar.beats.length){i=0;c=0}
@@ -723,16 +769,15 @@ for(const id in bt.n)if(bt.n[id][k])dPlayHit(id,dwhen,bt.n[id][k]);
 if(dclick.checked&&c==0){const f=i?900:1400;dOsc(dx,dEnv(dx,dout,dwhen,.4,.05),'sine',f,dwhen,.05)}
 dtimers.push(setTimeout(dcursor,Math.max(0,(dwhen-dx.currentTime)*1000),b,i,c));if(dtimers.length>40)dtimers.shift();
 dwhen+=dur;c++;if(c>=cells){c=0;i++;if(i>=bar.beats.length){i=0;if(!donly.checked)b=(b+1)%dbars.length}}dpos=[b,i,c]}}
-function dcursor(b,i,c){if(!dt)return;if(b!=dbar){dbar=b;dsel=null;dgrid.scrollLeft=0;drender()}
-dgrid.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));const l=dgrid.querySelectorAll(`.dc[data-beat="${i}"][data-c="${c}"]`);l.forEach(x=>x.classList.add('now'));
-if(l[0]){const r=l[0].getBoundingClientRect(),g=dgrid.getBoundingClientRect();if(r.right>g.right-4||r.left<g.left+92)dgrid.scrollLeft+=r.left-g.left-96}}
+function dcursor(b,i,c){if(!dt)return;const box=dgrid.children[b];if(!box)return;if(b!=dbar){dbar=b;[...dgrid.children].forEach(x=>x.classList.toggle('act',x==box));box.scrollIntoView({block:'nearest'})}
+dgrid.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));const l=box.querySelectorAll(`.dc[data-beat="${i}"][data-c="${c}"]`);l.forEach(x=>x.classList.add('now'));
+const w=box.querySelector('.bscroll');if(l[0]){const r=l[0].getBoundingClientRect(),g=w.getBoundingClientRect();if(r.right>g.right||r.left<g.left+56)w.scrollLeft+=r.left-g.left-60}}
 function dstop(){if(!dt)return;clearInterval(dt);dt=null;dtimers.forEach(clearTimeout);dtimers=[];dplay.textContent='▶ Играть';dgrid.querySelectorAll('.now').forEach(x=>x.classList.remove('now'))}
 dplay.onclick=()=>{if(dt)return dstop();rstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}
 loud();dctx();dpos=[donly.checked?dbar:0,0,0];dwhen=dx.currentTime+.08;dt=setInterval(dschedule,25);dplay.textContent='■ Стоп'};
 function mview(ed){mlib.hidden=ed;med.hidden=!ed;mtl.setAttribute('aria-pressed',!ed);mte.setAttribute('aria-pressed',ed);if(ed){rstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}drender()}else dstop()}
 mtl.onclick=()=>mview(false);mte.onclick=()=>mview(true);
-dsig.innerHTML=Object.keys(DSIG).map(x=>`<option>${x}</option>`).join('');
-dload();dbpm.textContent=dtempo.value;drender();
+dload();dbpm.textContent=dtempo.value;drender();list();
 
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
