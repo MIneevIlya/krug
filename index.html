@@ -129,7 +129,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .dsr button,.dsr .dsfile{flex:0 0 auto;width:auto;min-width:44px;height:44px;margin:0;padding:0 10px}.dsr .dsfile{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px}
 .dsr input[type=range]{flex:1.2;min-width:0;margin:0;accent-color:var(--prim)}.dsr output{flex:0 0 5ch;text-align:right;font-size:13px}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-#circle.ten h2{margin-top:4px}
+#circle.ten h2{margin-top:4px}#circle.ten #n{font-size:21px;line-height:1.4;color:var(--ink)}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
 .mrow input[type=range]{flex:1;min-width:0;width:auto;margin:0;accent-color:var(--prim)}
@@ -305,7 +305,8 @@ return v+'</svg>'}
 let bctx;const bbuf={};
 f.onchange=e=>{if(e.target.id=='al'){alts=e.target.checked;draw()}};
 const NM=m=>['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'][m%12]+(Math.floor(m/12)-1);
-function showLab(s){plab.innerHTML=`<span><b>на ${tenor?'теноре':'альте'}:</b> ${s+TR()>=58&&s+TR()<=90?NM(s+TR()):'вне диапазона'}</span><span><b>звучит как:</b> ${NM(s)}</span>`}
+const PN=m=>NM(m).replace(/-?\d+$/,'');
+function showLab(s){plab.innerHTML=`<span><b>на ${tenor?'теноре':'альте'}:</b> ${s+TR()>=58&&s+TR()<=90?PN(s+TR()):'вне диапазона'}</span><span><b>звучит как:</b> ${PN(s)}</span>`}
 function route(){if(navigator.audioSession&&!ac)navigator.audioSession.type='playback'}
 function ding(m){route();kc=SC();kc.resume();const t=kc.currentTime,g=kc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.02);g.gain.setTargetAtTime(0,t+.35,.35);g.connect(kc.destination);
 [1,2,3].forEach((k,j)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,.4,.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+2.2)})}
@@ -320,7 +321,7 @@ const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
 const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
-if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;circle.classList.toggle('ten',tenor);(tenor?metslot:bk2).before(tuT);bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
+if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;f.hidden=tenor;circle.classList.toggle('ten',tenor);(tenor?metslot:bk2).before(tuT);bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
 f.innerHTML=gtr?guitar(a):bass?neck(a):sax(a);
 t.textContent=key+(tenor?'':' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+')')+', '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
