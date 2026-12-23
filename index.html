@@ -125,9 +125,14 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #tuT.ok #tuTneedle{background:#2e9e5b}#tuT.ok .cside strong{color:#2e9e5b}
 .dr .dmute{width:100%;margin:0;padding:2px 0;min-width:0;min-height:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:left;white-space:nowrap}
 .dr.muted .dg{opacity:.35}.dr.muted .dmute{opacity:.55}
-.dsr{display:flex;align-items:center;gap:6px;margin:6px 0}.dsr span{flex:1;min-width:0;display:flex;flex-direction:column}.dsr small{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dsr button,.dsr .dsfile{flex:0 0 auto;width:auto;min-width:44px;height:44px;margin:0;padding:0 10px}.dsr .dsfile{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px}
-.dsr input[type=range]{flex:1.2;min-width:0;margin:0;accent-color:var(--prim)}.dsr output{flex:0 0 5ch;text-align:right;font-size:13px}
+#dslist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.ch.met{background:transparent;border-style:dashed}
+.ch output{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--prim)}
+.ch span{font-size:10px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px}
+.ch input[type=range]{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;touch-action:none}
+.ch input::-webkit-slider-runnable-track{width:6px;height:100%;margin:0 auto;border-radius:3px;background:linear-gradient(to top,var(--prim) var(--v),var(--line) var(--v))}
+.ch input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:18px;margin-left:-11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--card) 7px,var(--prim) 7px,var(--prim) 9px,var(--card) 9px),#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
 #circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
@@ -198,9 +203,9 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="mrow"><select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select><button id="tapb">Tap</button><button id="play">Старт</button></div>
 <div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></div></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
 <p id="pa"></p>
-</div><section id="me" hidden><div class="dline" id="mtabs"><button id="mtl" aria-pressed="true">Библиотека</button><button id="mte" aria-pressed="false">Редактор партии</button></div><div id="mlib"><div id="rlist"></div><button id="dexp">Выгрузить мои ритмы в файл</button><p class="dhint" id="dsmsg" aria-live="polite"></p></div><div id="med" hidden>
+</div><section id="me" hidden><div class="dline" id="mtabs"><button id="mtl" aria-pressed="true">Библиотека</button><button id="mte" aria-pressed="false">Редактор</button></div><div id="mlib"><div id="rlist"></div><button id="dexp">Выгрузить мои ритмы в файл</button><p class="dhint" id="dsmsg" aria-live="polite"></p></div><div id="med" hidden>
 <input type="text" id="dname" maxlength="40" placeholder="Название ритма" aria-label="Название ритма" autocomplete="off" enterkeyhint="done">
-<div class="dline"><button id="dsave1">Сохранить в библиотеку</button><button id="dcopy">Сохранить копию</button><button id="dnew">Новый</button></div>
+<div class="dline"><button id="dsave1">Сохранить в библиотеку</button><button id="dnew">Новый</button></div>
 <p class="dhint" id="dmsg" aria-live="polite"></p>
 <div class="dline dplayline"><button id="dplay">▶ Играть</button><input type="range" id="dtempo" min="40" max="300" value="100" aria-label="Темп партии"><b id="dbpm"></b></div>
 <div class="dline" id="dbr"><button data-v="2" aria-pressed="true">Обычный</button><button data-v="3" aria-pressed="false">Акцент ></button><button data-v="1" aria-pressed="false">Тихий •</button></div>
@@ -633,16 +638,17 @@ let peak=0;for(let c=0;c<buf.numberOfChannels;c++)for(const v of buf.getChannelD
 let first=buf.length;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<first;i++)if(Math.abs(d[i])>peak*.05){first=i;break}}
 const off=first<buf.length?Math.max(0,first/buf.sampleRate-.001):0;
 return{buf,name,off,norm:peak?Math.min(8,1/peak):1}}
-const MIX=[...DI,['click','Метроном']];
+const MIX=[...DI,['click','Метроном','Метр.']];
 let dmix={};try{dmix=JSON.parse(localStorage.getItem('krug-mix'))||{}}catch(e){}
 const mixVal=id=>dmix[id]??100,mixGain=id=>(mixVal(id)/100)**2,dbus={};
 // у каждой дорожки свой регулятор между звуком и общим выходом
 function bus(id){let g=dbus[id];if(!g||g.context!=dx){g=dbus[id]=dx.createGain();g.gain.value=mixGain(id);g.connect(dout)}return g}
-function dsndList(){dslist.innerHTML=MIX.map(([id,name])=>`<div class="dsr"><span><b>${name}</b><small>${drepo[id]?drepo[id].name:''}</small></span><input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}"><output>${mixVal(id)}%</output></div>`).join('')}
-dslist.oninput=e=>{const x=e.target,id=x.dataset.i;dmix[id]=+x.value;x.nextElementSibling.textContent=x.value+'%';if(dbus[id])dbus[id].gain.value=mixGain(id);try{localStorage.setItem('krug-mix',JSON.stringify(dmix))}catch(e){}};
+const fill=x=>x.style.setProperty('--v',x.value/1.5+'%');
+function dsndList(){dslist.innerHTML=MIX.map(([id,name,short])=>`<div class="ch${id=='click'?' met':''}"><output>${mixVal(id)}</output><input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}" aria-orientation="vertical"><span>${short||name}</span></div>`).join('');dslist.querySelectorAll('input').forEach(fill)}
+dslist.oninput=e=>{const x=e.target,id=x.dataset.i;dmix[id]=+x.value;x.previousElementSibling.textContent=x.value;fill(x);if(dbus[id])dbus[id].gain.value=mixGain(id);try{localStorage.setItem('krug-mix',JSON.stringify(dmix))}catch(e){}};
 // отпустил ползунок: слышно, что получилось
 dslist.onchange=e=>{const id=e.target.dataset.i;if(dt||id=='click'||dmute[id])return;route();dctx();dPlayHit(id,dx.currentTime+.02,2)};
-async function dsndLoad(){dsndList();await Promise.all(DI.map(([id])=>drepoLoad(id)));dsndList()}
+async function dsndLoad(){dsndList();await Promise.all(DI.map(([id])=>drepoLoad(id)))}
 // ритмы из library.json на GitHub: каждый добавляется один раз, удалённые не возвращаются
 async function dlibLoad(){try{const r=await fetch('library.json');if(!r.ok)return;const add=await r.json();
 let seen=[];try{seen=JSON.parse(localStorage.getItem('krug-seen'))||[]}catch(e){}
@@ -670,7 +676,7 @@ for(const[id,name,short]of rows)h+=`<div class="dr${dmute[id]?' muted':''}"><b><
 return `<button class="dc v${v}" data-i="${id}" data-beat="${i}" data-c="${c}" aria-label="${name}, такт ${b+1}, доля ${i+1}, позиция ${c+1}" aria-pressed="${!!v}"></button>`}).join(''))).join('')+'</div>';
 return h+'</div></div></div>'}).join('');
 dgrid.querySelectorAll('.bscroll').forEach((x,i)=>x.scrollLeft=scroll[i]||0);
-dadd.disabled=dbars.length>=DMAX;dcopy.disabled=!did;dsave1.textContent=did?'Сохранить изменения':'Сохранить в библиотеку'}
+dadd.disabled=dbars.length>=DMAX;dsave1.textContent=did?'Сохранить изменения':'Сохранить в библиотеку'}
 const dchanged=()=>{dsave();dmsgShow('');drender()};
 dgrid.onclick=e=>{const box=e.target.closest('.bar');if(!box)return;const b=+box.dataset.bar,bar=dbars[b],btn=e.target.closest('button');
 dbar=b;if(btn&&btn.dataset.mute){const m=btn.dataset.mute;if(dmute[m])delete dmute[m];else dmute[m]=1;try{localStorage.setItem('krug-mute',JSON.stringify(dmute))}catch(e){}return drender()}
@@ -708,7 +714,7 @@ let name=dname.value.trim()||'Мой ритм '+(a.length+1);if(asCopy&&a.some(x
 if(!r){r={id:newId()};a.push(r)}Object.assign(r,{name,bpm:+dtempo.value,bars:dclone(dbars)});
 if(!setMine(a))return dmsgShow('Не получилось сохранить: браузер не разрешает запись (например, в частном режиме).');
 did=r.id;dname.value=name;dsave();drender();list();dmsgShow('Сохранено: «'+name+'» в разделе «Мои ритмы».')}
-dsave1.onclick=()=>dstore(false);dcopy.onclick=()=>dstore(true);
+dsave1.onclick=()=>dstore(false);
 dnew.onclick=()=>{if(dunsaved()&&!confirm('Несохранённые изменения пропадут. Начать новый ритм?'))return;dstop();dbars=[newBar('4/4')];dbar=0;dsel=null;did=null;dname.value='';dtempo.value=100;dbpm.textContent=100;dchanged()};
 function mineClick(b){const id=b.dataset.id,a=mine(),r=a.find(x=>x.id==id);if(!r)return list();
 if(b.dataset.mine=='open'){if(id!=did){if(dunsaved()&&!confirm('Несохранённые изменения в редакторе пропадут. Открыть «'+r.name+'»?'))return;
