@@ -125,12 +125,12 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #tuT.ok #tuTneedle{background:#2e9e5b}#tuT.ok .cside strong{color:#2e9e5b}
 .dr .dmute{width:100%;margin:0;padding:2px 0;min-width:0;min-height:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:left;white-space:nowrap}
 .dr.muted .dg{opacity:.35}.dr.muted .dmute{opacity:.55}
-#dslist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
-.ch{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+#dslist{display:flex;gap:6px;margin-top:10px;padding:2px 2px 10px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.ch{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
 .ch.met{background:transparent;border-style:dashed}
 .ch output{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--prim)}
 .ch span{font-size:10px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px}
-.ch input[type=range]{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;touch-action:none}
+.ch input[type=range]{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;touch-action:pan-x}
 .ch input::-webkit-slider-runnable-track{width:6px;height:100%;margin:0 auto;border-radius:3px;background:linear-gradient(to top,var(--prim) var(--v),var(--line) var(--v))}
 .ch input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:18px;margin-left:-11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--card) 7px,var(--prim) 7px,var(--prim) 9px,var(--card) 9px),#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
