@@ -582,7 +582,7 @@ btst.onclick=()=>{tab(4);[ba,bb,bg,bc,bm].forEach(x=>x.setAttribute('aria-presse
 showOct();
 
 // ===== редактор барабанной партии =====
-const DI=[['cr','Крэш','Крэш'],['cb','Ковбелл','Ковбелл'],['bl','Колокол райда','Колокол'],['rd','Райд','Райд'],['ht','Альт-том','Альт-том'],['ft','Напольный том','Нап. том'],['ho','Хай-хэт открытый','ХХ откр.'],['hc','Хай-хэт закрытый','ХХ закр.'],['sn','Рабочий','Рабочий'],['kk','Бас-бочка','Бочка']];
+const DI=[['cr','Крэш','Крэш'],['cb','Ковбелл','Ковбелл'],['bl','Колокол райда','Колокол'],['rd','Райд','Райд'],['ht','Альт-том','Альт-том'],['ft','Напольный том','Нап. том'],['ho','Хай-хэт открытый','ХХ откр.'],['hc','Хай-хэт закрытый','ХХ закр.'],['rm','Римшот','Римшот'],['sn','Рабочий','Рабочий'],['kk','Бас-бочка','Бочка']];
 const DSIG={'2/4':[1,1],'3/4':[1,1,1],'4/4':[1,1,1,1],'5/4':[1,1,1,1,1],'6/4':[1,1,1,1,1,1],'7/4':[1,1,1,1,1,1,1],'3/8':[3],'5/8':[3,2],'6/8':[3,3],'7/8':[2,2,3],'9/8':[3,3,3],'12/8':[3,3,3,3]};
 const DT=840,DMAX=4; // 840 делится на 1–8
 const DDIV4=[[1,'Четверти'],[2,'Восьмые'],[3,'Триоли'],[4,'16-е'],[5,'Квинтоли'],[6,'Секстоли'],[7,'Септоли'],[8,'32-е']];
@@ -611,6 +611,7 @@ function dNz(c,to,t,dur){const s=c.createBufferSource();s.buffer=dNoise(c);s.con
 function drumHit(c,out,id,t,v){
 const metal=(to,base,dur)=>[2,3,4.16,5.43,6.79,8.21].forEach(r=>dOsc(c,to,'square',base*r,t,dur));
 if(id=='kk'){dOsc(c,dEnv(c,out,t,1.2*v,.35),'sine',150,t,.35,45);dNz(c,dFilt(c,dEnv(c,out,t,.25*v,.02),'lowpass',3000),t,.02)}
+else if(id=='rm'){dOsc(c,dEnv(c,out,t,.7*v,.05),'triangle',1700,t,.05);dOsc(c,dEnv(c,out,t,.45*v,.09),'sine',450,t,.09);dNz(c,dFilt(c,dEnv(c,out,t,.35*v,.03),'highpass',2500),t,.03)}
 else if(id=='sn'){dNz(c,dFilt(c,dEnv(c,out,t,.8*v,.2),'highpass',1800),t,.2);dOsc(c,dEnv(c,out,t,.55*v,.11),'triangle',240,t,.11,170)}
 else if(id=='hc'||id=='ho'){const dur=id=='ho'?.55:.055,g=dEnv(c,out,t,.3*v,dur),h=dFilt(c,g,'highpass',7000);metal(h,40,dur);dNz(c,h,t,dur);return g}
 else if(id=='cr'){const g=dEnv(c,out,t,.55*v,1.6),h=dFilt(c,g,'highpass',3500);dNz(c,h,t,1.6);metal(dFilt(c,dEnv(c,out,t,.12*v,1.1),'highpass',4000),103,1.1)}
