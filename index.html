@@ -199,7 +199,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <p id="no"></p><div id="kb2" class="kb"></div><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div>
 <h2 id="dh"></h2><p>Это аккорды, построенные только из нот выбранной гаммы, на каждой её ступени по порядку (римская цифра это номер ступени). Они хорошо звучат вместе, из них собирают песни, например I – V – vi – IV.</p><div id="dia" class="row"></div>
 <h2>Подбор по мелодии</h2><p>Отметь ноты мелодии. Покажу аккорды, в которых есть все эти ноты. ★ значит, что аккорд целиком из нот текущей тональности.</p><div class="row" id="mel"></div><div class="row" id="melres"></div></section>
-<section id="tst" hidden><div class="row"><button id="tt1" aria-pressed="true">Тест 1: аппликатура</button><button id="tt2" aria-pressed="false">Тест 2: схемы</button></div><p id="tsc"></p><div id="tq"></div><div id="topt" class="row"></div><p id="tfb"></p><div class="row"><button id="tnx" hidden>Дальше ›</button><button id="trs">Сбросить счёт</button></div></section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div></section></main><script>
+<section id="tst" hidden><div class="row"><button id="tt1" aria-pressed="true">Тест 1: аппликатура</button><button id="tt2" aria-pressed="false">Тест 2: схемы</button></div><p id="tsc"></p><div id="tq"></div><div id="topt" class="row"></div><p id="tfb"></p><div class="row"><button id="tnx" hidden>Дальше ›</button><button id="trs">Сбросить счёт</button></div></section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div><h2>Звук</h2><p id="sdiag">Выход звука: включите тюнер, чтобы увидеть.</p></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
 const maj=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'],mn=['A','E','B','F#','C#','G#','Eb','Bb','F','C','G','D'];
 const M=[
@@ -340,15 +340,32 @@ const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
 const RUN=['До','До-диез','Ре','Ре-диез','Ми','Фа','Фа-диез','Соль','Соль-диез','Ля','Си-бемоль','Си'],w=(bass||gtr)?n:n+9;ru.textContent=RUN[w%12];note.textContent=SN[w%12]+(Math.floor(w/12)-1);tuTn.textContent=SN[(n+2)%12];tuTc.textContent=SN[n%12];conc.textContent=(bass||gtr)?'':'конц. '+SN[n%12]+(Math.floor(n/12)-1)+' · '+RUN[n%12];needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
 info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c}
 let off=false,busy=false;
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent=''}
-async function start(){if(ac||busy)return;busy=true;
+// iPhone: при включённом микрофоне просим Safari играть через нижний (громкий) динамик.
+// Беззвучный элемент нужен только для выбора выхода, сам звук через него не идёт, задержки не добавляется.
+const isPhone=/iPhone/.test(navigator.userAgent);
+let spk=null;
+function silentWav(){const n=4000,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),t=(o,x)=>[...x].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);
+return 'data:audio/wav;base64,'+btoa(String.fromCharCode(...b))}
+const sdiagShow=t=>{sdiag.textContent='Выход звука: '+t};
+function armSpeaker(){if(!isPhone)return;if(!spk){spk=new Audio(silentWav());spk.loop=true}spk.play().catch(()=>{})} // вызывать прямо из нажатия
+async function toSpeaker(){if(!isPhone||!ac||!spk)return;
+if(!spk.setSinkId)return sdiagShow('эта версия Safari не даёт выбирать динамик');
+try{const outs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind=='audiooutput'),names=outs.map(d=>d.label||'без названия').join(', ')||'список пуст';
+const speaker=outs.find(d=>/speaker|динамик/i.test(d.label)&&!/receiver|earpiece|разговор/i.test(d.label));
+// при наушниках или внешней колонке выход не трогаем
+const external=outs.some(d=>/headphone|headset|airpods|bluetooth|наушник|гарнитур/i.test(d.label));
+if(!speaker||external)return sdiagShow((external?'подключены наушники, оставлен как есть':'нижний динамик не найден')+' ('+names+')');
+await spk.setSinkId(speaker.deviceId);sdiagShow('запрошен нижний динамик ('+names+')')}catch(e){sdiagShow('не удалось выбрать динамик: '+e.name)}}
+function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent=''}
+async function start(){if(ac||busy)return;busy=true;armSpeaker();
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
 if(off){stream.getTracks().forEach(t=>t.stop());busy=false;return}
 // с микрофоном нужен свежий контекст; работающий метроном переезжает в него
 if(sctx){sctx.close();sctx=null}kc=mc=master=voice=null;ring=[];
 ac=SC();ac.stream=stream;if(mt)wire();await ac.resume();an=ac.createAnalyser();an.fftSize=8192;ac.src=ac.createMediaStreamSource(stream);tunerInput(ac,ac.src,an);
-timer=setInterval(tick,60);tuT.classList.add('live');info.textContent='играй';tuTm.textContent=''}catch(e){info.textContent=tuTm.textContent='нет микрофона'}busy=false}
+timer=setInterval(tick,60);tuT.classList.add('live');toSpeaker();info.textContent='играй';tuTm.textContent=''}catch(e){info.textContent=tuTm.textContent='нет микрофона'}busy=false}
 go.onclick=tuT.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
@@ -367,7 +384,7 @@ o.frequency.value=ac?(i?2800:3600):(i?880:1320);g.gain.setValueAtTime(0,next);g.
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
 next+=60/tempo.value;beat=(beat+1)%beats()}}
 play.onclick=async()=>{if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup();return}
-dstop();if(metro.parentNode!=metslot)loud();else route();
+dstop();if(metro.parentNode!=metslot)loud();else{route();if(ac){armSpeaker();toSpeaker()}}
 wire();await mc.resume();if(mt)return;beat=0;next=mc.currentTime+0.05;mt=setInterval(plan,25);play.textContent='Стоп'};
 vol.oninput=()=>{if(master)master.gain.value=(vol.value/100)**2*1.5};
 let taps=[];
