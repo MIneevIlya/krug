@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="theme-color" content="#f4eee2"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f1f5"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Квинтовый круг</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Круг">
 
 <style>
@@ -42,9 +42,7 @@ button{touch-action:manipulation}:is(#kbd,#kb2) button{touch-action:pan-x}
 #plab{display:flex;gap:18px;flex-wrap:wrap;min-height:26px;font-size:16px;margin:4px 0 6px}
 </style>
 <style id="skin">
-:root{--bg:#f4eee2;--card:#fbf8f0;--ink:#1f3d2f;--dim:#6b7d72;--line:#ded6c4;--prim:#2f6b53;--onprim:#fff;--brass:#a8cdb4;--other:#f8e1c4;--min:#e4ecdb;--panel:rgba(251,248,240,.72);--track:#ece4d2;--b1:#fffdf8;--b2:#f5eee0;--g1:#dde9d3;--g2:#e2ecd8;--hi:rgba(255,255,255,.9);--bk:#2a4a3b;--sh:0 2px 6px rgba(110,95,60,.14),inset 0 1px 0 rgba(255,255,255,.9);--ring:rgba(47,107,83,.3);color-scheme:light;--o0:#f8e1c4;--o1:#f6cfd0;--o2:#cfe0c8;--o3:#bcd6c4;--o4:#f7d3b8;--o5:#e6ddc3;--basshl:#bfe3d0}
-:root[data-skin=ocean]{--bg:#e9f1f5;--card:#f8fcfd;--ink:#15344a;--dim:#57728a;--line:#c6d8e2;--prim:#1f6385;--onprim:#fff;--brass:#8cc8e2;--other:#d6e2fb;--min:#dcebf2;--panel:rgba(248,252,253,.74);--track:#d8e6ee;--b1:#ffffff;--b2:#e9f3f8;--g1:#cfe6f1;--g2:#d5ece8;--hi:rgba(255,255,255,.9);--bk:#1d4258;--sh:0 2px 6px rgba(40,80,110,.15),inset 0 1px 0 rgba(255,255,255,.9);--ring:rgba(31,99,133,.3);color-scheme:light;--o0:#bfe6f2;--o1:#d9d6f5;--o2:#c4ece2;--o3:#a9d8ef;--o4:#cfdcfa;--o5:#a8e0d8;--basshl:#a8e0d8}
-:root[data-skin=sakura]{--bg:#f8ecee;--card:#fffafa;--ink:#4a2335;--dim:#87606f;--line:#e8cdd4;--prim:#9c3f62;--onprim:#fff;--brass:#efa9c0;--other:#e6d5f4;--min:#f7e2e7;--panel:rgba(255,250,250,.74);--track:#f0dbe0;--b1:#fffefe;--b2:#fbeef1;--g1:#f5d5de;--g2:#f8e3d8;--hi:rgba(255,255,255,.9);--bk:#5a2c41;--sh:0 2px 6px rgba(130,60,85,.14),inset 0 1px 0 rgba(255,255,255,.9);--ring:rgba(156,63,98,.3);color-scheme:light;--o0:#f9d3de;--o1:#e6d5f4;--o2:#fbe0d2;--o3:#f3b9cb;--o4:#d9c7ee;--o5:#f8c9bd;--basshl:#f8c9bd}
+:root{--bg:#e9f1f5;--card:#f8fcfd;--ink:#15344a;--dim:#57728a;--line:#c6d8e2;--prim:#1f6385;--onprim:#fff;--brass:#8cc8e2;--other:#d6e2fb;--min:#dcebf2;--panel:rgba(248,252,253,.74);--track:#d8e6ee;--b1:#ffffff;--b2:#e9f3f8;--g1:#cfe6f1;--g2:#d5ece8;--hi:rgba(255,255,255,.9);--bk:#1d4258;--sh:0 2px 6px rgba(40,80,110,.15),inset 0 1px 0 rgba(255,255,255,.9);--ring:rgba(31,99,133,.3);color-scheme:light;--o0:#bfe6f2;--o1:#d9d6f5;--o2:#c4ece2;--o3:#a9d8ef;--o4:#cfdcfa;--o5:#a8e0d8;--basshl:#a8e0d8}
 :root[data-skin=night]{--bg:#111a22;--card:#1b2833;--ink:#e8eef4;--dim:#9db0bf;--line:#34495a;--prim:#8fd0b0;--onprim:#10231b;--brass:#8fd0b0;--other:#aebcf7;--min:#243646;--panel:rgba(25,37,48,.8);--track:#0e161d;--b1:#253644;--b2:#1d2b37;--g1:#173229;--g2:#15293a;--hi:rgba(255,255,255,.06);--bk:#0b1218;--sh:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);--ring:rgba(143,208,176,.3);color-scheme:dark;--o0:#c9b8f5;--o1:#9fd8f5;--o2:#f5b8d8;--o3:#8fe0bd;--o4:#aebcf7;--o5:#8fdfe4;--basshl:#f5b8d8}
 body{min-height:100vh;background:radial-gradient(120% 50% at 100% 0,var(--g1) 0,transparent 55%),radial-gradient(100% 45% at 0 100%,var(--g2) 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
 main{background:var(--panel);border-radius:26px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.12),inset 0 1px 0 var(--hi)}
@@ -828,7 +826,7 @@ burger.onclick=()=>openMenu(true);shade.onclick=()=>openMenu(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openMenu(false)});
 menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sect.textContent=b.textContent;openMenu(false);scrollTo(0,0)});
 bset.onclick=()=>{tab(5);[ba,bb,bg,bc,bm,btst].forEach(x=>x.setAttribute('aria-pressed',false))};
-const SKINS=[['mint','Мята','#f4eee2','#2f6b53','#a8cdb4'],['ocean','Океан','#e9f1f5','#1f6385','#a6d3e3'],['sakura','Сакура','#f8ecee','#9c3f62','#efb8c8'],['night','Ночь','#111a22','#8fd0b0','#243646']];
+const SKINS=[['ocean','Океан','#e9f1f5','#1f6385','#a6d3e3'],['night','Ночь','#111a22','#8fd0b0','#243646']];
 themes.innerHTML=SKINS.map(x=>`<button data-skin-id="${x[0]}"><span>${x.slice(2).map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${x[1]}</b></button>`).join('');
 function setSkin(k){const x=SKINS.find(s=>s[0]==k)||SKINS[0];document.documentElement.dataset.skin=x[0];document.querySelector('meta[name=theme-color]').content=x[2];
 themes.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinId==x[0]));try{localStorage.setItem('krug-skin',x[0])}catch(e){}}
