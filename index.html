@@ -146,7 +146,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #tuT.live{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 #circle.ten>#tuT.live{bottom:env(safe-area-inset-bottom,0px)}
 .dline{display:flex;gap:6px;align-items:center;margin:6px 0}.dline button{padding:9px 6px;min-width:0}
-.dplayline{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-radius:12px;padding:4px}
+.dplayline{background:var(--card);border-radius:12px;padding:4px}
 #dplay{flex:0 0 108px}#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
 #dbr button{font-size:14px}#dsave1{flex:2;font-size:14px}#dcopy,#dnew{font-size:14px}
 #dname{width:100%;font:700 18px Georgia,serif;color:var(--prim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -582,7 +582,7 @@ btst.onclick=()=>{tab(4);[ba,bb,bg,bc,bm].forEach(x=>x.setAttribute('aria-presse
 showOct();
 
 // ===== редактор барабанной партии =====
-const DI=[['cr','Крэш','Крэш'],['rd','Райд','Райд'],['bl','Колокол райда','Колокол'],['ho','Хай-хэт открытый','ХХ откр.'],['hc','Хай-хэт закрытый','ХХ закр.'],['cb','Ковбелл','Ковбелл'],['ht','Альт-том','Альт-том'],['sn','Рабочий','Рабочий'],['ft','Напольный том','Нап. том'],['kk','Бас-бочка','Бочка']];
+const DI=[['cr','Крэш','Крэш'],['cb','Ковбелл','Ковбелл'],['bl','Колокол райда','Колокол'],['rd','Райд','Райд'],['ht','Альт-том','Альт-том'],['ft','Напольный том','Нап. том'],['ho','Хай-хэт открытый','ХХ откр.'],['hc','Хай-хэт закрытый','ХХ закр.'],['sn','Рабочий','Рабочий'],['kk','Бас-бочка','Бочка']];
 const DSIG={'2/4':[1,1],'3/4':[1,1,1],'4/4':[1,1,1,1],'5/4':[1,1,1,1,1],'6/4':[1,1,1,1,1,1],'7/4':[1,1,1,1,1,1,1],'3/8':[3],'5/8':[3,2],'6/8':[3,3],'7/8':[2,2,3],'9/8':[3,3,3],'12/8':[3,3,3,3]};
 const DT=840,DMAX=4; // 840 делится на 1–8
 const DDIV4=[[1,'Четверти'],[2,'Восьмые'],[3,'Триоли'],[4,'16-е'],[5,'Квинтоли'],[6,'Секстоли'],[7,'Септоли'],[8,'32-е']];
@@ -638,7 +638,7 @@ let peak=0;for(let c=0;c<buf.numberOfChannels;c++)for(const v of buf.getChannelD
 let first=buf.length;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<first;i++)if(Math.abs(d[i])>peak*.05){first=i;break}}
 const off=first<buf.length?Math.max(0,first/buf.sampleRate-.001):0;
 return{buf,name,off,norm:peak?Math.min(8,1/peak):1}}
-const MIX=[...DI,['click','Метроном','Метр.']];
+const MIX=[...[...DI].reverse(),['click','Метроном','Метр.']];
 let dmix={};try{dmix=JSON.parse(localStorage.getItem('krug-mix'))||{}}catch(e){}
 const mixVal=id=>dmix[id]??100,mixGain=id=>(mixVal(id)/100)**2,dbus={};
 // у каждой дорожки свой регулятор между звуком и общим выходом
