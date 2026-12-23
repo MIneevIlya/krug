@@ -340,7 +340,13 @@ const lo=Math.floor(sr/1200);let best=0;
 for(let l=lo;l<max-1;l++)if(d[l]<0.15){best=l;while(best<max-2&&d[best+1]<d[best])best++;break}
 if(!best){let m=0.3;for(let l=lo;l<max-1;l++)if(d[l]<m&&d[l]<=d[l-1]&&d[l]<=d[l+1]){m=d[l];best=l}}
 if(!best)return 0;const p=d[best-1],q=d[best],r=d[best+1],k=p-2*q+r;return sr/(best+(k?(p-r)/(2*k):0))}
-function tick(){if(performance.now()<tmute)return;const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData(buf);
+// щелчки метронома звучат всегда одинаково, а тюнер слушает только паузы между ними
+const clicks=[];
+function quiet(buf){const sr=ac.sampleRate,from=ac.currentTime-buf.length/sr,lag=ac.outputLatency?ac.outputLatency+0.07:0.11;
+let pos=0,a=0,b=0;for(const t of [...clicks,Infinity]){const s=Math.min(buf.length,Math.max(0,Math.round((t-0.005-from)*sr)));
+if(s-pos>=3000){a=pos;b=s}pos=Math.max(pos,Math.min(buf.length,Math.round((t+0.06+lag-from)*sr)))}
+return b?buf.subarray(Math.max(a,b-8192),b):null}
+function tick(){if(performance.now()<tmute)return;const all=new Float32Array(an.fftSize);an.getFloatTimeDomainData(all);const buf=quiet(all);if(!buf)return;
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
@@ -372,7 +378,7 @@ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:
 if(off){stream.getTracks().forEach(t=>t.stop());busy=false;return}
 // с микрофоном нужен свежий контекст; работающий метроном переезжает в него
 if(sctx){sctx.close();sctx=null}kc=mc=master=voice=null;ring=[];
-ac=SC();ac.stream=stream;if(mt)wire();await ac.resume();an=ac.createAnalyser();an.fftSize=8192;ac.src=ac.createMediaStreamSource(stream);tunerInput(ac,ac.src,an);
+ac=SC();ac.stream=stream;if(mt)wire();await ac.resume();an=ac.createAnalyser();an.fftSize=16384;ac.src=ac.createMediaStreamSource(stream);tunerInput(ac,ac.src,an);
 timer=setInterval(tick,60);tuT.classList.add('live');toSpeaker();info.textContent='играй';tuTm.textContent=''}catch(e){info.textContent=tuTm.textContent='нет микрофона'}busy=false}
 go.onclick=tuT.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -388,7 +394,7 @@ const beats=()=>parseInt(sig.value);
 function setup(){bpm.textContent=tempo.value;dots.innerHTML='<i></i>'.repeat(beats());beat=0}
 function wire(){mc=SC();master=mc.createGain();master.connect(mc.destination);master.gain.value=(vol.value/100)**2*1.5;next=mc.currentTime+0.05}
 function plan(){while(next<mc.currentTime+0.1){const o=mc.createOscillator(),g=mc.createGain(),i=beat;
-o.frequency.value=ac?(i?2800:3600):(i?880:1320);g.gain.setValueAtTime(0,next);g.gain.linearRampToValueAtTime(i?0.5:0.9,next+0.004);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(master);o.start(next);o.stop(next+0.07);
+o.frequency.value=i?880:1320;clicks.push(next);if(clicks.length>12)clicks.shift();g.gain.setValueAtTime(0,next);g.gain.linearRampToValueAtTime(i?0.5:0.9,next+0.004);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(master);o.start(next);o.stop(next+0.07);
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
 next+=60/tempo.value;beat=(beat+1)%beats()}}
 play.onclick=async()=>{if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup();return}
