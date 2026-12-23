@@ -371,7 +371,7 @@ const speaker=outs.find(d=>/speaker|динамик/i.test(d.label)&&!/receiver|e
 const external=outs.some(d=>/headphone|headset|airpods|bluetooth|наушник|гарнитур/i.test(d.label));
 if(!speaker||external)return sdiagShow((external?'подключены наушники, оставлен как есть':'нижний динамик не найден')+' ('+names+')');
 await spk.setSinkId(speaker.deviceId);sdiagShow('запрошен нижний динамик ('+names+')')}catch(e){sdiagShow('не удалось выбрать динамик: '+e.name)}}
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;lift();if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent='';tuTneedle.style.opacity=0;tuTneedle.style.left='50%';tuTv.textContent='– cent';tuT.classList.remove('ok')}
+function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent='';tuTneedle.style.opacity=0;tuTneedle.style.left='50%';tuTv.textContent='– cent';tuT.classList.remove('ok')}
 async function start(){if(ac||busy)return;busy=true;armSpeaker();
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
@@ -392,11 +392,7 @@ draw();
 let master,mc,mt,next=0,beat=0;
 const beats=()=>parseInt(sig.value);
 function setup(){bpm.textContent=tempo.value;dots.innerHTML='<i></i>'.repeat(beats());beat=0}
-// пока включён микрофон, iOS приглушает выход: поднимаем щелчок и мягко срезаем пики, чтобы не хрипело
-function lift(){if(!master)return;master.disconnect();if(!ac)return master.connect(mc.destination);
-const k=mc.createGain(),w=mc.createWaveShaper(),cv=new Float32Array(1025);k.gain.value=2.5;
-for(let i=0;i<cv.length;i++)cv[i]=.98*Math.tanh(2*(i/512-1))/Math.tanh(2);w.curve=cv;master.connect(k).connect(w).connect(mc.destination)}
-function wire(){mc=SC();master=mc.createGain();lift();master.gain.value=(vol.value/100)**2*1.5;next=mc.currentTime+0.05}
+function wire(){mc=SC();master=mc.createGain();master.connect(mc.destination);master.gain.value=(vol.value/100)**2*1.5;next=mc.currentTime+0.05}
 function plan(){while(next<mc.currentTime+0.1){const o=mc.createOscillator(),g=mc.createGain(),i=beat;
 o.frequency.value=i?880:1320;clicks.push(next);if(clicks.length>12)clicks.shift();g.gain.setValueAtTime(0,next);g.gain.linearRampToValueAtTime(i?0.5:0.9,next+0.004);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(master);o.start(next);o.stop(next+0.07);
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
