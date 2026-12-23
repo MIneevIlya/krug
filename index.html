@@ -129,7 +129,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .dsr button,.dsr .dsfile{flex:0 0 auto;width:auto;min-width:44px;height:44px;margin:0;padding:0 10px}.dsr .dsfile{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px}
 .dsr input[type=range]{flex:1.2;min-width:0;margin:0;accent-color:var(--prim)}.dsr output{flex:0 0 5ch;text-align:right;font-size:13px}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-#circle.ten h2{margin-top:4px}#circle.ten #n{font-size:21px;line-height:1.4;color:var(--ink)}
+#circle.ten h2{margin-top:4px}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
 .mrow input[type=range]{flex:1;min-width:0;width:auto;margin:0;accent-color:var(--prim)}
@@ -321,10 +321,11 @@ const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
 const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
-if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;f.hidden=tenor;circle.classList.toggle('ten',tenor);(tenor?metslot:bk2).before(tuT);bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
+if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;t.hidden=tenor;f.hidden=tenor;circle.classList.toggle('ten',tenor);(tenor?metslot:bk2).before(tuT);bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
 f.innerHTML=gtr?guitar(a):bass?neck(a):sax(a);
 t.textContent=key+(tenor?'':' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+')')+', '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
+if(tenor)n.innerHTML=a.map(x=>`<span${x.st%12==a[0].st%12?' class="ton"':''}>${x.name}</span>`).join('');n.classList.toggle('many',tenor&&a.length>9);
 sch.textContent='Схема построения: '+a.slice(1).map((x,i)=>['','полутон','тон','тон с половиной','два тона'][x.st-a[i].st]||(x.st-a[i].st)+' полутона').join(' – ');
 document.querySelectorAll('#c g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11,15].includes(mode)));
 s.value=mode}
