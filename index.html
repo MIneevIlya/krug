@@ -128,7 +128,8 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .dsr{display:flex;align-items:center;gap:6px;margin:6px 0}.dsr span{flex:1;min-width:0;display:flex;flex-direction:column}.dsr small{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dsr button,.dsr .dsfile{flex:0 0 auto;width:auto;min-width:44px;height:44px;margin:0;padding:0 10px}.dsr .dsfile{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px}
 .dsr input[type=range]{flex:1.2;min-width:0;margin:0;accent-color:var(--prim)}.dsr output{flex:0 0 5ch;text-align:right;font-size:13px}
-#metslot details{margin:12px 0}
+#circle.ten>#bk1,#circle.ten>#bk2,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+#circle.ten h2{margin-top:4px}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
 .mrow input[type=range]{flex:1;min-width:0;width:auto;margin:0;accent-color:var(--prim)}
@@ -138,6 +139,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .mrow label{margin:0;font-size:14px}
 #dots{margin:8px 0 2px;gap:6px}#dots i{width:12px;height:12px}
 #tuT.live{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+#circle.ten>#tuT.live{bottom:env(safe-area-inset-bottom,0px)}
 .dline{display:flex;gap:6px;align-items:center;margin:6px 0}.dline button{padding:9px 6px;min-width:0}
 .dplayline{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-radius:12px;padding:4px}
 #dplay{flex:0 0 108px}#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
@@ -188,13 +190,13 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <script>try{const k=localStorage.getItem('krug-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
 </head><body><main>
 <header id="top"><button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><span id="sect">Альт-саксофон</span></header><div id="shade" hidden></div><nav id="menu" aria-label="Разделы" hidden><button id="ba">Альт-саксофон</button><button id="bten">Тенор-саксофон</button><button id="bb">Бас-гитара</button><button id="bg">Гитара</button><button id="bc">Аккорды</button><button id="bm">Ритмы</button><button id="btst">Тесты</button><button id="bset">Настройки</button></nav><div id="circle">
-<div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
+<div id="bk1"><div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div></div>
 <button id="tuT" hidden aria-label="Тюнер: включить или выключить микрофон"><span><small id="tuTl">Тенор</small><b id="tuTn">♪</b></span><span><small>Концерт</small><b id="tuTc">♪</b></span><span class="cents" aria-hidden="true"><span class="cbar"><i class="czone"></i><i class="ctick" style="left:0"></i><i class="ctick" style="left:25%"></i><i class="ctick mid" style="left:50%"></i><i class="ctick" style="left:75%"></i><i class="ctick" style="left:100%"></i><i id="tuTneedle"></i></span><span class="cnum"><i style="left:0">−50</i><i style="left:25%">−25</i><i style="left:50%">0</i><i style="left:75%">+25</i><i style="left:100%">+50</i></span><span class="cside"><span>низит</span><strong id="tuTv">– cent</strong><span>высит</span></span></span><em id="tuTm"></em></button>
-<select id="s" aria-label="Лад"></select>
-<h2 id="t" aria-live="polite"></h2><p id="n"></p><p id="sch"></p><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p><div id="metslot"><details id="metro" hidden><summary>Метроном</summary>
+<div id="bk2"><select id="s" aria-label="Лад"></select>
+<h2 id="t" aria-live="polite"></h2><p id="n"></p><p id="sch"></p><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p></div><div id="metslot"><div id="metro" hidden><h2>Метроном</h2>
 <div class="mrow"><div id="bpm" aria-label="Ударов в минуту"></div><input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп"></div>
 <div class="mrow"><select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select><button id="tapb">Tap</button><button id="play">Старт</button></div>
-<div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></details></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
+<div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></div></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
 <p id="pa"></p>
 </div><section id="me" hidden><div class="dline" id="mtabs"><button id="mtl" aria-pressed="true">Библиотека</button><button id="mte" aria-pressed="false">Редактор партии</button></div><div id="mlib"><div id="rlist"></div><button id="dexp">Выгрузить мои ритмы в файл</button><p class="dhint" id="dsmsg" aria-live="polite"></p></div><div id="med" hidden>
 <input type="text" id="dname" maxlength="40" placeholder="Название ритма" aria-label="Название ритма" autocomplete="off" enterkeyhint="done">
@@ -318,7 +320,7 @@ const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
 const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
-if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
+if(q)b.firstChild.textContent=q.name+(Math.floor((w-d)/12)-1);else{const n=SN[w%12];b.firstChild.textContent=n.length>1?n:n+(Math.floor(w/12)-1)}});opt.hidden=!bl;gchl.hidden=!gtr;gchp.hidden=!gtr;pa.hidden=bl;ba.setAttribute('aria-pressed',!bl&&!tenor);bten.setAttribute('aria-pressed',tenor);go.hidden=!bass&&!gtr;tuT.hidden=bass||gtr;tuTl.textContent=tenor?'Тенор':'Альт';sch.hidden=tenor;circle.classList.toggle('ten',tenor);(tenor?metslot:bk2).before(tuT);bb.setAttribute('aria-pressed',bass);bg.setAttribute('aria-pressed',gtr);
 f.innerHTML=gtr?guitar(a):bass?neck(a):sax(a);
 t.textContent=key+(tenor?'':' ('+['До','Ре','Ми','Фа','Соль','Ля','Си']['CDEFGAB'.indexOf(key[0])]+({'#':'-диез',b:'-бемоль'}[key.slice(1)]||'')+')')+', '+M[mode][0].toLowerCase();
 n.textContent='Ноты: '+a.map(x=>x.name).join(' ');
@@ -390,7 +392,7 @@ go.onclick=tuT.onclick=()=>{if(ac){off=true;stop()}else{off=false;start()}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 // метроном один на всё приложение: в разделе тенора переезжает туда
-function placeMetro(ten){metro.hidden=!ten;if(ten)metro.open=true;else if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}}
+function placeMetro(ten){metro.hidden=!ten;if(!ten&&mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}}
 function tab(t){if(t!=2)dstop();placeMetro(tenor&&t==0);if(t)bten.setAttribute('aria-pressed',false);document.getElementById('set').hidden=t!=5;bset.setAttribute('aria-pressed',t==5);tst.hidden=t!=4;btst.setAttribute('aria-pressed',t==4);chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
