@@ -109,10 +109,19 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #themes b{margin-left:8px;font-weight:600}
 </style>
 <style id="safari">
-#tuT{display:grid;grid-template-columns:1fr 1fr;width:100%;min-height:180px;margin-top:12px;padding:14px 8px;border-radius:22px;align-items:center}
+#tuT{display:grid;grid-template-columns:1fr 1fr;width:100%;min-height:180px;margin-top:12px;padding:10px 8px;border-radius:22px;align-items:center}
 #tuT span{display:flex;flex-direction:column;align-items:center;gap:6px}#tuT small{font-size:15px;text-transform:uppercase;letter-spacing:.08em}
-#tuT b{font:700 84px/1.1 Georgia,serif;color:var(--prim)}#tuT span+span{border-left:1px solid var(--line)}#tuT span+span b{color:var(--ink)}
+#tuT b{font:700 68px/1.1 Georgia,serif;color:var(--prim)}#tuT>span+span:not(.cents){border-left:1px solid var(--line)}#tuT>span+span b{color:var(--ink)}
 #tuT em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--dim)}#tuT em:empty{display:none}
+#tuT .cents{grid-column:1/-1;gap:2px;padding:6px 14px 0;align-items:stretch}
+.cents i{font-style:normal}
+#tuT .cbar{position:relative;display:block;height:30px;border-bottom:2px solid var(--line)}
+.czone{position:absolute;left:45%;width:10%;top:6px;bottom:0;background:#2e9e5b;opacity:.22;border-radius:4px 4px 0 0}
+.ctick{position:absolute;bottom:0;width:2px;height:10px;margin-left:-1px;background:var(--dim)}.ctick.mid{height:24px}
+#tuTneedle{position:absolute;left:50%;bottom:0;width:6px;height:30px;margin-left:-3px;border-radius:3px;background:var(--prim);opacity:0;transition:left .1s linear}
+#tuT .cnum{position:relative;display:block;height:16px;font-size:11px;color:var(--dim)}.cnum i{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#tuT .cside{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim)}.cside strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+#tuT.ok #tuTneedle{background:#2e9e5b}#tuT.ok .cside strong{color:#2e9e5b}
 #metslot details{margin:12px 0}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
@@ -174,7 +183,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 </head><body><main>
 <header id="top"><button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><span id="sect">Альт-саксофон</span></header><div id="shade" hidden></div><nav id="menu" aria-label="Разделы" hidden><button id="ba">Альт-саксофон</button><button id="bten">Тенор-саксофон</button><button id="bb">Бас-гитара</button><button id="bg">Гитара</button><button id="bc">Аккорды</button><button id="bm">Ритмы</button><button id="btst">Тесты</button><button id="bset">Настройки</button></nav><div id="circle">
 <div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div>
-<button id="tuT" hidden aria-label="Тюнер: включить или выключить микрофон"><span><small>Тенор</small><b id="tuTn">♪</b></span><span><small>Концерт</small><b id="tuTc">♪</b></span><em id="tuTm"></em></button>
+<button id="tuT" hidden aria-label="Тюнер: включить или выключить микрофон"><span><small>Тенор</small><b id="tuTn">♪</b></span><span><small>Концерт</small><b id="tuTc">♪</b></span><span class="cents" aria-hidden="true"><span class="cbar"><i class="czone"></i><i class="ctick" style="left:0"></i><i class="ctick" style="left:25%"></i><i class="ctick mid" style="left:50%"></i><i class="ctick" style="left:75%"></i><i class="ctick" style="left:100%"></i><i id="tuTneedle"></i></span><span class="cnum"><i style="left:0">−50</i><i style="left:25%">−25</i><i style="left:50%">0</i><i style="left:75%">+25</i><i style="left:100%">+50</i></span><span class="cside"><span>низит</span><strong id="tuTv">– cent</strong><span>высит</span></span></span><em id="tuTm"></em></button>
 <select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><p id="sch"></p><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p><div id="metslot"></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
 <p id="pa"></p>
@@ -335,7 +344,8 @@ function tick(){if(performance.now()<tmute)return;const buf=new Float32Array(an.
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
-const RUN=['До','До-диез','Ре','Ре-диез','Ми','Фа','Фа-диез','Соль','Соль-диез','Ля','Си-бемоль','Си'],w=(bass||gtr)?n:n+9;ru.textContent=RUN[w%12];note.textContent=SN[w%12]+(Math.floor(w/12)-1);tuTn.textContent=SN[(n+2)%12];tuTc.textContent=SN[n%12];conc.textContent=(bass||gtr)?'':'конц. '+SN[n%12]+(Math.floor(n/12)-1)+' · '+RUN[n%12];needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
+const RUN=['До','До-диез','Ре','Ре-диез','Ми','Фа','Фа-диез','Соль','Соль-диез','Ля','Си-бемоль','Си'],w=(bass||gtr)?n:n+9;ru.textContent=RUN[w%12];note.textContent=SN[w%12]+(Math.floor(w/12)-1);tuTn.textContent=SN[(n+2)%12];tuTc.textContent=SN[n%12];tuTneedle.style.opacity=1;tuTneedle.style.left=(50+c)+'%';tuT.classList.toggle('ok',Math.abs(c)<=5);
+tuTv.textContent=Math.abs(c)<=5?'строит '+(c>0?'+':c<0?'−':'')+Math.abs(c)+' cent':(c>0?'высит +':'низит −')+Math.abs(c)+' cent';conc.textContent=(bass||gtr)?'':'конц. '+SN[n%12]+(Math.floor(n/12)-1)+' · '+RUN[n%12];needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
 info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c}
 let off=false,busy=false;
 // iPhone: при включённом микрофоне просим Safari играть через нижний (громкий) динамик.
@@ -355,7 +365,7 @@ const speaker=outs.find(d=>/speaker|динамик/i.test(d.label)&&!/receiver|e
 const external=outs.some(d=>/headphone|headset|airpods|bluetooth|наушник|гарнитур/i.test(d.label));
 if(!speaker||external)return sdiagShow((external?'подключены наушники, оставлен как есть':'нижний динамик не найден')+' ('+names+')');
 await spk.setSinkId(speaker.deviceId);sdiagShow('запрошен нижний динамик ('+names+')')}catch(e){sdiagShow('не удалось выбрать динамик: '+e.name)}}
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent=''}
+function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent='';tuTneedle.style.opacity=0;tuTneedle.style.left='50%';tuTv.textContent='– cent';tuT.classList.remove('ok')}
 async function start(){if(ac||busy)return;busy=true;armSpeaker();
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
