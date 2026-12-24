@@ -191,6 +191,15 @@ select{-webkit-appearance:none;appearance:none;font-size:16px;padding-right:34px
 #me h2{margin:0 0 6px}#me #rname{margin:4px 0}
 #rlist button{padding:8px 12px;margin-bottom:4px;line-height:1.3}
 details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
+#circle.ten>#tr{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}
+#tr h2{text-align:left}#trName{margin:4px 0}#tr select{flex:1;min-width:0}#tr .dline button{flex:1}
+#trNow{display:flex;flex-direction:column;align-items:center}#trNow b{font:700 56px/1.15 Georgia,serif;color:var(--prim)}#trHint{font-size:14px;min-height:21px;color:var(--dim)}
+#trBar{display:block;width:60%;height:6px;margin:4px 0;border-radius:3px;background:var(--track);overflow:hidden}#trBar i{display:block;height:100%;width:0;background:#2e9e5b}
+#trList{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:8px 0}#trList:empty{display:none}
+#trList span{min-width:40px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.3}
+#trList small{display:block;font-size:10px;color:inherit}
+#trList .cur{border:2px solid var(--prim);font-weight:700}#trList .g{background:#bfe3c9;color:#17222e}#trList .y{background:#f6e3a6;color:#17222e}#trList .r{background:#f6cfd0;color:#17222e}
+#trRes{white-space:pre-line;color:var(--ink)}#trRes:empty{display:none}
 </style>
 <script>try{const k=localStorage.getItem('krug-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
 </head><body><main>
@@ -198,6 +207,11 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="bk1"><div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div></div>
 <div id="bk2"><select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><p id="sch"></p></div><button id="tuT" hidden aria-label="Тюнер: включить или выключить микрофон"><span><small id="tuTl">Тенор</small><b id="tuTn">♪</b></span><span><small>Концерт</small><b id="tuTc">♪</b></span><span class="cents" aria-hidden="true"><span class="cbar"><i class="czone"></i><i class="ctick" style="left:0"></i><i class="ctick" style="left:25%"></i><i class="ctick mid" style="left:50%"></i><i class="ctick" style="left:75%"></i><i class="ctick" style="left:100%"></i><i id="tuTneedle"></i></span><span class="cnum"><i style="left:0">−50</i><i style="left:25%">−25</i><i style="left:50%">0</i><i style="left:75%">+25</i><i style="left:100%">+50</i></span><span class="cside"><span>низит</span><strong id="tuTv">– cent</strong><span>высит</span></span></span><em id="tuTm"></em></button>
+<div id="tr"><h2>Тренажёр гамм</h2><p id="trName"></p>
+<div class="dline"><select id="trDir" aria-label="Направление"><option value="ud">Вверх и вниз</option><option value="u">Вверх</option><option value="d">Вниз</option></select><select id="trOct" aria-label="Сколько октав"><option value="1">1 октава</option><option value="2">2 октавы</option></select></div>
+<div id="trNow" hidden><small>Сыграй</small><b id="trNote"></b><span id="trHint" aria-live="polite"></span><i id="trBar"><i></i></i></div>
+<div id="trList"></div><p id="trRes" aria-live="polite"></p>
+<div class="dline"><button id="trGo">Начать</button><button id="trHear" hidden>Послушать</button><button id="trSkip" hidden>Пропустить</button></div></div>
 <div id="bk3"><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p></div><div id="metslot"><div id="metro" hidden><h2>Метроном</h2>
 <div class="mrow"><div id="bpm" aria-label="Ударов в минуту"></div><input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп"></div>
 <div class="mrow"><select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select><button id="tapb">Tap</button><button id="play">Старт</button></div>
@@ -332,7 +346,7 @@ t.textContent=key+(tenor?'':' ('+['До','Ре','Ми','Фа','Соль','Ля',
 n.innerHTML=a.map(x=>`<span${x.st%12==a[0].st%12?' class="ton"':''}>${x.name}</span>`).join('');n.classList.toggle('many',a.length>9);
 sch.textContent='Схема построения: '+a.slice(1).map((x,i)=>['','полутон','тон','тон с половиной','два тона'][x.st-a[i].st]||(x.st-a[i].st)+' полутона').join(' – ');
 document.querySelectorAll('#c g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc(key)&&(g.dataset.m=='1')==[1,2,3,4,5,8,10,11,15].includes(mode)));
-s.value=mode}
+s.value=mode;trSync()}
 const c=document.getElementById('c');
 const pt=(r,a)=>(180+r*Math.cos(a)).toFixed(2)+' '+(180+r*Math.sin(a)).toFixed(2);
 const lab=k=>k.replace(/^([A-G])b/,'$1<tspan dy="-6" font-size="70%">♭</tspan><tspan dy="6">​</tspan>').replace('#','♯');
@@ -362,11 +376,11 @@ if(s-pos>=3000){a=pos;b=s}pos=Math.max(pos,Math.min(buf.length,Math.round((t+0.0
 return b?buf.subarray(Math.max(a,b-8192),b):null}
 function tick(){if(performance.now()<tmute)return;const all=new Float32Array(an.fftSize);an.getFloatTimeDomainData(all);const buf=quiet(all);if(!buf)return;
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
-const hz=pitch(x,ac.sampleRate/2);if(!hz)return;
+const hz=pitch(x,ac.sampleRate/2);if(!hz){trSilence();return}
 const m=69+12*Math.log2(hz/440),n=Math.round(m),c=Math.round((m-n)*100);
 const RUN=['До','До-диез','Ре','Ре-диез','Ми','Фа','Фа-диез','Соль','Соль-диез','Ля','Си-бемоль','Си'],w=(bass||gtr)?n:n+9;ru.textContent=RUN[w%12];note.textContent=SN[w%12]+(Math.floor(w/12)-1);tuTn.textContent=SN[(n+(bass||gtr?0:TR()))%12];tuTc.textContent=SN[n%12];tuTneedle.style.opacity=1;tuTneedle.style.left=(50+c)+'%';tuT.classList.toggle('ok',Math.abs(c)<=5);
 tuTv.textContent=Math.abs(c)<=5?'строит '+(c>0?'+':c<0?'−':'')+Math.abs(c)+' cent':(c>0?'высит +':'низит −')+Math.abs(c)+' cent';conc.textContent=(bass||gtr)?'':'конц. '+SN[n%12]+(Math.floor(n/12)-1)+' · '+RUN[n%12];needle.style.left=(50+c)+'%';go.classList.toggle('ok',Math.abs(c)<=5);
-info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c}
+info.textContent=Math.abs(c)<=5?'строит':(c>0?'выше +':'ниже ')+c;trFeed(n,c)}
 let off=false,busy=false;
 // iPhone: при включённом микрофоне просим Safari играть через нижний (громкий) динамик.
 // Беззвучный элемент нужен только для выбора выхода, сам звук через него не идёт, задержки не добавляется.
@@ -385,7 +399,7 @@ const speaker=outs.find(d=>/speaker|динамик/i.test(d.label)&&!/receiver|e
 const external=outs.some(d=>/headphone|headset|airpods|bluetooth|наушник|гарнитур/i.test(d.label));
 if(!speaker||external)return sdiagShow((external?'подключены наушники, оставлен как есть':'нижний динамик не найден')+' ('+names+')');
 await spk.setSinkId(speaker.deviceId);sdiagShow('запрошен нижний динамик ('+names+')')}catch(e){sdiagShow('не удалось выбрать динамик: '+e.name)}}
-function stop(){clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent='';tuTneedle.style.opacity=0;tuTneedle.style.left='50%';tuTv.textContent='– cent';tuT.classList.remove('ok')}
+function stop(){trAbort();clearInterval(timer);if(ac){ac.stream.getTracks().forEach(t=>t.stop());ac.src&&ac.src.disconnect();ac=null;if(navigator.audioSession)navigator.audioSession.type='playback'}tuT.classList.remove('live');if(spk)spk.pause();note.textContent='♪';ru.textContent='';conc.textContent='';info.textContent='коснись';needle.style.left='50%';go.classList.remove('ok');tuTn.textContent=tuTc.textContent='♪';tuTm.textContent='';tuTneedle.style.opacity=0;tuTneedle.style.left='50%';tuTv.textContent='– cent';tuT.classList.remove('ok')}
 async function start(){if(ac||busy)return;busy=true;armSpeaker();
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';
 const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
@@ -399,7 +413,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 // метроном один на всё приложение: в разделе тенора переезжает туда
 function placeMetro(ten){metro.hidden=!ten;if(!ten&&mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}}
-function tab(t){if(t!=2)dstop();placeMetro(tenor&&t==0);if(t)bten.setAttribute('aria-pressed',false);document.getElementById('set').hidden=t!=5;bset.setAttribute('aria-pressed',t==5);tst.hidden=t!=4;btst.setAttribute('aria-pressed',t==4);chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
+function tab(t){if(t)trQuit();if(t!=2)dstop();placeMetro(tenor&&t==0);if(t)bten.setAttribute('aria-pressed',false);document.getElementById('set').hidden=t!=5;bset.setAttribute('aria-pressed',t==5);tst.hidden=t!=4;btst.setAttribute('aria-pressed',t==4);chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
 let master,mc,mt,next=0,beat=0;
@@ -742,6 +756,54 @@ loud();dctx();dpos=[donly.checked?dbar:0,0,0];dwhen=dx.currentTime+.08;dt=setInt
 function mview(ed){mlib.hidden=ed;med.hidden=!ed;mtl.setAttribute('aria-pressed',!ed);mte.setAttribute('aria-pressed',ed);if(ed){if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}drender()}else dstop()}
 mtl.onclick=()=>mview(false);mte.onclick=()=>mview(true);
 dload();dbpm.textContent=dtempo.value;drender();list();dsndList();dsndLoad();dlibLoad();dexp.onclick=dexport;
+
+// ===== тренажёр гамм =====
+const TRN=5; // сколько замеров подряд (по 60 мс) нужно, чтобы засчитать ноту
+var trn=null,trSig='',trMic=false,trReady=false; // var: draw() вызывается раньше этой строки
+function trPlace(){return[key,mode,tenor,bass,gtr,dd.checked].join()}
+// ноты упражнения в записи инструмента
+function trNotes(){const a=spell(key),bl=bass||gtr,low=bl?(bass?28:40)-(dd.checked?2:0):58,high=bl?127:90;
+let base=low+(pc(key)-low%12+12)%12,oct=+trOct.value;if(base+12*oct>high)oct=1;
+const up=[];for(let o=0;o<oct;o++)a.forEach(x=>up.push({w:base+12*o+x.st,name:x.name,d:x.d}));up.push({w:base+12*oct,name:a[0].name,d:a[0].d});
+const down=up.slice().reverse(),list=trDir.value=='u'?up:trDir.value=='d'?down:[...up,...down.slice(1)];
+return{oct,list:list.map(x=>({...x,label:x.name+(Math.floor((x.w-x.d)/12)-1)}))}}
+const trSound=x=>x.w-(bass||gtr?0:TR());
+function trChips(list,i,done){trList.innerHTML=list.map((x,k)=>{const r=done&&done[k];if(!r)return `<span class="${k===i?'cur':''}">${x.label}</span>`;
+const a=Math.abs(r.c),cl=r.skip||r.miss||a>20?'r':a>10?'y':'g';return `<span class="${cl}">${x.label}<small>${r.skip?'пропуск':(r.c>0?'+':r.c<0?'−':'')+a+(r.miss?' ✕':'')}</small></span>`}).join('')}
+function trIdle(){const{oct,list}=trNotes();trName.textContent=t.textContent.replace(/ \(.*?\)/,'')+(oct<+trOct.value?'. Две октавы в диапазон не помещаются, будет одна':'');trChips(list,-1)}
+function trSync(){const sig=trPlace();if(sig!=trSig){trSig=sig;trQuit();trRes.textContent='';trIdle()}}
+function trButtons(on){trGo.textContent=on?'Стоп':'Начать';trHear.hidden=trSkip.hidden=trNow.hidden=!on;trDir.disabled=trOct.disabled=on}
+function trShow(){const x=trn.list[trn.i];trNote.textContent=x.label;trHint.textContent=(trn.i+1)+' из '+trn.list.length;trBar.firstChild.style.width='0';trChips(trn.list,trn.i,trn.done)}
+function trAbort(){if(!trn)return;trn=null;trMic=false;trButtons(false);trIdle()}
+// остановить и выключить микрофон, если его включал тренажёр
+function trQuit(){const mic=trMic;trAbort();if(mic&&ac){off=true;stop()}}
+function trSilence(){if(trn){trn.run=0;trn.hold=[];trn.last=null;trBar.firstChild.style.width='0'}}
+function trFeed(n,c){if(!trn||!trReady)return;const x=trn.list[trn.i],exp=trSound(x),same=(p,q)=>bass||gtr?(p-q)%12==0:p==q;
+if(n!==trn.heard){trn.heard=n;trn.run=0;trn.hold=[]}trn.run++;
+if(same(n,exp)){trn.hold.push(c);trBar.firstChild.style.width=Math.min(100,trn.run/TRN*100)+'%';
+if(trn.run>=TRN){const h=trn.hold.slice(1).sort((p,q)=>p-q);trNext({c:h[h.length>>1],miss:trn.miss})}return}
+trBar.firstChild.style.width='0';
+// предыдущая нота ещё может звучать, это не ошибка
+if(trn.last!==null&&same(n,trn.last))return;
+if(trn.run==TRN){trn.miss++;trn.errors++;const w=n+(bass||gtr?0:TR());trHint.textContent='Сейчас звучит '+SN[w%12]+(Math.floor(w/12)-1)}}
+function trNext(r){trn.done[trn.i]=r;trn.last=trSound(trn.list[trn.i]);trn.i++;trn.run=trn.miss=0;trn.hold=[];trn.heard=null;
+if(trn.i<trn.list.length)return trShow();trFinish()}
+function trFinish(){const{list,done,errors,t0}=trn,ok=done.map((r,i)=>({...r,label:list[i].label})).filter(r=>!r.skip),skip=done.length-ok.length;
+const avg=ok.length?Math.round(ok.reduce((s,r)=>s+Math.abs(r.c),0)/ok.length):0,worst={};
+ok.filter(r=>Math.abs(r.c)>10).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).forEach(r=>{if(Object.keys(worst).length<3&&!(r.label in worst))worst[r.label]=(r.c>0?'высит +':'низит −')+Math.abs(r.c)});
+const sec=Math.round((performance.now()-t0)/1000),w=Object.entries(worst).map(([k,v])=>k+' '+v).join(', ');
+const text='Готово за '+sec+' с. Неверных нот: '+errors+(skip?', пропущено: '+skip:'')+'.\n'+(ok.length?'Среднее отклонение: '+avg+' cent.\n'+(w?'Поработать над: '+w+'.':'Все ноты в пределах 10 cent.'):'');
+trQuit();trChips(list,-1,done);trRes.textContent=text}
+trGo.onclick=async()=>{if(trn)return trQuit();
+const run=trn={list:trNotes().list,i:0,done:[],run:0,miss:0,errors:0,hold:[],heard:null,last:null,t0:performance.now()};
+trReady=false;trRes.textContent='';trButtons(true);trShow();
+if(!ac){trMic=true;off=false;await start();if(!ac){if(trn===run){trAbort();trRes.textContent='Нет доступа к микрофону.'}return}}
+if(trn!==run)return;trReady=true;run.t0=performance.now();tuT.scrollIntoView({block:'start'})};
+// пока звучит подсказка, тюнер не слушает, чтобы не засчитать её за вас
+trHear.onclick=()=>{if(!trn||!trReady)return;tmute=performance.now()+1800;trSilence();ding(trSound(trn.list[trn.i]))};
+trSkip.onclick=()=>{if(trn&&trReady)trNext({c:0,skip:true})};
+trDir.onchange=trOct.onchange=()=>{trRes.textContent='';trIdle()};
+trSig=trPlace();trIdle();
 
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
