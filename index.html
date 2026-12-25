@@ -226,7 +226,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="bk3"><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p></div><div id="metslot"><div id="metro" hidden><h2>Метроном</h2>
 <div class="mrow"><div id="bpm" aria-label="Ударов в минуту"></div><input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп"></div>
 <div class="mrow"><select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select><button id="tapb">Tap</button><button id="play">Старт</button></div>
-<div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></div></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
+<div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></div></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kshow"> Показать ноты лада</label><div id="plab"></div><div id="kbd"></div></div>
 <p id="pa"></p>
 </div><section id="me" hidden><div class="dline" id="mtabs"><button id="mtl" aria-pressed="true">Библиотека</button><button id="mte" aria-pressed="false">Редактор</button></div><div id="mlib"><div id="rlist"></div><button id="dexp">Выгрузить мои ритмы в файл</button><p class="dhint" id="dsmsg" aria-live="polite"></p></div><div id="med" hidden>
 <input type="text" id="dname" maxlength="40" placeholder="Название ритма" aria-label="Название ритма" autocomplete="off" enterkeyhint="done">
@@ -241,7 +241,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 </div></section><div class="dline" id="swP" role="group" aria-label="Пианино" hidden><button id="bp">Пианино</button><button id="bc">Аккорды</button></div>
 <section id="pno" hidden><svg id="c3" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg>
 <div id="p3card"><select id="p3m" aria-label="Лад"></select><p id="p3n" aria-live="polite"></p></div>
-<label><input type="checkbox" id="p3ped"> Педаль сустейна</label><label><input type="checkbox" id="p3show"> Показать ноты лада</label>
+<label><input type="checkbox" id="p3ped"> Педаль</label><label><input type="checkbox" id="p3show"> Показать ноты лада</label>
 <div id="kb3"></div>
 </section>
 <section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Выбор основной ноты"></svg>
@@ -366,8 +366,8 @@ let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[
 const start=60+(pc(key)+9)%12;
 a.push({...a[0],st:12});
 const bl=bass||gtr;swS.hidden=bl;swG.hidden=!bl;f.className=bl?'bass':'sax';pn.hidden=bl;if(bl)conc.textContent='';
-let kk=key;if(CONC()){const li=('CDEFGAB'.indexOf(key[0])+(tenor?6:2))%7;let d=(pc(key)+(tenor?10:3)-P[li]+24)%12;if(d>6)d-=12;kk='CDEFGAB'[li]+acc(d);if(E[kk]&&cost(spell(E[kk]))<cost(spell(kk)))kk=E[kk]}
-const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=(CONC()||(w>=58&&w<=90))&&ks.find(n=>(pc(kk)+n.st)%12==w%12);
+let kk=key;{const li=('CDEFGAB'.indexOf(key[0])+(tenor?6:2))%7;let d=(pc(key)+(tenor?10:3)-P[li]+24)%12;if(d>6)d-=12;kk='CDEFGAB'[li]+acc(d);if(E[kk]&&cost(spell(E[kk]))<cost(spell(kk)))kk=E[kk]}
+const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=kshow.checked&&ks.find(n=>(pc(kk)+n.st)%12==w%12);
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
 const d=q?(q.name.includes('#')?q.name.length-1:1-q.name.length):0;
 b.style.background=q?COL[(Math.floor((w-d)/12)-1)%6]:'';
@@ -484,7 +484,6 @@ let kc,voice;
 function buildKbd(lo,hi){let wx=0,kb='';for(let w=lo;w<=hi;w++){const n=SN[w%12],black=n.length>1,label=n+(Math.floor(w/12)-1);
 kb+=`<button class="${black?'bk':'wh'}" data-k="${w}" style="left:${black?wx-14:wx}px" aria-label="${label}"><span>${black?n:label}</span></button>`;if(!black)wx+=44}
 kbd.innerHTML=`<div style="width:${wx}px">${kb}</div>`}
-function CONC(){return kcon.checked}
 buildKbd(21,108);
 const kbdScroll=()=>{kbd.scrollLeft=954};
 let ring=[];
@@ -493,10 +492,10 @@ if(had&&!mt){if(bctx){bctx.close();bctx=null}if(sctx){sctx.close();sctx=null}kc=
 function fade({g,os},tau){const t=kc.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,tau);os.forEach(o=>o.stop(t+tau*6))}
 function hush(){if(!voice)return;voice.b.classList.remove('down');
 if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shift(),0.05)}else fade(voice,0.05);voice=null}
-kcon.onchange=()=>{hush();draw()};
+kshow.onchange=draw;
 ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
 function kPress(b){route();hush();kc=SC();kc.resume();
-const s=+b.dataset.k-(CONC()?0:TR());showLab(s);const hz=440*2**((s-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
+const s=+b.dataset.k;showLab(s);const hz=440*2**((s-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
 const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
 voice={g,os,b};b.classList.add('down')}
 kbd.onpointerdown=e=>{const b=e.target.closest('button');if(b)kPress(b)};
