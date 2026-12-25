@@ -134,7 +134,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .ch input::-webkit-slider-runnable-track{width:6px;height:100%;margin:0 auto;border-radius:3px;background:linear-gradient(to top,var(--prim) var(--v),var(--line) var(--v))}
 .ch input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:18px;margin-left:-11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--card) 7px,var(--prim) 7px,var(--prim) 9px,var(--card) 9px),#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-#circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
+#circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){grid-column:1/-1;border-left:0}#tuT.solo>span:nth-child(2)>b{display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
 .mrow input[type=range]{flex:1;min-width:0;width:auto;margin:0;accent-color:var(--prim)}
@@ -143,8 +143,6 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .mrow #tapb{width:auto;padding:0 8px;margin:0}.mrow #play{width:auto}
 .mrow label{margin:0;font-size:14px}
 #dots{margin:8px 0 2px;gap:6px}#dots i{width:12px;height:12px}
-#tuT.live{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-#circle.ten>#tuT.live{bottom:env(safe-area-inset-bottom,0px)}
 .dline{display:flex;gap:6px;align-items:center;margin:6px 0}.dline button{padding:9px 6px;min-width:0}
 .dplayline{background:var(--card);border-radius:12px;padding:4px}
 #dplay{flex:0 0 108px}#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
@@ -194,8 +192,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #tr{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}
 #tr h2{text-align:left}#tr select{width:100%}#tr #trI{flex:2.2}#trName{margin:0}#trName:empty{display:none}
 #tuT{border:1px solid var(--line);background:linear-gradient(var(--b1),var(--b2));box-shadow:var(--sh);cursor:pointer;text-align:center}
-#tu2{width:auto;max-width:100%;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);padding:2px 30px 2px 10px}
-#trSlot>#tuT.live{position:relative;top:0}#trName{margin:4px 0}#tr select{flex:1;min-width:0}#tr .dline button{flex:1}
+#tu2{width:auto;max-width:100%;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);padding:2px 30px 2px 10px}#trName{margin:4px 0}#tr select{flex:1;min-width:0}#tr .dline button{flex:1}
 #trNow{display:flex;flex-direction:column;align-items:center}#trNow b{font:700 56px/1.15 Georgia,serif;color:var(--prim)}#trHint{font-size:14px;min-height:21px;color:var(--dim)}
 #trBar{display:block;width:60%;height:6px;margin:4px 0;border-radius:3px;background:var(--track);overflow:hidden}#trBar i{display:block;height:100%;width:0;background:#2e9e5b}
 #trList{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:8px 0}#trList:empty{display:none}
@@ -382,11 +379,11 @@ let pos=0,a=0,b=0;for(const t of [...clicks,Infinity]){const s=Math.min(buf.leng
 if(s-pos>=3000){a=pos;b=s}pos=Math.max(pos,Math.min(buf.length,Math.round((t+0.06+lag-from)*sr)))}
 return b?buf.subarray(Math.max(a,b-8192),b):null}
 // что показывать во второй колонке: концертный строй или другой саксофон
-const OFF2={c:0,a:9,t:2},NAME2={c:'Концерт',a:'Альт',t:'Тенор'};let lastN=null;
-const key2=()=>'krug-tu2-'+(tenor?'ten':'alto');
-function tu2Sync(){let v='c';try{v=localStorage.getItem(key2())||'c'}catch(e){}const list=tenor?['c','a']:['c','t'];
-tu2.innerHTML=list.map(k=>`<option value="${k}">${NAME2[k]}</option>`).join('');tu2.value=list.includes(v)?v:'c';tu2Show()}
-function tu2Show(){if(ac&&lastN!==null)tuTc.textContent=SN[(lastN+OFF2[tu2.value])%12]}
+const OFF2={c:0,n:0,a:9,t:2},NAME2={c:'Концерт',n:'+ строй',a:'Альт',t:'Тенор'};let lastN=null;
+const key2=()=>'krug-tu2-'+(bass?'bass':gtr?'gtr':tenor?'ten':'alto');
+function tu2Sync(){const list=bass||gtr?['n','a','t']:tenor?['c','a']:['c','t'];let v;try{v=localStorage.getItem(key2())}catch(e){}
+tu2.innerHTML=list.map(k=>`<option value="${k}">${NAME2[k]}</option>`).join('');tu2.value=list.includes(v)?v:list[0];tu2Show()}
+function tu2Show(){tuT.classList.toggle('solo',tu2.value=='n');if(ac&&lastN!==null)tuTc.textContent=SN[(lastN+OFF2[tu2.value])%12]}
 function tick(){if(performance.now()<tmute)return;const all=new Float32Array(an.fftSize);an.getFloatTimeDomainData(all);const buf=quiet(all);if(!buf)return;
 const x=new Float32Array(buf.length>>1);for(let i=0;i<x.length;i++)x[i]=(buf[2*i]+buf[2*i+1])/2;
 const hz=pitch(x,ac.sampleRate/2);if(!hz){trSilence();return}
