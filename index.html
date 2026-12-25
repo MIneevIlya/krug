@@ -146,8 +146,9 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #dslist .sm button[data-mute][aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff}
 #f.bass{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:8px}
 #f.bass svg{max-width:none!important;margin:0 auto}
-#circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-#circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){grid-column:1/-1;border-left:0}#tuT.solo>span:nth-child(2)>b{display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
+#c3{display:block;width:100%;margin:0 auto 10px}#pno #kb3{margin-top:12px}
+#p3card,#circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+#circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){grid-column:1/-1;border-left:0}#tuT.solo>span:nth-child(2)>b{display:none}:is(#circle.ten,#p3card) :is(#n,#p3n){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}:is(#circle.ten,#p3card) :is(#n,#p3n) span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}:is(#circle.ten,#p3card) :is(#n,#p3n).many{font-size:15px;flex-wrap:nowrap;gap:0}:is(#circle.ten,#p3card) :is(#n,#p3n).many span{min-width:1.3em}:is(#circle.ten,#p3card) :is(#n,#p3n) .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
 .mrow #bpm{flex:0 0 3ch;font:700 30px/1.2 Georgia,serif;text-align:left}
 .mrow input[type=range]{flex:1;min-width:0;width:auto;margin:0;accent-color:var(--prim)}
@@ -239,10 +240,10 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <details id="dmix" open><summary>Микшер</summary><div id="dslist"></div></details>
 </div></section><div class="dline" id="swP" role="group" aria-label="Пианино" hidden><button id="bp">Пианино</button><button id="bc">Аккорды</button></div>
 <section id="pno" hidden><svg id="c3" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg>
-<select id="p3m" aria-label="Лад"></select><h2 id="p3t" aria-live="polite"></h2><p id="p3n"></p>
+<div id="p3card"><select id="p3m" aria-label="Лад"></select><p id="p3n" aria-live="polite"></p></div>
 <label><input type="checkbox" id="p3ped"> Педаль сустейна</label><label><input type="checkbox" id="p3show"> Показать ноты лада</label>
 <div id="kb3"></div>
-<div class="dline p3nav"><button id="p3l" aria-label="На октаву ниже">◀</button><input type="range" id="p3pos" min="0" max="1000" value="500" aria-label="Положение на клавиатуре"><button id="p3r" aria-label="На октаву выше">▶</button></div></section>
+</section>
 <section id="chd" hidden><svg id="c2" viewBox="0 0 360 360" aria-label="Выбор основной ноты"></svg>
 <h2 id="cname" aria-live="polite"></h2><p id="chow"></p>
 <div class="cols"><div><b>Основная нота</b><div id="rootn"></div></div><div><b>Тип</b><div id="types"></div></div><div><b>Добавочные</b><div id="adds"></div></div><div><b>Бас</b><div id="bassn"></div></div></div>
@@ -631,23 +632,18 @@ pRing.forEach(v=>{if(v.m==m){p3Stop(v);pRing.delete(v)}});
 const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.012);g.gain.setTargetAtTime(0,t+.012,1.6);g.connect(pout);
 const os=[1,2,3].map((h,i)=>{const o=c.createOscillator(),a=c.createGain();o.frequency.value=440*2**((m-69)/12)*h;a.gain.value=[1,.4,.2][i];o.connect(a).connect(g);o.start(t);o.stop(t+9);return o});
 const v={g,os,b,m};os[0].onended=()=>pRing.delete(v);pHeld.set(id,v);b.classList.add('down')}
-function p3Up(id){const v=pHeld.get(id);if(!v)return;pHeld.delete(id);if(![...pHeld.values()].some(x=>x.b==v.b))v.b.classList.remove('down');
-if(p3ped.checked)pRing.add(v);else p3Stop(v)}
+function p3Up(id,cancel){const v=pHeld.get(id);if(!v)return;pHeld.delete(id);if(![...pHeld.values()].some(x=>x.b==v.b))v.b.classList.remove('down');
+if(p3ped.checked&&!cancel)pRing.add(v);else p3Stop(v)}
 function p3Off(){for(const[id,v]of pHeld){v.b.classList.remove('down');p3Stop(v)}pHeld.clear();pRing.forEach(p3Stop);pRing.clear()}
 p3ped.onchange=()=>{if(!p3ped.checked){pRing.forEach(p3Stop);pRing.clear()}};
 kb3.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();p3Down(e.pointerId,b)};
-['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>p3Up(e.pointerId)));
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>p3Up(e.pointerId,n=='pointercancel')));
 addEventListener('touchend',()=>{if(pax&&pax.state!='running')pax.resume()});
 {let x=0,h='';for(let m=21;m<=108;m++){const n=SN[m%12],bk=n.length>1;h+=`<button class="${bk?'bk':'wh'}" data-k="${m}" style="left:${bk?x-14:x}px"><span></span></button>`;if(!bk)x+=44}
 kb3.innerHTML=`<div style="width:${x}px">${h}</div>`}
-const p3Max=()=>kb3.scrollWidth-kb3.clientWidth;
-function p3Scroll(x){kb3.scrollLeft=Math.max(0,Math.min(p3Max(),x));p3pos.value=Math.round(kb3.scrollLeft/p3Max()*1000)}
-p3pos.oninput=()=>{kb3.scrollLeft=p3pos.value/1000*p3Max()};
-p3l.onclick=()=>p3Scroll(kb3.scrollLeft-308);p3r.onclick=()=>p3Scroll(kb3.scrollLeft+308);
 function p3Draw(){const old=mode;mode=pmode;
 let a=spell(pkey);if(E[pkey]){const b=spell(E[pkey]);if(cost(b)<cost(a)){a=b;pkey=E[pkey]}}mode=old;
-p3t.textContent=pkey+', '+M[pmode][0].toLowerCase();
-p3n.innerHTML=[...a,a[0]].map((x,i)=>`<span${i%a.length?'':' class="ton"'}>${x.name}</span>`).join('');
+p3n.innerHTML=[...a,a[0]].map((x,i)=>`<span${i%a.length?'':' class="ton"'}>${x.name}</span>`).join('');p3n.classList.toggle('many',a.length>8);
 kb3.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=p3show.checked&&a.find(n=>(pc(pkey)+n.st)%12==w%12),d=q?q.d:0,n=SN[w%12],o=Math.floor((w-d)/12)-1;
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);b.style.background=q?COL[o%6]:'';
 b.firstChild.textContent=q?q.name+o:n.length>1?n:n+(Math.floor(w/12)-1);b.setAttribute('aria-label',b.firstChild.textContent)});
@@ -655,7 +651,7 @@ c3.querySelectorAll('g').forEach(g=>g.classList.toggle('sel',pc(g.dataset.k)==pc
 c3.innerHTML=c.innerHTML;c3.querySelectorAll('g').forEach(g=>{g.classList.remove('sel');g.onclick=()=>{pkey=g.dataset.k;pmode=+g.dataset.m;p3Draw()};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}});
 p3m.innerHTML=M.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');p3m.onchange=()=>{pmode=+p3m.value;p3Draw()};p3show.onchange=p3Draw;p3Draw();
 bp.onclick=()=>{tab(6);[ba,bb,bg,bc,bm,btst].forEach(x=>x.setAttribute('aria-pressed',false));
-if(!pShown){pShown=true;p3Scroll(kb3.querySelector('[data-k="60"]').offsetLeft-20)}};
+if(!pShown){pShown=true;kb3.scrollLeft=kb3.querySelector('[data-k="60"]').offsetLeft-20}};
 // клавиатура компьютера: несколько клавиш сразу
 addEventListener('keydown',e=>{if(pno.hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!(e.code in KM))return;const t=e.target;if(t&&t.tagName=='SELECT')return;
 const b=kb3.querySelector(`[data-k="${12*(kbOct+1)+KM[e.code]}"]`);if(b){e.preventDefault();p3Down(e.code,b)}});
