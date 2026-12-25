@@ -126,7 +126,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .dr .dmute{width:100%;margin:0;padding:2px 0;min-width:0;min-height:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:left;white-space:nowrap}
 .dr.muted .dg{opacity:.35}#dgrid .dsolo{flex:0 0 19px;width:19px;height:19px;margin:0 3px 0 0;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--min);color:var(--dim);font:700 10px/1 system-ui}#dgrid .dsolo[aria-pressed=true]{background:var(--prim);border-color:var(--prim);color:var(--onprim)}.dr.muted .dmute{opacity:.55}
 #dslist{display:flex;gap:6px;margin-top:10px;padding:2px 2px 10px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.ch{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.ch{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
 .ch.met{background:transparent;border-style:dashed}
 .ch output{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--prim)}
 .ch>span{font-size:10px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px}
@@ -136,17 +136,12 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #dslist input::-moz-range-track{width:6px;height:100%;border-radius:3px;background:var(--line)}
 #dslist input::-moz-range-progress{width:6px;border-radius:3px;background:var(--prim)}
 #dslist input::-moz-range-thumb{width:28px;height:18px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--card) 7px,var(--prim) 7px,var(--prim) 9px,var(--card) 9px),#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
-.fad{display:flex;gap:1px;height:130px}.sc{position:relative;width:22px;height:130px}
-.sc i{position:absolute;right:0;width:4px;height:1px;background:var(--dim);font-style:normal}.sc i[data-l]{width:6px}
-.sc i[data-l]::before{content:attr(data-l);position:absolute;right:8px;top:-6px;font:9px/12px system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
-.sc i.u{background:var(--prim);height:2px}
-#c3{display:block;width:100%;margin:0 auto 10px}
-#p3n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:19px;color:var(--ink)}#p3n span{min-width:1.5em;line-height:1.5em;border-radius:8px;text-align:center}#p3n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
-#pno #p3t{font:700 22px/1.25 Georgia,serif;text-transform:none;letter-spacing:0;border:0;color:var(--prim);margin:12px 0 4px;padding:0}
-#pno #kb3{overflow:hidden;margin-top:12px}#pno #kb3 button{touch-action:none}
-.p3nav button{flex:0 0 52px;height:44px;padding:0}.p3nav input{flex:1;min-width:0}
-#dslist .vu{position:relative;width:7px;height:112px;margin-top:9px;border-radius:3px;background:var(--line);overflow:hidden}
-#dslist .vu i{position:absolute;inset:0;background:linear-gradient(to top,#2e9e5b 0 74%,#e0a92e 74% 89%,#d9534f 89%);clip-path:inset(100% 0 0 0)}
+.fad{display:flex;justify-content:center;height:130px}
+#dslist .vu{position:relative;width:14px;height:112px;margin:9px 0 0 1px;border-radius:3px;background:var(--line);overflow:hidden}
+#dslist .vu i{position:absolute;inset:0;background:linear-gradient(to top,#2e9e5b 0 75%,#e0a92e 75% 93.75%,#d9534f 93.75%);clip-path:inset(100% 0 0 0)}
+#dslist .vu u{position:absolute;left:0;right:0;height:1px;margin-bottom:-.5px;background:var(--card);opacity:.9}
+.db{position:relative;width:19px;height:130px;margin-left:2px;font:9px/10px system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.db i{position:absolute;left:0;margin-bottom:-5px;font-style:normal}.db b{position:absolute;left:-13px;bottom:-9px;font-weight:600;font-size:8px}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
 #circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){grid-column:1/-1;border-left:0}#tuT.solo>span:nth-child(2)>b{display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
@@ -745,17 +740,18 @@ let dmix={};try{dmix=JSON.parse(localStorage.getItem('krug-mix'))||{}}catch(e){}
 const mixVal=id=>dmix[id]??100,mixGain=id=>(mixVal(id)/100)**2,dbus={};
 // у каждой дорожки свой регулятор между звуком и общим выходом
 function bus(id){let g=dbus[id];if(!g||g.context!=dx){g=dbus[id]=dx.createGain();g.gain.value=mixGain(id);const a=dvu[id]=dx.createAnalyser();a.fftSize=2048;g.connect(a);a.connect(dout)}vuRun();return g}
-// индикаторы уровня: пик сигнала каждой дорожки после её регулятора, от −48 до +6 дБ
+// индикаторы уровня: пик каждой дорожки после её регулятора в dBFS на выходе, от −48 до 0
 const dvu={},vuLevel={},vuBuf=new Float32Array(2048);let vuRaf=0,vuUntil=0;
 function vuRun(){vuUntil=performance.now()+700;if(!vuRaf)vuRaf=requestAnimationFrame(vuTick)}
 function vuTick(){let busy=false;for(const[id]of MIX){const a=dvu[id];let v=0;
-if(a&&a.context==dx&&dx.state=='running'){a.getFloatTimeDomainData(vuBuf);let p=0;for(const x of vuBuf)p=Math.max(p,Math.abs(x));if(p)v=Math.max(0,Math.min(1,(20*Math.log10(p)+48)/54))}
+if(a&&a.context==dx&&dx.state=='running'){a.getFloatTimeDomainData(vuBuf);let p=0;for(const x of vuBuf)p=Math.max(p,Math.abs(x));if(p)v=Math.max(0,Math.min(1,(20*Math.log10(p*.75)+48)/48))}
 v=vuLevel[id]=Math.max(v,(vuLevel[id]||0)-.03);if(v>0)busy=true;
 const el=dslist.querySelector(`[data-vu="${id}"]`);if(el)el.style.clipPath=`inset(${((1-v)*100).toFixed(1)}% 0 0 0)`}
 vuRaf=busy||dt||performance.now()<vuUntil?requestAnimationFrame(vuTick):0}
 const fill=x=>x.style.setProperty('--v',x.value/1.5+'%');
-const SCALE='<span class="sc" aria-hidden="true">'+[0,25,50,75,100,125,150].map(v=>`<i${v%50?'':` data-l="${v}"`}${v==100?' class="u"':''} style="bottom:${(9+v/150*112).toFixed(1)}px"></i>`).join('')+'</span>';
-function dsndList(){dslist.innerHTML=MIX.map(([id,name,short])=>`<div class="ch${id=='click'?' met':''}"><output>${mixVal(id)}</output><div class="fad">${SCALE}<input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}" aria-orientation="vertical"><span class="vu" aria-hidden="true"><i data-vu="${id}"></i></span></div><span>${short||name}</span></div>`).join('');dslist.querySelectorAll('input').forEach(fill)}
+// деления индикатора в dBFS: от −48 внизу до 0 вверху
+const DB=[0,-6,-12,-18,-24,-36,-48],METER='<span class="vu" aria-hidden="true"><i data-vu="ID"></i>'+DB.map(d=>`<u style="bottom:${(d+48)/48*100}%"></u>`).join('')+'</span><span class="db" aria-hidden="true">'+DB.map(d=>`<i style="bottom:${9+(d+48)/48*112}px">${d?'−'+-d:0}</i>`).join('')+'<b>dBFS</b></span>';
+function dsndList(){dslist.innerHTML=MIX.map(([id,name,short])=>`<div class="ch${id=='click'?' met':''}"><output>${mixVal(id)}</output><div class="fad"><input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}" aria-orientation="vertical">${METER.replace('ID',id)}</div><span>${short||name}</span></div>`).join('');dslist.querySelectorAll('input').forEach(fill)}
 dslist.oninput=e=>{const x=e.target,id=x.dataset.i;dmix[id]=+x.value;x.closest('.ch').querySelector('output').textContent=x.value;fill(x);if(dbus[id])dbus[id].gain.value=mixGain(id);try{localStorage.setItem('krug-mix',JSON.stringify(dmix))}catch(e){}};
 // отпустил ползунок: слышно, что получилось
 dslist.onchange=e=>{const id=e.target.dataset.i;if(dt||id=='click'||!heard(id))return;route();dctx();dPlayHit(id,dx.currentTime+.02,2)};
