@@ -144,8 +144,8 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 .db i{position:absolute;left:0;margin-bottom:-5px;font-style:normal}#dslist .sm{display:flex;gap:4px;height:28px}
 #dslist .sm button{flex:0 0 28px;width:28px;height:28px;margin:0;padding:0;border-radius:8px;font:700 12px/1 system-ui,sans-serif}
 #dslist .sm button[data-mute][aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff}
-#f.bass.hor{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:8px}
-#f.bass.hor svg{max-width:none;margin:0 auto}
+#f.bass{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:8px}
+#f.bass svg{max-width:none!important;margin:0 auto}
 #circle.ten>#bk1,#circle.ten>#bk2,#circle.ten>#bk3,#circle.ten #metro,#circle.ten>#pn{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
 #circle.ten h2{margin-top:4px}#tuT.solo>span:first-child{grid-column:1/-1}#tuT.solo>span:nth-child(2){grid-column:1/-1;border-left:0}#tuT.solo>span:nth-child(2)>b{display:none}#circle.ten #n{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 2px;width:100%;margin:14px 0 2px;font-size:21px;color:var(--ink)}#circle.ten #n span{min-width:1.45em;line-height:1.45em;border-radius:8px;text-align:center}#circle.ten #n.many{font-size:15px;flex-wrap:nowrap;gap:0}#circle.ten #n.many span{min-width:1.3em}#circle.ten #n .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 .mrow{display:flex;align-items:center;gap:8px;margin:6px 0}
@@ -222,7 +222,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="bk1"><div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div></div>
 <div id="bk2"><select id="s" aria-label="Лад"></select>
 <h2 id="t" aria-live="polite"></h2><p id="n"></p><p id="sch"></p></div><div id="tuT" role="button" tabindex="0" hidden aria-label="Тюнер: включить или выключить микрофон"><span><small id="tuTl">Тенор</small><b id="tuTn">♪</b></span><span><select id="tu2" aria-label="Второй строй тюнера"></select><b id="tuTc">♪</b></span><span class="cents" aria-hidden="true"><span class="cbar"><i class="czone"></i><i class="ctick" style="left:0"></i><i class="ctick" style="left:25%"></i><i class="ctick mid" style="left:50%"></i><i class="ctick" style="left:75%"></i><i class="ctick" style="left:100%"></i><i id="tuTneedle"></i></span><span class="cnum"><i style="left:0">−50</i><i style="left:25%">−25</i><i style="left:50%">0</i><i style="left:75%">+25</i><i style="left:100%">+50</i></span><span class="cside"><span>низит</span><strong id="tuTv">– cent</strong><span>высит</span></span></span><em id="tuTm"></em></div>
-<div id="bk3"><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fhor"> Горизонтальный гриф</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p></div><div id="metslot"><div id="metro" hidden><h2>Метроном</h2>
+<div id="bk3"><div id="opt"><label id="gchl" hidden><input type="checkbox" id="gch"> Показать аккорд</label><label><input type="checkbox" id="fr24"> 24 лада</label><label><input type="checkbox" id="dd"> Строй drop D</label></div><div id="f"></div><p id="gchp"></p></div><div id="metslot"><div id="metro" hidden><h2>Метроном</h2>
 <div class="mrow"><div id="bpm" aria-label="Ударов в минуту"></div><input type="range" id="tempo" min="40" max="220" value="90" aria-label="Темп"></div>
 <div class="mrow"><select id="sig" aria-label="Размер"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select><button id="tapb">Tap</button><button id="play">Старт</button></div>
 <div class="mrow"><label for="vol">Громкость</label><input type="range" id="vol" min="0" max="100" value="80"></div><div id="dots"></div></div></div><div id="pn"><h2>Клавиши</h2><label><input type="checkbox" id="ped"> Педаль</label><label><input type="checkbox" id="kcon"> Концертный строй</label><div id="plab"></div><div id="kbd"></div></div>
@@ -320,17 +320,18 @@ const cand=[((p0-lowT)%12+12)%12,((p0-45)%12+12)%12].filter(x=>x>0),s0=Math.max(
 const minor=[1,2,3,4,5,8,10,11,15].includes(mode);let sh=null;
 if(gch.checked){sh=gShape(p0,minor);if(drop&&sh[0]>=0)sh[0]+=2}
 gchp.textContent=sh?'Аккорд '+key+(minor?'m':'')+': струны от низкой к высокой '+sh.map(x=>x<0?'x':x).join(' ')+(sh.some(x=>x>0)?'':'')+'. x: не играть, 0: открытая.':'';
-const hor=fhor.checked,step=hor?44:34,mid=hor?16:11,Y=k=>44+k*step,names=(drop?'D':'E')+'ADGBe';
-const X=hor?i=>22+(5-i)*34:i=>50+i*38,P=(c,l)=>hor?[l,c]:[c,l],W=hor?Y(F+1)+8:290,H=hor?X(0)+44:Y(F+1)+8;
-let v=`<svg viewBox="0 0 ${W} ${H}"${hor?` style="width:${W}px"`:''} role="img" aria-label="Гриф гитары">`;
+const Y=k=>44+k*44,names=(drop?'D':'E')+'ADGBE';
+// X: высота струны (низкая внизу), Y: положение вдоль грифа; P переводит их в x,y
+const X=i=>22+(5-i)*34,P=(c,l)=>[l,c],W=Y(F+1)+8,H=X(0)+44;
+let v=`<svg viewBox="0 0 ${W} ${H}" style="width:${W}px" role="img" aria-label="Гриф гитары">`;
 const ln=(c1,l1,c2,l2,w)=>{const[x1,y1]=P(c1,l1),[x2,y2]=P(c2,l2);v+=`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:var(--dim);stroke-width:${w}"/>`};
 const tx=(x,y,size,t,st='')=>v+=`<text x="${x}" y="${y}" font-size="${size}"${st}>${t}</text>`;
-for(let i=0;i<6;i++){hor?tx(14,X(i)+5,14,names[i]):tx(X(i),16,14,names[i]);ln(X(i),Y(1)-6,X(i),Y(F+1)-6,1.5);
-if(sh&&sh[i]<0)hor?tx(34,X(i)+5,14,'✕'):tx(X(i),38,14,'✕')}
+for(let i=0;i<6;i++){tx(14,X(i)+5,14,names[i]);ln(X(i),Y(1)-6,X(i),Y(F+1)-6,1.5);
+if(sh&&sh[i]<0)tx(34,X(i)+5,14,'✕')}
 const lo=Math.min(X(0),X(5))-8,hi=Math.max(X(0),X(5))+8;
-for(let k=0;k<=F;k++){ln(lo,Y(k+1)-6,hi,Y(k+1)-6,k?1:6);hor?tx(Y(k)+mid,H-6,13,k):tx(20,Y(k)+16,13,k);
+for(let k=0;k<=F;k++){ln(lo,Y(k+1)-6,hi,Y(k+1)-6,k?1:6);tx(Y(k)+16,H-6,13,k);
 for(let i=0;i<6;i++){const m=GS[i]+(i==0&&drop?-2:0)+k,q=sc.find(n=>(p0+n.st)%12==m%12),hit=sh&&sh[i]==k;if(!q&&!hit)continue;
-const[x,y]=P(X(i),Y(k)+mid),inb=!sh&&k>=s0&&k<=s0+4,st=`style="fill:var(${inb||hit?'--brass':'--other'});stroke:${hit?'var(--ink)':'#17222e'};stroke-width:${hit?4:1}"`,nm=q?q.name:SN[m%12];
+const[x,y]=P(X(i),Y(k)+16),inb=!sh&&k>=s0&&k<=s0+4,st=`style="fill:var(${inb||hit?'--brass':'--other'});stroke:${hit?'var(--ink)':'#17222e'};stroke-width:${hit?4:1}"`,nm=q?q.name:SN[m%12];
 v+=q&&q.st==0?`<rect x="${x-12}" y="${y-12}" width="24" height="24" rx="3" ${st}/>`:`<circle cx="${x}" cy="${y}" r="12.5" ${st}/>`;
 tx(x,y+4,11,nm,' style="fill:#17222e"')}}
 return v+'</svg>'}
@@ -338,14 +339,14 @@ function neck(a){
 const r=(pc(key)+8)%12||12,off=[dd.checked?-2:0,5,10,15],box=new Set();
 const F=fr24.checked?24:12,up=r+3+(dd.checked?2:0)>F?1:0,base=r-5*up;
 a.forEach((x,i)=>{const st=i==a.length-1?12:x.st;let z=0;while(z<2&&st-5*z>3)z++;const s=z+up;box.add(s+','+(base+st-5*z+(s==0&&dd.checked?2:0)))});
-const hor=fhor.checked,step=hor?44:34,mid=hor?16:11,Y=k=>40+k*step;
-const X=hor?i=>24+(3-i)*42:i=>70+i*60,P=(c,l)=>hor?[l,c]:[c,l],W=hor?Y(F+1)+8:290,H=hor?X(0)+46:Y(F+1)+8;
-let v=`<svg viewBox="0 0 ${W} ${H}"${hor?` style="width:${W}px"`:''} role="img" aria-label="Гриф">`;
+const Y=k=>40+k*44;
+const X=i=>24+(3-i)*42,P=(c,l)=>[l,c],W=Y(F+1)+8,H=X(0)+46;
+let v=`<svg viewBox="0 0 ${W} ${H}" style="width:${W}px" role="img" aria-label="Гриф">`;
 const line=(c1,l1,c2,l2,w)=>{const[x1,y1]=P(c1,l1),[x2,y2]=P(c2,l2);v+=`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:var(--dim);stroke-width:${w}"/>`};
-[...(dd.checked?'DADG':'EADG')].forEach((n,i)=>{v+=hor?`<text x="18" y="${X(i)+5}" font-size="15">${n}</text>`:`<text x="${X(i)}" y="22" font-size="15">${n}</text>`;line(X(i),Y(1)-6,X(i),Y(F+1)-6,1.5)});
-for(let k=0;k<=F;k++){line(X(hor?3:0),Y(k+1)-6,X(hor?0:3),Y(k+1)-6,k?1:6);v+=hor?`<text x="${Y(k)+mid}" y="${H-6}" font-size="13">${k}</text>`:`<text x="28" y="${Y(k)+16}" font-size="13">${k}</text>`;
+[...(dd.checked?'DADG':'EADG')].forEach((n,i)=>{v+=`<text x="18" y="${X(i)+5}" font-size="15">${n}</text>`;line(X(i),Y(1)-6,X(i),Y(F+1)-6,1.5)});
+for(let k=0;k<=F;k++){line(X(3),Y(k+1)-6,X(0),Y(k+1)-6,k?1:6);v+=`<text x="${Y(k)+16}" y="${H-6}" font-size="13">${k}</text>`;
 off.forEach((o,s)=>{const q=a.slice(0,-1).find(n=>(pc(key)+n.st)%12==(4+o+k+24)%12);if(!q)return;
-const[x,y]=P(X(s),Y(k)+mid),st=`style="fill:var(${box.has(s+','+k)?'--brass':'--other'});stroke:var(--ink);stroke-width:1"`;
+const[x,y]=P(X(s),Y(k)+16),st=`style="fill:var(${box.has(s+','+k)?'--brass':'--other'});stroke:var(--ink);stroke-width:1"`;
 v+=`<g data-m="${[28,33,38,43][s]+(s==0&&dd.checked?-2:0)+k}" style="cursor:pointer" role="button" aria-label="${q.name}">`;
 v+=q.st==0?`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="3" ${st}/>`:`<circle cx="${x}" cy="${y}" r="13.5" ${st}/>`;
 v+=`<text x="${x}" y="${y+4}" font-size="12" style="fill:#17222e">${q.name}</text>`;v+='</g>'})}
@@ -363,7 +364,7 @@ function draw(){
 let a=spell(key);if(E[key]){const b=spell(E[key]);if(cost(b)<cost(a)){a=b;key=E[key]}}
 const start=60+(pc(key)+9)%12;
 a.push({...a[0],st:12});
-const bl=bass||gtr;swS.hidden=bl;swG.hidden=!bl;f.className=bl?'bass'+(fhor.checked?' hor':''):'sax';pn.hidden=bl;if(bl)conc.textContent='';
+const bl=bass||gtr;swS.hidden=bl;swG.hidden=!bl;f.className=bl?'bass':'sax';pn.hidden=bl;if(bl)conc.textContent='';
 let kk=key;if(CONC()){const li=('CDEFGAB'.indexOf(key[0])+(tenor?6:2))%7;let d=(pc(key)+(tenor?10:3)-P[li]+24)%12;if(d>6)d-=12;kk='CDEFGAB'[li]+acc(d);if(E[kk]&&cost(spell(E[kk]))<cost(spell(kk)))kk=E[kk]}
 const ks=spell(kk);kbd.querySelectorAll('button').forEach(b=>{const w=+b.dataset.k,q=(CONC()||(w>=58&&w<=90))&&ks.find(n=>(pc(kk)+n.st)%12==w%12);
 b.classList.toggle('on',!!q);b.classList.toggle('root',!!q&&q.st==0);
@@ -385,8 +386,7 @@ c.insertAdjacentHTML('beforeend',`<g class="${m?'m':''}" data-k="${k}" data-m="$
 c.querySelectorAll('g').forEach(g=>{g.onclick=()=>{key=g.dataset.k;mode=+g.dataset.m;draw()};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}});
 s.innerHTML=M.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
 s.onchange=()=>{mode=+s.value;draw()};
-dd.onchange=fr24.onchange=gch.onchange=draw;try{fhor.checked=localStorage.getItem('krug-hor')=='1'}catch(e){}
-fhor.onchange=()=>{try{localStorage.setItem('krug-hor',fhor.checked?'1':'0')}catch(e){}draw();f.scrollLeft=0};ba.onclick=()=>{tenor=false;bass=false;gtr=false;tab(0);draw();kbdScroll()};bten.onclick=()=>{tenor=true;bass=false;gtr=false;tab(0);draw();kbdScroll()};bb.onclick=()=>{tenor=false;bass=true;gtr=false;tab(0);draw()};bg.onclick=()=>{tenor=false;bass=false;gtr=true;tab(0);draw()};
+dd.onchange=fr24.onchange=gch.onchange=draw;ba.onclick=()=>{tenor=false;bass=false;gtr=false;tab(0);draw();kbdScroll()};bten.onclick=()=>{tenor=true;bass=false;gtr=false;tab(0);draw();kbdScroll()};bb.onclick=()=>{tenor=false;bass=true;gtr=false;tab(0);draw()};bg.onclick=()=>{tenor=false;bass=false;gtr=true;tab(0);draw()};
 let ac,an,timer,tmute=0,sctx=null;
 const SC=()=>sctx&&sctx.state!='closed'?sctx:(sctx=new AudioContext({latencyHint:'interactive'}));
 // фильтр перед тюнером: высокие щелчки метронома в него не проходят
@@ -858,7 +858,7 @@ const w=box.querySelector('.bscroll');if(l[0]){const r=l[0].getBoundingClientRec
 function dstop(){if(!dt)return;clearInterval(dt);dt=null;dtimers.forEach(clearTimeout);dtimers=[];dplay.textContent='▶ Играть';dgrid.querySelectorAll('.now').forEach(x=>x.classList.remove('now'))}
 dplay.onclick=()=>{if(dt)return dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}
 loud();dctx();dpos=[donly.checked?dbar:0,0,0];dwhen=dx.currentTime+.08;dt=setInterval(dschedule,25);dplay.textContent='■ Стоп'};
-function mview(ed){mlib.hidden=ed;med.hidden=!ed;mtl.setAttribute('aria-pressed',!ed);mte.setAttribute('aria-pressed',ed);if(ed){if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}drender()}else dstop()}
+function mview(ed){pick('krug-ed',ed?'1':'0');mlib.hidden=ed;med.hidden=!ed;mtl.setAttribute('aria-pressed',!ed);mte.setAttribute('aria-pressed',ed);if(ed){if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}drender()}else dstop()}
 mtl.onclick=()=>mview(false);mte.onclick=()=>mview(true);
 dload();dbpm.textContent=dtempo.value;drender();list();dsndList();dsndLoad();dlibLoad();dexp.onclick=dexport;
 
@@ -917,13 +917,13 @@ trI.onchange=trPick;trK.onchange=()=>{key=KEYS[+trK.value];trPick()};trM.onchang
 let xcur=0;
 function xshow(i){xcur=i;trAbort();xtests.hidden=!!i;xtrain.hidden=!i;xt.setAttribute('aria-pressed',!i);xg.setAttribute('aria-pressed',!!i);
 if(i){trSlot.appendChild(tuT);trI.value=tenor?'ten':bass?'bass':gtr?'gtr':'alto';trK.value=pc(key);trM.value=mode;draw();noSection()}else tunerHome()}
-xt.onclick=()=>{xshow(0);autoMic()};xg.onclick=()=>{xshow(1);autoMic()};
+xt.onclick=()=>{pick('krug-x','0');xshow(0);autoMic()};xg.onclick=()=>{pick('krug-x','1');xshow(1);autoMic()};
 
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 burger.onclick=()=>openMenu(true);shade.onclick=()=>openMenu(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openMenu(false)});
-menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sect.textContent=b.textContent;openMenu(false);scrollTo(0,0);menuMark();autoMic()});
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sect.textContent=b.textContent;openMenu(false);scrollTo(0,0);pick('krug-page',b.id);menuMark();autoMic()});
 bset.onclick=()=>{tab(5);[ba,bb,bg,bc,bm,btst].forEach(x=>x.setAttribute('aria-pressed',false))};
 const SKINS=[['ocean','Океан','#e9f1f5','#1f6385','#a6d3e3'],['night','Ночь','#111a22','#8fd0b0','#243646']];
 themes.innerHTML=SKINS.map(x=>`<button data-skin-id="${x[0]}"><span>${x.slice(2).map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${x[1]}</b></button>`).join('');
@@ -945,6 +945,9 @@ if(pick('krug-sax')=='ten')bten.click();
 // свернули и вернулись: тюнер включается снова
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(autoMic,300)});
 addEventListener('pageshow',e=>{if(e.persisted)setTimeout(autoMic,300)});
+{const page=pick('krug-page');
+if(pick('krug-ed')=='1')mview(true);if(pick('krug-x')=='1')xcur=1;
+if(['mgtr','mpno','bm','btst','bset'].includes(page))document.getElementById(page).click()}
 menuMark();autoMic();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
