@@ -204,7 +204,7 @@ select{-webkit-appearance:none;appearance:none;font-size:16px;padding-right:34px
 #rlist button{padding:8px 12px;margin-bottom:4px;line-height:1.3}
 details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #xtabs button{flex:1;min-width:0;padding-left:2px;padding-right:2px;font-size:14px}.bkc .dline #bkI{flex:2.2}.bkc{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}.bkc h2{text-align:left;margin-top:0}.bkc .dline{margin:8px 0}.bkc .dline select{flex:1;min-width:0}.bkc .dline button{flex:1}
-#bsS{flex:1;min-width:0}#bsMsg,#bkBsMsg{font-size:13px;color:var(--dim)}#bkDr summary,#bkBd summary{font-weight:600}.bkr .dc.tl{background:var(--ring);border-color:var(--prim)}.bkscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:6px;text-align:left}.bkscroll>div{width:max-content;min-width:100%}
+#bsS{flex:1;min-width:0}#bsMsg,#bkBsMsg{font-size:13px;color:var(--dim)}#bkTabs button{flex:1;min-width:0;padding-left:4px;padding-right:4px}#bkTabs button[aria-pressed=true]{background:var(--prim);color:var(--onprim)}.bkr .dc.tl{background:var(--ring);border-color:var(--prim)}.bkscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:6px;text-align:left}.bkscroll>div{width:max-content;min-width:100%}
 .bkr{display:flex;gap:3px;margin-bottom:3px;align-items:center}.bkr b{position:sticky;left:0;z-index:1;flex:0 0 62px;font-size:11px;font-weight:600;background:var(--card);align-self:stretch;display:flex;align-items:center;white-space:nowrap}
 .bkr i,.bkr .dc{flex:1 0 27px;width:27px;min-width:0}.bkr i{font:11px system-ui;color:var(--dim);text-align:center}
 .bkr .dc{height:28px;margin:0;padding:0;border-radius:5px;background:var(--min);border:1px solid var(--line);box-shadow:none;display:flex;align-items:center;justify-content:center;font:700 13px/1 system-ui;color:var(--onprim)}.bkr .dc.beat{border-color:var(--dim)}
@@ -280,17 +280,16 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="dline"><label for="bkTempo">Темп</label><input type="range" id="bkTempo" min="50" max="200" value="100"><b id="bkBpm">100</b></div></div>
 <div class="bkc" id="bkNow"><div id="bkCur" aria-live="polite"></div><p id="bkSub"></p><p id="bkNotes" class="bkn"></p><p id="bkScl"></p><p id="bkSclN" class="bkn"></p>
 <div class="dline"><button id="bkPlay">▶ Играть</button></div><p id="bkInfo"></p></div>
-<details class="bkc" id="bkDr"><summary>Барабаны</summary>
-<div id="bkDset"><div class="dline" id="bkDbr" role="group" aria-label="Сила удара"><button data-v="1" aria-pressed="false">Тихо</button><button data-v="2" aria-pressed="true">Обычно</button><button data-v="3" aria-pressed="false">Акцент</button></div>
-<div class="dline"><select id="bkDdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkDreset">Сбросить</button></div><div id="bkDgrid"></div></div>
-<div id="bkDown" hidden><p>Это ваш ритм, он меняется в редакторе ритмов.</p><div class="dline"><button id="bkDopen">Открыть в редакторе</button></div></div></details>
-<details class="bkc" id="bkBd"><summary>Партия баса</summary>
-<div class="dline"><label for="bkBlen">Длина ноты</label><select id="bkBlen"><option value="cell">1 клетка</option><option value="1" selected>1 доля</option><option value="2">2 доли</option><option value="0">До следующей</option></select></div>
-<div class="dline"><select id="bkBdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkBreset">Сбросить</button></div><div id="bkBgrid"></div></details>
-<div class="bkc"><h2>Аккорды по тактам</h2><div id="bkGrid"></div>
+<div class="bkc"><div class="dline" id="bkTabs" role="group" aria-label="Что редактировать"><button data-t="ch" aria-pressed="true">Аккорды</button><button data-t="dr" aria-pressed="false">Барабаны</button><button data-t="bs" aria-pressed="false">Бас</button></div>
+<div id="bkPch"><div id="bkGrid"></div>
 <div class="dline"><select id="bkR" aria-label="Основная нота такта"></select><select id="bkQ" aria-label="Тип аккорда"></select></div>
 <div class="dline"><label for="bkO">Октава</label><select id="bkO"><option value="-1">Ниже: F3–E4</option><option value="0">Средняя: F4–E5</option><option value="1">Выше: F5–E6</option></select></div>
 <div class="dline"><button id="bkAdd">＋ Такт</button><button id="bkDel">− Такт</button></div></div>
+<div id="bkPdr" hidden><div id="bkDset"><div class="dline" id="bkDbr" role="group" aria-label="Сила удара"><button data-v="1" aria-pressed="false">Тихо</button><button data-v="2" aria-pressed="true">Обычно</button><button data-v="3" aria-pressed="false">Акцент</button></div>
+<div class="dline"><select id="bkDdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkDreset">Сбросить</button></div><div id="bkDgrid"></div></div>
+<div id="bkDown" hidden><p>Это ваш ритм, он меняется в редакторе ритмов.</p><div class="dline"><button id="bkDopen">Открыть в редакторе</button></div></div></div>
+<div id="bkPbs" hidden><div class="dline"><label for="bkBlen">Длина ноты</label><select id="bkBlen"><option value="cell">1 клетка</option><option value="1" selected>1 доля</option><option value="2">2 доли</option><option value="0">До следующей</option></select></div>
+<div class="dline"><select id="bkBdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkBreset">Сбросить</button></div><div id="bkBgrid"></div></div></div>
 <div class="bkc"><h2>Громкость</h2><div class="mrow"><label for="bkVd">Барабаны</label><input type="range" id="bkVd" min="0" max="120"></div><div class="mrow"><label for="bkVb">Бас</label><input type="range" id="bkVb" min="0" max="120"></div><div class="mrow"><label for="bkVc">Аккорды</label><input type="range" id="bkVc" min="0" max="120"></div></div>
 </div></section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
@@ -1164,6 +1163,9 @@ else if(b.dataset.act=='ren'){const n=(prompt('Новое название',x.na
 else if(confirm('Удалить минусовку «'+x.name+'»?')){bkSetSaved(a.filter(v=>v.id!=x.id));if(x.id==bk.id){delete bk.id;bkTname.value='';bkSave()}bkList_()}};
 bkTname.value=bkSaved().find(x=>x.id==bk.id)?.name||'';
 mbk.onclick=()=>{tab(7);[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',false));bkStyles();bkRender()};
+function bkTab(t){for(const[k,el]of[['ch',bkPch],['dr',bkPdr],['bs',bkPbs]])el.hidden=k!=t;bkTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t))}
+bkTabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;bkTab(b.dataset.t);try{localStorage.setItem('krug-bktab',b.dataset.t)}catch(x){}};
+try{const t=localStorage.getItem('krug-bktab');if(t=='dr'||t=='bs')bkTab(t)}catch(e){}
 bkStyles();bkRender();
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
