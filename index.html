@@ -273,6 +273,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="dline"><button id="bkPlay">▶ Играть</button></div><p id="bkInfo"></p></div>
 <div class="bkc"><h2>Аккорды по тактам</h2><div id="bkGrid"></div>
 <div class="dline"><select id="bkR" aria-label="Основная нота такта"></select><select id="bkQ" aria-label="Тип аккорда"></select></div>
+<div class="dline"><label for="bkO">Октава</label><select id="bkO"><option value="-1">Ниже: F3–E4</option><option value="0">Средняя: F4–E5</option><option value="1">Выше: F5–E6</option></select></div>
 <div class="dline"><button id="bkAdd">＋ Такт</button><button id="bkDel">− Такт</button></div></div>
 <div class="bkc"><h2>Громкость</h2><div class="mrow"><label for="bkVd">Барабаны</label><input type="range" id="bkVd" min="0" max="120"></div><div class="mrow"><label for="bkVb">Бас</label><input type="range" id="bkVb" min="0" max="120"></div><div class="mrow"><label for="bkVc">Аккорды</label><input type="range" id="bkVc" min="0" max="120"></div></div>
 </div></section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div></section></main><script>
@@ -996,7 +997,8 @@ let bk={i:'alto',k:0,p:0,s:'rock',bpm:100,v:{d:80,b:80,c:60},own:bkBars(BPRE[0][
 try{const x=JSON.parse(localStorage.getItem('krug-back'));
 if(x&&Array.isArray(x.own)&&x.own.length&&x.own.length<=16&&x.own.every(b=>b&&b[0]>=0&&b[0]<12&&BQ[b[1]])&&BTR[x.i]!==undefined&&BKEYS[x.k]&&x.v)bk=x}catch(e){}
 const bkSave=()=>{try{localStorage.setItem('krug-back',JSON.stringify(bk))}catch(e){}};
-const bkProg=()=>BPRE[bk.p]?bkBars(BPRE[bk.p][1]):bk.own;
+const bkOct=v=>v===1||v===-1?v:0;
+const bkProg=()=>BPRE[bk.p]?bkBars(BPRE[bk.p][1]).map((b,i)=>[...b,bkOct(bk.oc?.[bk.p]?.[i])]):bk.own;
 // для своей темы: гамма по аккорду на тонике (минорный или нет)
 const bkScale=()=>{if(BPRE[bk.p])return BSC[BPRE[bk.p][2]];const t=bk.own.find(x=>!x[0])||bk.own[0];return BSC[['m','m7','m7b5','dim'].includes(t[1])?'mpent':'pent']};
 // название ноты: буква по ступени от основной, знак по высоте; двойные знаки заменяются простыми
@@ -1015,9 +1017,9 @@ bkGrid.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('now',!!pla
 function bkRender(){const a=bkProg();bkSel=Math.min(bkSel,a.length-1);
 bkI.value=bk.i;bkK.innerHTML=BKEYS.map((_,i)=>`<option value="${i}">${BKEYS[(i+BTR[bk.i])%12]}</option>`).join('');bkK.value=bk.k;
 bkP.value=bk.p;bkTempo.value=bk.bpm;bkBpm.textContent=bk.bpm;bkVd.value=bk.v.d;bkVb.value=bk.v.b;bkVc.value=bk.v.c;
-bkGrid.innerHTML=a.map((x,i)=>`<button data-b="${i}"><small>${i+1}</small>${bkChord(x)}</button>`).join('');
+bkGrid.innerHTML=a.map((x,i)=>`<button data-b="${i}"><small>${i+1}${['↓','','↑'][bkOct(x[2])+1]}</small>${bkChord(x)}</button>`).join('');
 bkR.innerHTML=Array.from({length:12},(_,d)=>`<option value="${d}">${bkRoot(d)}</option>`).join('');bkQ.innerHTML=Object.entries(BQ).map(([k,v])=>`<option value="${k}">${v[2]}</option>`).join('');
-bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
+bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
 function bkStyles(){const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),own=mine();
 bkS.innerHTML=Object.entries(BST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')+(own.length?'<optgroup label="Мои ритмы">'+own.map(r=>`<option value="my:${esc(r.id)}">${esc(r.name)}</option>`).join('')+'</optgroup>':'');
 bkS.value=bk.s;if(bkS.selectedIndex<0){bk.s='rock';bkS.value='rock'}}
@@ -1025,7 +1027,7 @@ bkS.value=bk.s;if(bkS.selectedIndex<0){bk.s='rock';bkS.value='rock'}}
 function bkOsc(out,type,f,t,dur,vol,tail){const o=dx.createOscillator(),g=dx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.setTargetAtTime(vol*tail,t+.012,.25);g.gain.setTargetAtTime(0,t+Math.max(.03,dur-.04),.03);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.2)}
 const hz=m=>440*2**((m-69)/12);
 function bkBass(m,t,dur){if(bsPlay(dx,bkG.b,m,t,dur,.9))return;const lp=dFilt(dx,bkG.b,'lowpass',750);bkOsc(lp,'sawtooth',hz(m),t,dur,.3,.6);bkOsc(bkG.b,'sine',hz(m),t,dur,.55,.6)}
-function bkComp(ch,t,dur){BQ[ch[1]][1].forEach(s=>{const m=65+((bk.k+ch[0]+s-65)%12+12)%12,own=pnNote(dx,bkG.c,m,t,.26);if(own){own.g.gain.setTargetAtTime(0,t+Math.max(.05,dur-.05),.06);own.src.stop(t+dur+.4);return}bkOsc(bkG.c,'triangle',hz(m),t,dur,.16,.5);bkOsc(bkG.c,'sine',hz(m)*2,t,dur,.05,.2)})}
+function bkComp(ch,t,dur){BQ[ch[1]][1].forEach(s=>{const m=65+((bk.k+ch[0]+s-65)%12+12)%12+12*bkOct(ch[2]),own=pnNote(dx,bkG.c,m,t,.26);if(own){own.g.gain.setTargetAtTime(0,t+Math.max(.05,dur-.05),.06);own.src.stop(t+dur+.4);return}bkOsc(bkG.c,'triangle',hz(m),t,dur,.16,.5);bkOsc(bkG.c,'sine',hz(m)*2,t,dur,.05,.2)})}
 function bkDrum(id,t,level){if(id=='hc'||id=='ho'){bkOpen.forEach(g=>g.gain.setTargetAtTime(0,t,.012));bkOpen=[]}
 const own=drepo[id],g=own?dSample(own,t,DVEL[level],bkG.d):drumHit(dx,bkG.d,id,t,DVEL[level]);if(id=='ho')bkOpen.push(g)}
 const bkLow=p=>{const m=36+p%12;return m>43?m-12:m};
@@ -1062,9 +1064,10 @@ bkTempo.oninput=()=>{bk.bpm=+bkTempo.value;bkBpm.textContent=bk.bpm;bkSave()};
 for(const[el,k]of[[bkVd,'d'],[bkVb,'b'],[bkVc,'c']])el.oninput=()=>{bk.v[k]=+el.value;bkVolumes();bkSave()};
 // любая правка готовой темы превращает её в «свою»
 function bkEdit(fn){const a=bkProg().map(x=>[...x]);fn(a);bk.own=a;bk.p=BPRE.length;bkSave();bkRender()}
-bkGrid.onclick=e=>{const b=e.target.closest('button');if(!b)return;bkSel=+b.dataset.b;const a=bkProg();bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];if(!bkT)bkShow(bkSel)};
+bkGrid.onclick=e=>{const b=e.target.closest('button');if(!b)return;bkSel=+b.dataset.b;const a=bkProg();bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);if(!bkT)bkShow(bkSel)};
 bkR.onchange=()=>bkEdit(a=>a[bkSel][0]=+bkR.value);
 bkQ.onchange=()=>bkEdit(a=>a[bkSel][1]=bkQ.value);
+bkO.onchange=()=>{const v=bkOct(+bkO.value);if(BPRE[bk.p])((bk.oc||(bk.oc={}))[bk.p]||(bk.oc[bk.p]=[]))[bkSel]=v;else bk.own[bkSel][2]=v;bkSave();bkRender()};
 bkAdd.onclick=()=>bkEdit(a=>{if(a.length<16){a.splice(bkSel+1,0,[...a[bkSel]]);bkSel++}});
 bkDel.onclick=()=>bkEdit(a=>{if(a.length>1)a.splice(bkSel,1)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bkStop()});
