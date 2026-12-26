@@ -228,7 +228,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #bkMix{text-align:center}.ch input.pan{writing-mode:horizontal-tb;direction:ltr;width:60px;height:26px;touch-action:none}
 .ch input.pan::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--line) 48%,var(--dim) 48% 52%,var(--line) 52%)}
 .ch input.pan::-webkit-slider-thumb{width:16px;height:16px;margin:-6px 0 0;border-radius:50%;background:var(--prim)}
-:is(#bkMix) input.pan::-moz-range-track{width:100%;height:4px;background:var(--line)}:is(#bkMix) input.pan::-moz-range-progress{background:transparent}:is(#bkMix) input.pan::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--prim)}
+:is(#dslist,#bkMix) input.pan::-moz-range-track{width:100%;height:4px;background:var(--line)}:is(#dslist,#bkMix) input.pan::-moz-range-progress{background:transparent}:is(#dslist,#bkMix) input.pan::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--prim)}
 .ch button.panv{margin:-4px 0 0;padding:2px 6px;min-height:0;border:0;background:none;box-shadow:none;font:600 11px system-ui,sans-serif;color:var(--dim)}
 </style>
 <script>try{const k=localStorage.getItem('krug-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
@@ -785,7 +785,10 @@ const MIX=[...[...DI].reverse(),['click','Метроном','Метр.']];
 let dmix={};try{dmix=JSON.parse(localStorage.getItem('krug-mix'))||{}}catch(e){}
 const mixVal=id=>dmix[id]??100,mixGain=id=>(mixVal(id)/100)**2,dbus={};
 // у каждой дорожки свой регулятор между звуком и общим выходом
-function bus(id){let g=dbus[id];if(!g||g.context!=dx){g=dbus[id]=dx.createGain();g.gain.value=mixGain(id);const a=dvu[id]=dx.createAnalyser();a.fftSize=2048;g.connect(a);a.connect(dout)}vuRun();return g}
+let dpan={};try{dpan=JSON.parse(localStorage.getItem('krug-pan'))||{}}catch(e){}
+const dpanOf=id=>+dpan[id]||0,dpanNode={};
+function bus(id){let g=dbus[id];if(!g||g.context!=dx){g=dbus[id]=dx.createGain();g.gain.value=mixGain(id);const a=dvu[id]=dx.createAnalyser();a.fftSize=2048;g.connect(a);
+if(dx.createStereoPanner){const mono=dx.createGain(),pan=dpanNode[id]=dx.createStereoPanner();mono.channelCount=1;mono.channelCountMode='explicit';mono.gain.value=Math.SQRT2;pan.pan.value=dpanOf(id)/100;a.connect(mono).connect(pan).connect(dout)}else a.connect(dout)}vuRun();return g}
 // индикаторы уровня: пик каждой дорожки после её регулятора в dBFS на выходе, от −48 до 0
 const dvu={},vuLevel={},vuBuf=new Float32Array(2048);let vuRaf=0,vuUntil=0;
 function vuRun(){vuUntil=performance.now()+700;if(!vuRaf)vuRaf=requestAnimationFrame(vuTick)}
@@ -797,12 +800,15 @@ vuRaf=busy||dt||performance.now()<vuUntil?requestAnimationFrame(vuTick):0}
 const fill=x=>x.style.setProperty('--v',x.value/1.5+'%');
 // деления индикатора в dBFS: от −48 внизу до 0 вверху
 const DB=[0,-12,-24,-36,-48],METER='<span class="vu" aria-hidden="true"><i data-vu="ID"></i>'+DB.map(d=>`<u style="bottom:${(d+48)/48*100}%"></u>`).join('')+'</span><span class="db" aria-hidden="true">'+DB.map(d=>`<i style="bottom:${9+(d+48)/48*112}px">${Math.abs(d)}</i>`).join('')+'</span>';
-function dsndList(){dslist.innerHTML=MIX.map(([id,name,short])=>`<div class="ch${id=='click'?' met':''}"><output>${mixVal(id)}</output><div class="fad"><input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}" aria-orientation="vertical">${METER.replace('ID',id)}</div>${id=='click'?'<div class="sm"></div>':`<div class="sm"><button data-solo="${id}" aria-label="Соло: ${name}">S</button><button data-mute="${id}" aria-label="Заглушить: ${name}">M</button></div>`}<span>${short||name}</span></div>`).join('');dslist.querySelectorAll('input').forEach(fill);mixSync()}
+function bkPanText(p){return p?(p<0?'Л ':'П ')+Math.abs(p):'Ц'}
+function dsndList(){dslist.innerHTML=MIX.map(([id,name,short])=>`<div class="ch${id=='click'?' met':''}"><output>${mixVal(id)}</output><div class="fad"><input type="range" min="0" max="150" step="5" value="${mixVal(id)}" data-i="${id}" aria-label="Громкость: ${name}" aria-orientation="vertical">${METER.replace('ID',id)}</div><input type="range" class="pan" min="-100" max="100" step="10" value="${dpanOf(id)}" data-i="${id}" aria-label="Панорама: ${name}"><button class="panv" data-pan="${id}" aria-label="Панораму по центру: ${name}">${bkPanText(dpanOf(id))}</button>${id=='click'?'<div class="sm"></div>':`<div class="sm"><button data-solo="${id}" aria-label="Соло: ${name}">S</button><button data-mute="${id}" aria-label="Заглушить: ${name}">M</button></div>`}<span>${short||name}</span></div>`).join('');dslist.querySelectorAll('input').forEach(fill);mixSync()}
 function mixSync(){dslist.querySelectorAll('.sm button').forEach(b=>b.setAttribute('aria-pressed',!!(b.dataset.solo?dsolo[b.dataset.solo]:dmute[b.dataset.mute])))}
 function toggleSolo(id){if(dsolo[id])delete dsolo[id];else dsolo[id]=1;drender()}
 function toggleMute(id){if(dmute[id])delete dmute[id];else dmute[id]=1;try{localStorage.setItem('krug-mute',JSON.stringify(dmute))}catch(e){}drender()}
-dslist.onclick=e=>{const b=e.target.closest('.sm button');if(b)b.dataset.solo?toggleSolo(b.dataset.solo):toggleMute(b.dataset.mute)};
-dslist.oninput=e=>{const x=e.target,id=x.dataset.i;dmix[id]=+x.value;x.closest('.ch').querySelector('output').textContent=x.value;fill(x);if(dbus[id])dbus[id].gain.value=mixGain(id);try{localStorage.setItem('krug-mix',JSON.stringify(dmix))}catch(e){}};
+function dpanSet(id,v){dpan[id]=v;if(dpanNode[id])dpanNode[id].pan.value=v/100;try{localStorage.setItem('krug-pan',JSON.stringify(dpan))}catch(e){}
+const x=dslist.querySelector(`.pan[data-i="${id}"]`);x.value=v;x.nextElementSibling.textContent=bkPanText(v)}
+dslist.onclick=e=>{const c=e.target.closest('.panv');if(c)return dpanSet(c.dataset.pan,0);const b=e.target.closest('.sm button');if(b)b.dataset.solo?toggleSolo(b.dataset.solo):toggleMute(b.dataset.mute)};
+dslist.oninput=e=>{const x=e.target,id=x.dataset.i;if(x.classList.contains('pan'))return dpanSet(id,+x.value);dmix[id]=+x.value;x.closest('.ch').querySelector('output').textContent=x.value;fill(x);if(dbus[id])dbus[id].gain.value=mixGain(id);try{localStorage.setItem('krug-mix',JSON.stringify(dmix))}catch(e){}};
 // отпустил ползунок: слышно, что получилось
 dslist.onchange=e=>{const id=e.target.dataset.i;if(dt||id=='click'||!heard(id))return;route();dctx();dPlayHit(id,dx.currentTime+.02,2)};
 async function dsndLoad(){dsndList();await Promise.all(DI.map(([id])=>drepoLoad(id)))}
@@ -1178,7 +1184,6 @@ const bkVol=id=>bkCh(id).v??bk.v[id=='bass'?'b':id=='chords'?'c':'d'];
 const bkPanOf=id=>bkCh(id).pan||0;
 const bkHeard=id=>Object.keys(bkSolo).length?!!bkSolo[id]:!bkCh(id).m;
 const bkGain=id=>bkHeard(id)?(bkVol(id)/100)**2:0;
-const bkPanText=p=>p?(p<0?'Л ':'П ')+Math.abs(p):'Ц';
 function bkChSet(id,key,val){const m=bk.mx||(bk.mx={});(m[id]||(m[id]={}))[key]=val;bkSave()}
 // все дорожки: регулятор → (индикатор) → панорама → общий выход
 function bkBuild(){bkG={};for(const id of[...BKMIX.map(x=>x[0]),'click']){const g=dx.createGain(),mono=dx.createGain();
