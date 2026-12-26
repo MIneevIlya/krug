@@ -257,7 +257,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="dgrid"></div>
 <div class="dline"><button id="dadd">＋ Добавить такт</button></div>
 <label><input type="checkbox" id="dcompact"> Только занятые инструменты</label><label><input type="checkbox" id="dclick"> Метроном</label><label><input type="checkbox" id="donly"> Повторять только выбранный такт</label>
-<details id="dmix" open><summary>Микшер</summary><div id="dslist"></div></details>
+<div id="dmix"><h2>Микшер</h2><div id="dslist"></div></div>
 </div></section><div class="dline" id="swP" role="group" aria-label="Пианино" hidden><button id="bp">Пианино</button><button id="bc">Аккорды</button></div>
 <section id="pno" hidden><svg id="c3" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg>
 <div id="p3card"><select id="p3m" aria-label="Лад"></select><p id="p3n" aria-live="polite"></p></div>
@@ -285,7 +285,6 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="bkc"><div class="dline"><select id="bkP" aria-label="Последовательность аккордов"></select></div>
 <div class="dline"><select id="bkI" aria-label="Инструмент"><option value="alto">Альт-саксофон</option><option value="ten">Тенор-саксофон</option><option value="con">Концертный строй</option></select><select id="bkK" aria-label="Тональность"></select></div>
 <div class="dline"><select id="bkS" aria-label="Ритм"></select></div>
-<div class="dline"><label for="bkBs">Бас</label><select id="bkBs"></select></div><p id="bkBsMsg" hidden></p>
 <div class="dline"><label for="bkTempo">Темп</label><input type="range" id="bkTempo" min="50" max="200" value="100"><b id="bkBpm">100</b></div></div>
 <div class="bkc" id="bkNow"><div id="bkCur" aria-live="polite"></div><p id="bkSub"></p><p id="bkNotes" class="bkn"></p><p id="bkScl"></p><p id="bkSclN" class="bkn"></p>
 <div class="dline"><button id="bkPlay">▶ Играть</button></div><p id="bkInfo"></p></div>
@@ -297,7 +296,8 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="bkPdr" hidden><div id="bkDset"><div class="dline" id="bkDbr" role="group" aria-label="Сила удара"><button data-v="1" aria-pressed="false">Тихо</button><button data-v="2" aria-pressed="true">Обычно</button><button data-v="3" aria-pressed="false">Акцент</button></div>
 <div class="dline"><select id="bkDdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkDreset">Сбросить</button></div><div id="bkDgrid"></div></div>
 <div id="bkDown" hidden><p>Это ваш ритм, он меняется в редакторе ритмов.</p><div class="dline"><button id="bkDopen">Открыть в редакторе</button></div></div></div>
-<div id="bkPbs" hidden><div class="dline"><label for="bkBlen">Длина ноты</label><select id="bkBlen"><option value="cell">1 клетка</option><option value="1" selected>1 доля</option><option value="2">2 доли</option><option value="0">До следующей</option></select></div>
+<div id="bkPbs" hidden><div class="dline"><label for="bkBs">Звук баса</label><select id="bkBs"></select></div><p id="bkBsMsg" hidden></p>
+<div class="dline"><label for="bkBlen">Длина ноты</label><select id="bkBlen"><option value="cell">1 клетка</option><option value="1" selected>1 доля</option><option value="2">2 доли</option><option value="0">До следующей</option></select></div>
 <div class="dline"><select id="bkBdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkBreset">Сбросить</button></div><div id="bkBgrid"></div></div></div>
 <div class="bkc"><h2>Микшер</h2><div id="bkMix"></div></div>
 </div></section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div></section></main><script>
