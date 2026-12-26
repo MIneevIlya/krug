@@ -204,7 +204,12 @@ select{-webkit-appearance:none;appearance:none;font-size:16px;padding-right:34px
 #rlist button{padding:8px 12px;margin-bottom:4px;line-height:1.3}
 details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #xtabs button{flex:1;min-width:0;padding-left:2px;padding-right:2px;font-size:14px}.bkc .dline #bkI{flex:2.2}.bkc{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}.bkc h2{text-align:left;margin-top:0}.bkc .dline{margin:8px 0}.bkc .dline select{flex:1;min-width:0}.bkc .dline button{flex:1}
-#bsS{flex:1;min-width:0}#bsMsg,#bkBsMsg{font-size:13px;color:var(--dim)}#bkTempo{flex:1;min-width:0;accent-color:var(--prim)}#bkBpm{width:2.6em;color:var(--prim);font:700 20px Georgia,serif}#bkCur{font:700 52px/1.2 Georgia,serif;color:var(--prim)}#bkSub,#bkScl,#bkInfo{margin:4px 0;color:var(--dim);font-size:14px}#bkInfo{min-height:1.3em}
+#bsS{flex:1;min-width:0}#bsMsg,#bkBsMsg{font-size:13px;color:var(--dim)}#bkDr summary{font-weight:600}.bkscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:6px;text-align:left}.bkscroll>div{width:max-content;min-width:100%}
+.bkr{display:flex;gap:3px;margin-bottom:3px;align-items:center}.bkr b{position:sticky;left:0;z-index:1;flex:0 0 62px;font-size:11px;font-weight:600;background:var(--card);align-self:stretch;display:flex;align-items:center;white-space:nowrap}
+.bkr i,.bkr .dc{flex:1 0 27px;width:27px;min-width:0}.bkr i{font:11px system-ui;color:var(--dim);text-align:center}
+.bkr .dc{height:28px;margin:0;padding:0;border-radius:5px;background:var(--min);border:1px solid var(--line);box-shadow:none;display:flex;align-items:center;justify-content:center;font:700 13px/1 system-ui;color:var(--onprim)}.bkr .dc.beat{border-color:var(--dim)}
+.bkr .dc.v2,.bkr .dc.v3{background:var(--prim);border-color:var(--prim)}.bkr .dc.v3::after{content:">"}.bkr .dc.v1::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--prim)}
+#bkTempo{flex:1;min-width:0;accent-color:var(--prim)}#bkBpm{width:2.6em;color:var(--prim);font:700 20px Georgia,serif}#bkCur{font:700 52px/1.2 Georgia,serif;color:var(--prim)}#bkSub,#bkScl,#bkInfo{margin:4px 0;color:var(--dim);font-size:14px}#bkInfo{min-height:1.3em}
 .bkn{display:flex;justify-content:center;gap:10px;margin:8px 0 14px;font-size:21px}.bkn.many{gap:4px;font-size:18px}.bkn span{min-width:1.45em;line-height:1.45em;border-radius:8px}.bkn .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 #bkGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bkGrid button{min-width:0;margin:0;padding:6px 0;font-size:15px;display:flex;flex-direction:column;align-items:center}#bkGrid small{font-size:10px;opacity:.6}#bkGrid button[aria-pressed=true],#bkGrid button.now{background:var(--prim);color:var(--onprim)}
 #tr{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}
@@ -271,6 +276,10 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="dline"><label for="bkTempo">Темп</label><input type="range" id="bkTempo" min="50" max="200" value="100"><b id="bkBpm">100</b></div></div>
 <div class="bkc" id="bkNow"><div id="bkCur" aria-live="polite"></div><p id="bkSub"></p><p id="bkNotes" class="bkn"></p><p id="bkScl"></p><p id="bkSclN" class="bkn"></p>
 <div class="dline"><button id="bkPlay">▶ Играть</button></div><p id="bkInfo"></p></div>
+<details class="bkc" id="bkDr"><summary>Барабаны</summary>
+<div id="bkDset"><div class="dline" id="bkDbr" role="group" aria-label="Сила удара"><button data-v="1" aria-pressed="false">Тихо</button><button data-v="2" aria-pressed="true">Обычно</button><button data-v="3" aria-pressed="false">Акцент</button></div>
+<div class="dline"><select id="bkDdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkDreset">Сбросить</button></div><div id="bkDgrid"></div></div>
+<div id="bkDown" hidden><p>Это ваш ритм, он меняется в редакторе ритмов.</p><div class="dline"><button id="bkDopen">Открыть в редакторе</button></div></div></details>
 <div class="bkc"><h2>Аккорды по тактам</h2><div id="bkGrid"></div>
 <div class="dline"><select id="bkR" aria-label="Основная нота такта"></select><select id="bkQ" aria-label="Тип аккорда"></select></div>
 <div class="dline"><label for="bkO">Октава</label><select id="bkO"><option value="-1">Ниже: F3–E4</option><option value="0">Средняя: F4–E5</option><option value="1">Выше: F5–E6</option></select></div>
@@ -1019,7 +1028,7 @@ bkI.value=bk.i;bkK.innerHTML=BKEYS.map((_,i)=>`<option value="${i}">${BKEYS[(i+B
 bkP.value=bk.p;bkTempo.value=bk.bpm;bkBpm.textContent=bk.bpm;bkVd.value=bk.v.d;bkVb.value=bk.v.b;bkVc.value=bk.v.c;
 bkGrid.innerHTML=a.map((x,i)=>`<button data-b="${i}"><small>${i+1}${['↓','','↑'][bkOct(x[2])+1]}</small>${bkChord(x)}</button>`).join('');
 bkR.innerHTML=Array.from({length:12},(_,d)=>`<option value="${d}">${bkRoot(d)}</option>`).join('');bkQ.innerHTML=Object.entries(BQ).map(([k,v])=>`<option value="${k}">${v[2]}</option>`).join('');
-bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
+bkDrumRender();bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
 function bkStyles(){const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),own=mine();
 bkS.innerHTML=Object.entries(BST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')+(own.length?'<optgroup label="Мои ритмы">'+own.map(r=>`<option value="my:${esc(r.id)}">${esc(r.name)}</option>`).join('')+'</optgroup>':'');
 bkS.value=bk.s;if(bkS.selectedIndex<0){bk.s='rock';bkS.value='rock'}}
@@ -1034,7 +1043,7 @@ const bkLow=p=>{const m=36+p%12;return m>43?m-12:m};
 // один такт целиком; возвращает его длину в секундах
 function bkBar(ch,next,t0,n){const s=60/bk.bpm,root=bkLow(bk.k+ch[0]),iv=BQ[ch[1]][1],st=BST[bk.s];
 const note=k=>k=='r'?root:k=='3'?root+iv[1]:k=='5'?root+iv[2]:k=='8'?root+12:bkLow(bk.k+next[0])+(bkLow(bk.k+next[0])>root?-1:1);
-if(st){for(const[at,id,v]of st[2])bkDrum(id,t0+at*s,v);for(const[at,k,len]of st[3])bkBass(note(k),t0+at*s,len*s*.95);for(const[at,len]of st[4])bkComp(ch,t0+at*s,len*s);return 4*s}
+if(st){const p=bkPat(bk.s);for(const id in p.n)for(const c in p.n[id])bkDrum(id,t0+c/p.div*s,p.n[id][c]);for(const[at,k,len]of st[3])bkBass(note(k),t0+at*s,len*s*.95);for(const[at,len]of st[4])bkComp(ch,t0+at*s,len*s);return 4*s}
 const r=mine().find(x=>'my:'+x.id==bk.s),bar=r.bars[n%r.bars.length];let t=t0;const starts=[];
 bar.beats.forEach((bt,i)=>{const cells=cellsOf(bar.sig,bt,i),len=(is8(bar.sig)?DSIG[bar.sig][i]:1)*s;starts.push(t);
 for(let c=0;c<cells;c++)for(const id in bt.n){const v=bt.n[id][tickOf(bt,c)];if(v)bkDrum(id,t+c*len/cells,v)}t+=len});
@@ -1071,6 +1080,27 @@ bkO.onchange=()=>{const v=bkOct(+bkO.value);if(BPRE[bk.p])((bk.oc||(bk.oc={}))[b
 bkAdd.onclick=()=>bkEdit(a=>{if(a.length<16){a.splice(bkSel+1,0,[...a[bkSel]]);bkSel++}});
 bkDel.onclick=()=>bkEdit(a=>{if(a.length>1)a.splice(bkSel,1)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bkStop()});
+// --- барабаны минусовки: у каждого готового стиля свой такт 4/4, который можно править ---
+const BKDIV=[2,3,4];let bkBrush=2;
+// рисунок стиля по умолчанию в клетках: div клеток на долю
+function bkDefault(k){const hits=BST[k][2],div=BKDIV.find(d=>hits.every(h=>Math.abs(h[0]*d-Math.round(h[0]*d))<1e-6))||4,n={};
+for(const[at,id,v]of hits)(n[id]||(n[id]={}))[Math.round(at*div)]=v;return{div,n}}
+function bkPat(k){const x=bk.dr&&bk.dr[k];return x&&BKDIV.includes(x.div)&&x.n?x:bkDefault(k)}
+function bkPatEdit(fn){const p=dclone(bkPat(bk.s));fn(p);(bk.dr||(bk.dr={}))[bk.s]=p;bkSave();bkDrumRender()}
+function bkDrumRender(){const own=!BST[bk.s];bkDset.hidden=own;bkDown.hidden=!own;if(own)return;
+const p=bkPat(bk.s),x=bkDgrid.querySelector('.bkscroll'),left=x?x.scrollLeft:0;bkDdiv.value=p.div;bkDreset.disabled=!(bk.dr&&bk.dr[bk.s]);
+const head='<div class="bkr bkh"><b></b>'+Array.from({length:4*p.div},(_,c)=>`<i>${c%p.div?'':c/p.div+1}</i>`).join('')+'</div>';
+bkDgrid.innerHTML='<div class="bkscroll"><div>'+head+DI.map(([id,name,short])=>`<div class="bkr"><b>${short}</b>`+Array.from({length:4*p.div},(_,c)=>{const v=(p.n[id]||{})[c]||0;
+return `<button class="dc v${v}${c%p.div?'':' beat'}" data-i="${id}" data-c="${c}" aria-label="${name}, доля ${Math.floor(c/p.div)+1}, позиция ${c%p.div+1}" aria-pressed="${!!v}"></button>`}).join('')+'</div>').join('')+'</div></div>';
+bkDgrid.firstChild.scrollLeft=left}
+bkDgrid.onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i,c=b.dataset.c;let put=false;
+bkPatEdit(p=>{const row=p.n[id]||(p.n[id]={});if(row[c]==bkBrush)delete row[c];else{row[c]=bkBrush;put=true;const other={hc:'ho',ho:'hc'}[id];if(other&&p.n[other])delete p.n[other][c]}});
+if(put&&!bkT){route();dctx();dPlayHit(id,dx.currentTime+.01,bkBrush)}};
+bkDbr.onclick=e=>{const b=e.target.closest('button');if(!b)return;bkBrush=+b.dataset.v;bkDbr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
+// смена деления: удары переезжают на ближайшие клетки
+bkDdiv.onchange=()=>bkPatEdit(p=>{const d=+bkDdiv.value;for(const id in p.n){const n={};for(const c in p.n[id]){const k=Math.min(4*d-1,Math.round(c*d/p.div));n[k]=Math.max(n[k]||0,p.n[id][c])}p.n[id]=n}p.div=d});
+bkDreset.onclick=()=>{if(!confirm('Вернуть исходные барабаны стиля «'+BST[bk.s][0]+'»?'))return;delete bk.dr[bk.s];bkSave();bkDrumRender()};
+bkDopen.onclick=()=>{const id=bk.s.slice(3);bm.click();mineClick({dataset:{mine:'open',id}})};
 bkStyles();bkRender();
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
