@@ -1,4 +1,4 @@
-const C='krug-43',A=['./','index.html','manifest.json','icon.png'];
+const C='krug-44',A=['./','index.html','manifest.json','icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C&&n!='krug-data').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const data=/\/(sounds\/|library\.json)/.test(e.request.url);

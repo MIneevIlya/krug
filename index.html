@@ -511,7 +511,8 @@ if(ped.checked){fade(voice,1.5);ring.push(voice);if(ring.length>8)fade(ring.shif
 kshow.onchange=draw;
 ped.onchange=()=>{if(!ped.checked){ring.forEach(v=>fade(v,0.05));ring=[]}};
 function kPress(b){route();hush();kc=SC();kc.resume();
-const s=+b.dataset.k;showLab(s);const hz=440*2**((s-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
+const s=+b.dataset.k;showLab(s);const own=pnNote(kc,kc.destination,s,kc.currentTime,ped.checked?.6:.85);if(own){voice={g:own.g,os:[own.src],b};b.classList.add('down');return}
+const hz=440*2**((s-69)/12),g=kc.createGain(),t=kc.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(ped.checked?0.35:0.55,t+0.02);g.connect(kc.destination);
 const os=[1,2,3].map((m,i)=>{const o=kc.createOscillator(),a=kc.createGain();o.frequency.value=hz*m;a.gain.value=[1,0.4,0.2][i];o.connect(a).connect(g);o.start();return o});
 voice={g,os,b};b.classList.add('down')}
 kbd.onpointerdown=e=>{const b=e.target.closest('button');if(b)kPress(b)};
@@ -555,7 +556,9 @@ if(ad.has('b5'))x.push(sev?'♯11':'♭5');if(ad.has('s5'))x.push(sev?'♭13':'�
 return n+(x.join()=='6'?'6':x.length?'('+x.join(', ')+')':'')+(pc(cb)!=pc(cn)?'/'+cb:'')}
 const voices=()=>{const m=tones().map(x=>x.m);if(pc(cb)!=pc(cn))m.unshift(bassMidi());return m};
 function sound(ms,gap){loud();cc=cc||new AudioContext();cc.resume();live.forEach(o=>{try{o.stop()}catch(e){}});live=[];
-ms.forEach((m,i)=>{const t=cc.currentTime+0.02+i*gap,g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.8/ms.length,t+0.02);g.gain.setTargetAtTime(0,t+0.6,0.7);g.connect(cc.destination);
+ms.forEach((m,i)=>{const t=cc.currentTime+0.02+i*gap,own=pnNote(cc,cc.destination,m,t,1.1/ms.length);
+if(own){own.g.gain.setTargetAtTime(0,t+1.5,.6);own.src.stop(t+3.5);live.push(own.src);return}
+const g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.8/ms.length,t+0.02);g.gain.setTargetAtTime(0,t+0.6,0.7);g.connect(cc.destination);
 [1,2,3].forEach((k,j)=>{const o=cc.createOscillator(),a=cc.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.value=[1,0.4,0.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+3.5);live.push(o)})})}
 function chords(){const T2=tones(),bassM=pc(cb)!=pc(cn)?bassMidi():0;
 kb2.querySelectorAll('button').forEach(b=>{const m=+b.dataset.k,q=T2.find(x=>x.m==m),isB=m==bassM,n=SN[m%12];
@@ -622,7 +625,8 @@ addEventListener('keyup',e=>{if(heldKey===e.code){hush();heldKey=null}});
 const QS={M:'',m:'m',dim:'dim','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5'};
 function loadCh(name,q){setRoot(name,nearest(pc(name)));ad.clear();ct={M:0,'7':0,maj7:0,m:1,m7:1,dim:2,m7b5:2}[q];if(q=='7'||q=='m7'||q=='m7b5')ad.add('s7');if(q=='maj7')ad.add('j7');chords();play1(0)}
 function pSeq(lists,dt){loud();cc=cc||new AudioContext();cc.resume();live.forEach(o=>{try{o.stop()}catch(e){}});live=[];
-lists.forEach((ms,k)=>{const t=cc.currentTime+.05+k*dt;ms.forEach(m=>{const g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5/ms.length,t+.02);g.gain.setTargetAtTime(0,t+dt*.5,.3);g.connect(cc.destination);
+lists.forEach((ms,k)=>{const t=cc.currentTime+.05+k*dt;ms.forEach(m=>{const own=pnNote(cc,cc.destination,m,t,1.1/ms.length);if(own){own.g.gain.setTargetAtTime(0,t+dt*.8,.25);own.src.stop(t+dt+1);live.push(own.src);return}
+const g=cc.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5/ms.length,t+.02);g.gain.setTargetAtTime(0,t+dt*.5,.3);g.connect(cc.destination);
 [1,2,3].forEach((q,j)=>{const o=cc.createOscillator(),a=cc.createGain();o.frequency.value=440*2**((m-69)/12)*q;a.gain.value=[1,.4,.2][j];o.connect(a).connect(g);o.start(t);o.stop(t+dt+1);live.push(o)})})})}
 const melSet=new Set();
 mel.innerHTML=RN.map((n,i)=>`<button data-p="${i}" aria-pressed="false">${n}</button>`).join('');
@@ -644,6 +648,7 @@ if(pax.state!='running')pax.resume();return pax}
 function p3Stop(v){if(!pax||v.g.context!=pax)return;const t=pax.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.06);v.os.forEach(o=>{try{o.stop(t+.4)}catch(e){}})}
 function p3Down(id,b){if(pHeld.has(id))return;const c=p3Audio(),t=c.currentTime,m=+b.dataset.k;
 pRing.forEach(v=>{if(v.m==m){p3Stop(v);pRing.delete(v)}});
+const own=pnNote(c,pout,m,t,.8);if(own){const v={g:own.g,os:[own.src],b,m};own.src.onended=()=>pRing.delete(v);pHeld.set(id,v);b.classList.add('down');return}
 const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.012);g.gain.setTargetAtTime(0,t+.012,1.6);g.connect(pout);
 const os=[1,2,3].map((h,i)=>{const o=c.createOscillator(),a=c.createGain();o.frequency.value=440*2**((m-69)/12)*h;a.gain.value=[1,.4,.2][i];o.connect(a).connect(g);o.start(t);o.stop(t+9);return o});
 const v={g,os,b,m};os[0].onended=()=>pRing.delete(v);pHeld.set(id,v);b.classList.add('down')}
@@ -930,6 +935,16 @@ function xshow(i){xcur=i;trAbort();xtests.hidden=i!=0;xtrain.hidden=i!=1;xback.h
 if(i==1){trSlot.appendChild(tuT);trI.value=tenor?'ten':bass?'bass':gtr?'gtr':'alto';trK.value=pc(key);trM.value=mode;draw();noSection()}else tunerHome()}
 xt.onclick=()=>{pick('krug-x','0');xshow(0);autoMic()};xm.onclick=()=>{pick('krug-x','2');xshow(2);autoMic()};xg.onclick=()=>{pick('krug-x','1');xshow(1);autoMic()};
 
+// ===== звук клавиш: свои ноты из sounds/piano (чего нет, то играет синтезатор) =====
+const PNNOTES={c1:24,fs1:30,c2:36,fs2:42,c3:48,fs3:54,c4:60,fs4:66,c5:72,fs5:78,c6:84,fs6:90,c7:96,c8:108};
+const pnData={};
+function pnLoad(){return Promise.all(Object.entries(PNNOTES).map(async([name,m])=>{for(const ext of['mp3','m4a','wav'])try{const r=await fetch('sounds/piano/'+name+'.'+ext);if(!r.ok)continue;pnData[m]=await ddecode(await r.arrayBuffer(),name);return}catch(e){}}))}
+// источник с ближайшей записанной нотой, ещё не запущенный; null, если записей нет
+function pnNote(c,out,m,t,vol){const all=Object.keys(pnData).map(Number);if(!all.length)return null;
+const base=all.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a),x=pnData[base],src=c.createBufferSource(),g=c.createGain();
+src.buffer=x.buf;src.playbackRate.value=2**((m-base)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*x.norm,t+.003);
+src.connect(g).connect(out);src.start(t,x.off);return{src,g}}
+pnLoad();
 // ===== звук баса: свои ноты из sounds/bass-finger и sounds/bass-pick =====
 const BSSETS=[['bass-finger','Пальцами'],['bass-pick','Медиатором'],['synth','Синтезатор']];
 const BSNOTES={e1:28,a1:33,d2:38,g2:43,c3:48,f3:53,c4:60}; // e1 и c4 не обязательны
