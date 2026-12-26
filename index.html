@@ -209,7 +209,9 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 .bkr i,.bkr .dc{flex:1 0 27px;width:27px;min-width:0}.bkr i{font:11px system-ui;color:var(--dim);text-align:center}
 .bkr .dc{height:28px;margin:0;padding:0;border-radius:5px;background:var(--min);border:1px solid var(--line);box-shadow:none;display:flex;align-items:center;justify-content:center;font:700 13px/1 system-ui;color:var(--onprim)}.bkr .dc.beat{border-color:var(--dim)}
 .bkr .dc.v2,.bkr .dc.v3{background:var(--prim);border-color:var(--prim)}.bkr .dc.v3::after{content:">"}.bkr .dc.v1::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--prim)}
-#bkTempo{flex:1;min-width:0;accent-color:var(--prim)}#bkBpm{width:2.6em;color:var(--prim);font:700 20px Georgia,serif}#bkCur{font:700 52px/1.2 Georgia,serif;color:var(--prim)}#bkSub,#bkScl,#bkInfo{margin:4px 0;color:var(--dim);font-size:14px}#bkInfo{min-height:1.3em}
+#bkLib summary{font-weight:600}#bkTname{width:100%;box-sizing:border-box;margin-top:10px;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}#bkTmsg{margin:4px 0;font-size:13px;color:var(--dim)}#bkTmsg:empty{display:none}
+#bkItems .mine button{margin:0;width:auto;flex:0 0 44px;min-width:0}#bkItems .mine button:first-child{flex:1;text-align:left;padding:10px;overflow:hidden;text-overflow:ellipsis}#bkItems .mine button[aria-pressed=true]{background:var(--prim);color:var(--onprim)}
+#bkItems small{color:inherit;opacity:.75}#bkTempo{flex:1;min-width:0;accent-color:var(--prim)}#bkBpm{width:2.6em;color:var(--prim);font:700 20px Georgia,serif}#bkCur{font:700 52px/1.2 Georgia,serif;color:var(--prim)}#bkSub,#bkScl,#bkInfo{margin:4px 0;color:var(--dim);font-size:14px}#bkInfo{min-height:1.3em}
 .bkn{display:flex;justify-content:center;gap:10px;margin:8px 0 14px;font-size:21px}.bkn.many{gap:4px;font-size:18px}.bkn span{min-width:1.45em;line-height:1.45em;border-radius:8px}.bkn .ton{background:var(--prim);color:var(--onprim);font-weight:700}
 #bkGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bkGrid button{min-width:0;margin:0;padding:6px 0;font-size:15px;display:flex;flex-direction:column;align-items:center}#bkGrid small{font-size:10px;opacity:.6}#bkGrid button[aria-pressed=true],#bkGrid button.now{background:var(--prim);color:var(--onprim)}
 #tr{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);text-align:center}
@@ -226,7 +228,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 </style>
 <script>try{const k=localStorage.getItem('krug-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
 </head><body><main>
-<header id="top"><button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><span id="sect">Саксофон</span></header><div id="shade" hidden></div><nav id="menu" aria-label="Разделы" hidden><button id="msax">Саксофон</button><button id="mgtr">Гитара</button><button id="mpno">Пианино</button><button id="bm">Ритмы</button><button id="btst">Дополнительно</button><button id="bset">Настройки</button></nav><div id="circle" class="ten">
+<header id="top"><button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><span id="sect">Саксофон</span></header><div id="shade" hidden></div><nav id="menu" aria-label="Разделы" hidden><button id="msax">Саксофон</button><button id="mgtr">Гитара</button><button id="mpno">Пианино</button><button id="bm">Ритмы</button><button id="mbk">Минусовки</button><button id="btst">Дополнительно</button><button id="bset">Настройки</button></nav><div id="circle" class="ten">
 <div class="dline" id="swS" role="group" aria-label="Саксофон"><button id="ba">Альт-саксофон</button><button id="bten">Тенор-саксофон</button></div>
 <div class="dline" id="swG" role="group" aria-label="Гитара" hidden><button id="bg">Гитара</button><button id="bb">Бас-гитара</button></div>
 <div id="bk1"><div class="wrap"><svg id="c" viewBox="0 0 360 360" aria-label="Кварто-квинтовый круг"></svg><button id="go" aria-label="Тюнер: включить или выключить микрофон"><span id="note">♪</span><span id="ru"></span><span id="conc"></span><span id="scale"><i></i><b id="needle"></b></span><small id="info">коснись</small></button></div></div>
@@ -259,7 +261,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <p id="no"></p><div id="kb2" class="kb"></div><div class="row"><button id="pall">Вместе</button><button id="parp">По нотам</button></div>
 <h2 id="dh"></h2><p>Это аккорды, построенные только из нот выбранной гаммы, на каждой её ступени по порядку (римская цифра это номер ступени). Они хорошо звучат вместе, из них собирают песни, например I – V – vi – IV.</p><div id="dia" class="row"></div>
 <h2>Подбор по мелодии</h2><p>Отметь ноты мелодии. Покажу аккорды, в которых есть все эти ноты. ★ значит, что аккорд целиком из нот текущей тональности.</p><div class="row" id="mel"></div><div class="row" id="melres"></div></section>
-<section id="tst" hidden><div class="dline" id="xtabs"><button id="xt" aria-pressed="true">Тесты</button><button id="xg" aria-pressed="false">Тренажёр гамм</button><button id="xm" aria-pressed="false">Минусовки</button></div>
+<section id="tst" hidden><div class="dline" id="xtabs"><button id="xt" aria-pressed="true">Тесты</button><button id="xg" aria-pressed="false">Тренажёр гамм</button></div>
 <div id="xtests"><div class="row"><button id="tt1" aria-pressed="true">Тест 1: аппликатура</button><button id="tt2" aria-pressed="false">Тест 2: схемы</button></div><p id="tsc"></p><div id="tq"></div><div id="topt" class="row"></div><p id="tfb"></p><div class="row"><button id="tnx" hidden>Дальше ›</button><button id="trs">Сбросить счёт</button></div></div>
 <div id="xtrain" hidden><div id="trSlot"></div>
 <div id="tr"><h2>Тренажёр гамм</h2><div id="trSet"><div class="dline"><select id="trI" aria-label="Инструмент"><option value="alto">Альт-саксофон</option><option value="ten">Тенор-саксофон</option><option value="bass">Бас-гитара</option><option value="gtr">Гитара</option></select><select id="trK" aria-label="Тональность"></select></div>
@@ -268,7 +270,9 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div id="trNow" hidden><small>Сыграй</small><b id="trNote"></b><span id="trHint" aria-live="polite"></span><i id="trBar"><i></i></i></div>
 <div id="trList"></div><p id="trRes" aria-live="polite"></p>
 <div class="dline"><button id="trGo">Начать</button><button id="trHear" hidden>Послушать</button><button id="trSkip" hidden>Пропустить</button></div></div>
-</div><div id="xback" hidden>
+</div></section><section id="bksec" hidden><div id="xback">
+<details class="bkc" id="bkLib"><summary id="bkTitle">Мои минусовки</summary><input type="text" id="bkTname" maxlength="40" placeholder="Название минусовки" aria-label="Название минусовки" autocomplete="off" enterkeyhint="done">
+<div class="dline"><button id="bkSave1">Сохранить</button><button id="bkCopy" hidden>Как новую</button></div><p id="bkTmsg" aria-live="polite"></p><div id="bkItems"></div></details>
 <div class="bkc"><div class="dline"><select id="bkP" aria-label="Последовательность аккордов"></select></div>
 <div class="dline"><select id="bkI" aria-label="Инструмент"><option value="alto">Альт-саксофон</option><option value="ten">Тенор-саксофон</option><option value="con">Концертный строй</option></select><select id="bkK" aria-label="Тональность"></select></div>
 <div class="dline"><select id="bkS" aria-label="Ритм"></select></div>
@@ -489,7 +493,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 // метроном один на всё приложение: в разделе тенора переезжает туда
 function placeMetro(ten){metro.hidden=!ten;if(!ten&&mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}}
-function tab(t){trAbort();if(t!=4)bkStop();if(t!=4)tunerHome();if(t!=2)dstop();placeMetro(tenor&&t==0);if(t)bten.setAttribute('aria-pressed',false);document.getElementById('set').hidden=t!=5;bset.setAttribute('aria-pressed',t==5);tst.hidden=t!=4;btst.setAttribute('aria-pressed',t==4);chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);pno.hidden=t!=6;bp.setAttribute('aria-pressed',t==6);swP.hidden=t!=3&&t!=6;if(t!=6)p3Off();me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
+function tab(t){trAbort();if(t!=7)bkStop();bksec.hidden=t!=7;mbk.setAttribute('aria-pressed',t==7);if(t!=4)tunerHome();if(t!=2)dstop();placeMetro(tenor&&t==0);if(t)bten.setAttribute('aria-pressed',false);document.getElementById('set').hidden=t!=5;bset.setAttribute('aria-pressed',t==5);tst.hidden=t!=4;btst.setAttribute('aria-pressed',t==4);chd.hidden=t!=3;bc.setAttribute('aria-pressed',t==3);pno.hidden=t!=6;bp.setAttribute('aria-pressed',t==6);swP.hidden=t!=3&&t!=6;if(t!=6)p3Off();me.hidden=t!=2;circle.hidden=!!t;bm.setAttribute('aria-pressed',t==2)}
 
 draw();
 let master,mc,mt,next=0,beat=0;
@@ -944,9 +948,9 @@ const noSection=()=>[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',fal
 function trPick(){tenor=trI.value=='ten';bass=trI.value=='bass';gtr=trI.value=='gtr';draw();noSection();trRes.textContent='';trIdle()}
 trI.onchange=trPick;trK.onchange=()=>{key=KEYS[+trK.value];trPick()};trM.onchange=()=>{mode=+trM.value;trPick()};
 let xcur=0;
-function xshow(i){xcur=i;trAbort();xtests.hidden=i!=0;xtrain.hidden=i!=1;xback.hidden=i!=2;xt.setAttribute('aria-pressed',i==0);xg.setAttribute('aria-pressed',i==1);xm.setAttribute('aria-pressed',i==2);if(i!=2)bkStop();else{bkStyles();bkRender()}
+function xshow(i){xcur=i;trAbort();xtests.hidden=i!=0;xtrain.hidden=i!=1;xt.setAttribute('aria-pressed',i==0);xg.setAttribute('aria-pressed',i==1);
 if(i==1){trSlot.appendChild(tuT);trI.value=tenor?'ten':bass?'bass':gtr?'gtr':'alto';trK.value=pc(key);trM.value=mode;draw();noSection()}else tunerHome()}
-xt.onclick=()=>{pick('krug-x','0');xshow(0);autoMic()};xm.onclick=()=>{pick('krug-x','2');xshow(2);autoMic()};xg.onclick=()=>{pick('krug-x','1');xshow(1);autoMic()};
+xt.onclick=()=>{pick('krug-x','0');xshow(0);autoMic()};xg.onclick=()=>{pick('krug-x','1');xshow(1);autoMic()};
 
 // ===== звук клавиш: свои ноты из sounds/piano (чего нет, то играет синтезатор) =====
 const PNNOTES={c1:24,fs1:30,c2:36,fs2:42,c3:48,fs3:54,c4:60,fs4:66,c5:72,fs5:78,c6:84,fs6:90,c7:96,c8:108};
@@ -1031,7 +1035,7 @@ bkI.value=bk.i;bkK.innerHTML=BKEYS.map((_,i)=>`<option value="${i}">${BKEYS[(i+B
 bkP.value=bk.p;bkTempo.value=bk.bpm;bkBpm.textContent=bk.bpm;bkVd.value=bk.v.d;bkVb.value=bk.v.b;bkVc.value=bk.v.c;
 bkGrid.innerHTML=a.map((x,i)=>`<button data-b="${i}"><small>${i+1}${['↓','','↑'][bkOct(x[2])+1]}</small>${bkChord(x)}</button>`).join('');
 bkR.innerHTML=Array.from({length:12},(_,d)=>`<option value="${d}">${bkRoot(d)}</option>`).join('');bkQ.innerHTML=Object.entries(BQ).map(([k,v])=>`<option value="${k}">${v[2]}</option>`).join('');
-bkDrumRender();bkBassRender();bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
+bkList_();bkDrumRender();bkBassRender();bkR.value=a[bkSel][0];bkQ.value=a[bkSel][1];bkO.value=bkOct(a[bkSel][2]);bkDel.disabled=a.length<2;bkAdd.disabled=a.length>=16;bkShow(bkT?bkPlaying:bkSel,!!bkT)}
 function bkStyles(){const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),own=mine();
 bkS.innerHTML=Object.entries(BST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')+(own.length?'<optgroup label="Мои ритмы">'+own.map(r=>`<option value="my:${esc(r.id)}">${esc(r.name)}</option>`).join('')+'</optgroup>':'');
 bkS.value=bk.s;if(bkS.selectedIndex<0){bk.s='rock';bkS.value='rock'}}
@@ -1134,6 +1138,32 @@ bkBassEdit(p=>{if(p.n[c]&&p.n[c][0]==k)delete p.n[c];else{p.n[c]=[k,bkBlen.value
 if(put&&!bkT){const a=bkProg(),m=bkDegree(k,a[bkSel],a[(bkSel+1)%a.length]);if(!bsNote(m))ding(m)}};
 bkBdiv.onchange=()=>bkBassEdit(p=>{const d=+bkBdiv.value,n={},max=bkBeats()*d;for(const c in p.n)n[Math.min(max-1,Math.round(c*d/p.div))]=p.n[c];p.n=n;p.div=d});
 bkBreset.onclick=()=>{if(!confirm('Вернуть исходную партию баса?'))return;delete bk.bs[bk.s];bkSave();bkBassRender()};
+// --- сохранённые минусовки: все настройки под своим названием ---
+function bkSaved(){try{const a=JSON.parse(localStorage.getItem('krug-tracks'));return Array.isArray(a)?a.filter(x=>x&&x.id&&x.set&&BTR[x.set.i]!==undefined&&BKEYS[x.set.k]&&x.set.v&&Array.isArray(x.set.own)&&x.set.own.length):[]}catch(e){return[]}}
+function bkSetSaved(a){try{localStorage.setItem('krug-tracks',JSON.stringify(a));return true}catch(e){return false}}
+// то, что входит в сохранённую минусовку
+const bkSnap=()=>dclone({i:bk.i,k:bk.k,p:bk.p,s:bk.s,bpm:bk.bpm,v:bk.v,own:bk.own,oc:bk.oc?.[bk.p]||null,dr:bk.dr?.[bk.s]||null,bs:bk.bs?.[bk.s]||null});
+function bkApply(x){for(const k of['i','k','p','s','bpm','v','own'])bk[k]=dclone(x[k]);
+for(const[key,at,val]of[['oc',bk.p,x.oc],['dr',bk.s,x.dr],['bs',bk.s,x.bs]]){const o=bk[key]||(bk[key]={});if(val)o[at]=dclone(val);else delete o[at]}}
+// есть ли то, что пропадёт при открытии другой
+function bkUnsaved(){const cur=bkSaved().find(x=>x.id==bk.id);return cur?JSON.stringify(cur.set)!=JSON.stringify(bkSnap()):bk.p==BPRE.length||!!(bk.dr?.[bk.s]||bk.bs?.[bk.s]||bk.oc?.[bk.p])}
+function bkList_(){const a=bkSaved(),cur=a.find(x=>x.id==bk.id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+bkTitle.textContent='Мои минусовки'+(cur?' · '+cur.name:'');bkSave1.textContent=cur?'Сохранить изменения':'Сохранить';bkCopy.hidden=!cur;
+bkItems.innerHTML=a.length?a.map(x=>`<div class="mine"><button data-act="open" data-id="${esc(x.id)}" aria-pressed="${x.id==bk.id}">${esc(x.name)} <small>· ${esc(BKEYS[(x.set.k+BTR[x.set.i])%12])}, ${+x.set.bpm}</small></button><button data-act="ren" data-id="${esc(x.id)}" aria-label="Переименовать">✎</button><button data-act="del" data-id="${esc(x.id)}" aria-label="Удалить">✕</button></div>`).join(''):'<p>Пока пусто.</p>'}
+function bkStore(copy){const a=bkSaved();let x=!copy&&a.find(v=>v.id==bk.id);
+const typed=bkTname.value.trim().slice(0,40);
+if(!x){let name=typed||(BPRE[bk.p]?BPRE[bk.p][0]:'Своя тема');if(a.some(v=>v.name==name)){let n=2;while(a.some(v=>v.name==name+' '+n))n++;name+=' '+n}x={id:newId(),name};a.unshift(x)}else if(typed)x.name=typed;
+x.set=bkSnap();if(!bkSetSaved(a)){bkTmsg.textContent='Не удалось сохранить: нет места в памяти браузера.';return}
+bk.id=x.id;bkTname.value=x.name;bkSave();bkList_();bkTmsg.textContent='Сохранено: '+x.name}
+bkSave1.onclick=()=>bkStore(false);bkCopy.onclick=()=>{if(bkTname.value.trim()==bkSaved().find(x=>x.id==bk.id)?.name)bkTname.value='';bkStore(true)};
+bkTname.onkeydown=e=>{if(e.key=='Enter')bkTname.blur()};
+bkItems.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=bkSaved(),x=a.find(v=>v.id==b.dataset.id);if(!x)return bkList_();bkTmsg.textContent='';
+if(b.dataset.act=='open'){if(bkUnsaved()&&!confirm('Несохранённые настройки минусовки пропадут. Открыть «'+x.name+'»?'))return;
+bkStop();bkApply(x.set);bk.id=x.id;bkSel=0;bkTname.value=x.name;bkStyles();bkSave();bkRender()}
+else if(b.dataset.act=='ren'){const n=(prompt('Новое название',x.name)||'').trim().slice(0,40);if(!n)return;x.name=n;if(bkSetSaved(a)){if(x.id==bk.id)bkTname.value=n;bkList_()}}
+else if(confirm('Удалить минусовку «'+x.name+'»?')){bkSetSaved(a.filter(v=>v.id!=x.id));if(x.id==bk.id){delete bk.id;bkTname.value='';bkSave()}bkList_()}};
+bkTname.value=bkSaved().find(x=>x.id==bk.id)?.name||'';
+mbk.onclick=()=>{tab(7);[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',false));bkStyles();bkRender()};
 bkStyles();bkRender();
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
@@ -1162,8 +1192,8 @@ if(pick('krug-sax')=='ten')bten.click();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(autoMic,300)});
 addEventListener('pageshow',e=>{if(e.persisted)setTimeout(autoMic,300)});
 {const page=pick('krug-page');
-if(pick('krug-ed')=='1')mview(true);xcur=[1,2].find(x=>x==pick('krug-x'))||0;
-if(['mgtr','mpno','bm','btst','bset'].includes(page))document.getElementById(page).click()}
+if(pick('krug-ed')=='1')mview(true);xcur=pick('krug-x')=='1'?1:0;
+if(['mgtr','mpno','bm','mbk','btst','bset'].includes(page))document.getElementById(page).click()}
 menuMark();autoMic();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
