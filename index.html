@@ -28,11 +28,11 @@ button{flex:1;font:inherit;padding:10px;border-radius:8px;border:1px solid var(-
 #go #note{font:600 34px Georgia,serif!important}#go #scale{display:block;position:relative;width:70%;height:16px}#go #scale i{height:16px}#go #needle{height:14px}#go small{font-size:12px}#go.ok{background:#bfe3d0;color:#17222e}
 .vars{align-items:flex-start}.vars figure.staff{width:110px}
 .vol{display:block}.vol input{width:100%;accent-color:var(--brass)}
-:is(#kbd,#kb2,#kb3){overflow-x:auto;padding-bottom:12px}:is(#kbd,#kb2,#kb3)>div{position:relative;height:160px}:is(#kbd,#kb2,#kb3) button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-:is(#kbd,#kb2,#kb3) .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}:is(#kbd,#kb2,#kb3) .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}:is(#kbd,#kb2,#kb3) button.on{color:#17222e}:is(#kbd,#kb2,#kb3) button.root{border:3px solid #17222e;font-weight:700}:is(#kbd,#kb2,#kb3) button.down{filter:brightness(.75)}:is(#kbd,#kb2,#kb3) .wh:not(.on).down,:is(#kbd,#kb2,#kb3) .bk:not(.on).down{background:var(--brass);color:#17222e}
+:is(#kbd,#kb2,#kb3,#arKb){overflow-x:auto;padding-bottom:12px}:is(#kbd,#kb2,#kb3,#arKb)>div{position:relative;height:160px}:is(#kbd,#kb2,#kb3,#arKb) button{position:absolute;top:0;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:is(#kbd,#kb2,#kb3,#arKb) .wh{width:44px;height:160px;background:#fff;color:#17222e;border-radius:0 0 6px 6px}:is(#kbd,#kb2,#kb3,#arKb) .bk{width:28px;height:100px;background:#17222e;color:#fff;z-index:1;border-radius:0 0 5px 5px}:is(#kbd,#kb2,#kb3,#arKb) button.on{color:#17222e}:is(#kbd,#kb2,#kb3,#arKb) button.root{border:3px solid #17222e;font-weight:700}:is(#kbd,#kb2,#kb3,#arKb) button.down{filter:brightness(.75)}:is(#kbd,#kb2,#kb3,#arKb) .wh:not(.on).down,:is(#kbd,#kb2,#kb3,#arKb) .bk:not(.on).down{background:var(--brass);color:#17222e}
 *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}:is(#kbd,#kb2,#kb3) button{touch-action:pan-x}
-#c2{display:block;width:100%;max-width:400px;margin:auto}:is(#kbd,#kb2,#kb3){overflow-x:auto}#types button,#dia button{flex:0 0 auto;font-size:14px}
+button{touch-action:manipulation}:is(#kbd,#kb2,#kb3,#arKb) button{touch-action:pan-x}
+#c2{display:block;width:100%;max-width:400px;margin:auto}:is(#kbd,#kb2,#kb3,#arKb){overflow-x:auto}#types button,#dia button{flex:0 0 auto;font-size:14px}
 .cols{display:grid;grid-template-columns:.75fr 1.25fr 1.15fr .75fr;gap:6px;align-items:start}.cols b{display:block;font-size:13px;margin-bottom:4px}.cols button{display:block;width:100%;margin-bottom:3px;padding:7px 2px;font-size:13px}.cols button:disabled{opacity:.35;text-decoration:line-through}#no{font-size:13px}
 #go{left:26.5%!important;top:26.5%!important;width:47%!important;height:47%!important}#conc{font-size:12px;min-height:15px}#ru{font-size:15px;font-weight:600;min-height:18px}#tapb{width:100%;padding:24px;margin-bottom:8px}
 :is(#c,#c2,#c3) path{stroke:var(--ink)!important;stroke-width:1}:is(#c,#c2,#c3) g:focus{outline:none}:is(#c,#c2,#c3) g:focus-visible path{stroke-width:3}
@@ -67,8 +67,8 @@ label{color:var(--ink)}
 #bpm,#rbpm{color:var(--prim)}
 #f.bass svg{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:8px 4px}
 .vars figure,.duo>div,.pg{background:var(--card);border-radius:14px;box-shadow:var(--sh)}
-:is(#kbd,#kb2,#kb3) .wh{background:#fffdf8;box-shadow:inset 0 -4px 0 rgba(110,95,60,.12)}
-:is(#kbd,#kb2,#kb3) .bk{background:var(--bk)}
+:is(#kbd,#kb2,#kb3,#arKb) .wh{background:#fffdf8;box-shadow:inset 0 -4px 0 rgba(110,95,60,.12)}
+:is(#kbd,#kb2,#kb3,#arKb) .bk{background:var(--bk)}
 #rsvg text{fill:#2a2622}
 #rsvg{border-radius:14px}
 #dots i.on{background:var(--prim)}
@@ -197,7 +197,7 @@ select{-webkit-appearance:none;appearance:none;font-size:16px;padding-right:34px
 #tst .row{margin:6px 0}#tst p{margin:6px 0}
 #tq figure{width:150px;width:clamp(100px,17svh,170px)}
 #topt button{padding:10px 8px}
-#kbd,#kb2,#kb3{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#kbd,#kb2,#kb3,#arKb{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #menu{overscroll-behavior:contain}
 .cols b{font-size:11px;letter-spacing:0;min-height:2.9em;overflow-wrap:anywhere}
 #me h2{margin:0 0 6px}#me #rname{margin:4px 0}
@@ -234,6 +234,28 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 .argrip{position:absolute;top:0;bottom:0;right:-7px;width:22px;touch-action:none;cursor:ew-resize}
 .argrip::after{content:'';position:absolute;top:30%;bottom:30%;right:10px;width:4px;border-radius:2px;background:var(--prim)}.arclip.cur .argrip::after{background:var(--onprim)}
 .arpick .arcut{color:#d9534f;white-space:nowrap}
+.artr{display:flex;align-items:center;gap:8px}#arsec .artr button{flex:0 0 48px;width:48px;height:44px;min-width:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center}
+#arLoop svg{width:22px;height:22px}#arsec #arLoop[aria-pressed=true]{background:var(--prim);color:var(--onprim)}
+#arField{-webkit-touch-callout:none}.arfr .arclip.lift{opacity:.75;z-index:2;box-shadow:0 0 0 3px #e0a92e}
+#arMix .ch.sub{flex-basis:66px;background:var(--min)}#arsec .arexp{margin:0;padding:0;min-width:0;min-height:26px;width:44px;border-radius:8px;box-shadow:none;font-size:12px}
+#arKeys button.down{background:var(--brass);color:#17222e}
+#arRecB i{display:block;width:16px;height:16px;border-radius:50%;background:#d9534f}#arsec #arRecB[aria-pressed=true]{background:#d9534f;border-color:#d9534f}#arRecB[aria-pressed=true] i{background:#fff;border-radius:3px}
+#arWave{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--min)}
+#arWaveIn{position:relative;height:90px}#arWaveIn svg{display:block;width:100%;height:100%;fill:var(--prim)}
+#arCutAt,#arWaveHead{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;pointer-events:none}#arCutAt{background:#e0a92e}#arWaveHead{background:#d9534f}
+.arfr .arclip.au{padding:2px 0}
+#arsec .dline #arExp,#arsec .dline #arExpMic{font-size:14px;padding-left:4px;padding-right:4px}
+#arClick svg{width:24px;height:24px}#arsec #arClick[aria-pressed=true]{background:var(--prim);color:var(--onprim)}
+#arMix .eqb{margin:0;padding:0;min-width:0;min-height:26px;width:60px;border-radius:8px;box-shadow:none;font:700 12px/1 system-ui,sans-serif}
+#arMix .eqb.has{border-color:var(--prim);color:var(--prim);border-width:2px}#arMix .eqb[aria-pressed=true]{background:var(--prim);border-color:var(--prim);color:var(--onprim)}
+#arEqBox h3{margin:8px 0;font-size:15px;text-align:left;color:var(--prim)}
+#arEqB{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));text-align:center;font:10px/1.2 system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#arEqB label{display:flex;flex-direction:column;align-items:center;min-width:0;margin:0;gap:0}#arEqB b{display:block;height:14px;color:var(--prim);font-size:11px}
+#arEqB input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:24px;min-width:0;height:140px;margin:4px auto;padding:0;border:0;background:transparent;box-shadow:none;touch-action:none}
+#arEqB input::-webkit-slider-runnable-track{width:4px;height:100%;margin:0 auto;border-radius:2px;background:linear-gradient(var(--line) 49.3%,var(--dim) 49.3% 50.7%,var(--line) 50.7%)}
+#arEqB input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:14px;margin-left:-9px;border:1px solid var(--line);border-radius:4px;background:var(--prim)}
+#arEqB input::-moz-range-track{width:4px;background:var(--line)}#arEqB input::-moz-range-thumb{width:22px;height:14px;border-radius:4px;background:var(--prim)}
+#arsec #arTakeB[aria-pressed=true]{background:#d9534f;border-color:#d9534f;color:#fff}#arKb.dr button span{font-size:9px;line-height:1.15;overflow-wrap:anywhere}
 #arLine{position:absolute;top:0;bottom:0;left:88px;width:2px;z-index:2;background:#d9534f;pointer-events:none}
 #arRoll{max-height:390px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .artop{position:sticky;top:0;z-index:4;display:flex;width:max-content;height:24px;background:var(--card)}.arcorner{position:sticky;left:0;z-index:5;flex:0 0 56px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -332,13 +354,22 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="dline"><select id="bkBdiv" aria-label="Деление доли"><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">16-е</option></select><button id="bkBreset">Сбросить</button></div><div id="bkBgrid"></div></div></div>
 <div class="bkc"><h2>Микшер</h2><div id="bkMix"></div></div>
 </div></section><section id="arsec" hidden>
-<div class="bkc"><h2>Поле</h2><p class="arnote">Нажмите на пустой такт, чтобы дорожка там зазвучала. Нажмите на блок, чтобы открыть его ноты. Потяните за его правый край, чтобы удлинить или укоротить.</p><div id="arField"></div></div>
-<div class="bkc"><div class="dline"><button id="arPlay" aria-label="Играть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button id="arBack" disabled>↶ Отменить</button></div>
+<div class="bkc"><h2>Поле</h2><p class="arnote">Нажмите на пустой такт, чтобы добавить блок. Красная кнопка записывает с микрофона после 4 ударов метронома. Нажмите на блок, чтобы открыть ноты. Подержите блок, чтобы передвинуть его, потяните за правый край, чтобы удлинить.</p><div id="arField"></div>
+<div class="artr"><button id="arPlay" aria-label="Играть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button id="arRecB" aria-label="Записать с микрофона" title="Запись" aria-pressed="false"><i></i></button><button id="arLoop" aria-label="По кругу" title="По кругу" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="arClick" aria-label="Метроном" title="Метроном" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h7L19 21H5zM12 16l5-10M7 16h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="dline"><label for="arTempo">Темп</label><input type="range" id="arTempo" min="50" max="200"><b id="arBpm"></b></div>
-<div class="dline"><label for="arBars">Тактов</label><select id="arBars"></select><label><input type="checkbox" id="arLoop"> По кругу</label></div><p id="arMsg" aria-live="polite"></p></div>
+<div class="dline"><button id="arExp">Выгрузить всё</button><button id="arExpMic" hidden>Только микрофон</button></div>
+<div class="dline" id="arExpOut" hidden><button id="arExpSave"></button></div><p id="arMsg" aria-live="polite"></p></div>
+<div class="bkc" id="arTakeBox" hidden><h2 id="arTakeName"></h2>
+<div class="dline"><button id="arTakeB" aria-pressed="false">● Записать</button><select id="arQ" aria-label="Выравнивание нот"><option value="6">До восьмых</option><option value="4">До триолей</option><option value="3">До 16-х</option><option value="12">До четвертей</option><option value="1">Без выравнивания</option></select></div>
+<p id="arTakeMsg" class="arnote" aria-live="polite"></p><div id="arKb" hidden></div><p id="arKbHint" class="arnote" hidden></p>
+<div class="dline" id="arTakeUndo" hidden><button id="arTakeDel">Стереть последний дубль</button></div></div>
+<div class="bkc" id="arAudio" hidden><h2 id="arAudioName"></h2><p class="arnote">Нажмите на волну, чтобы поставить отметку разреза. Подержите блок в поле, чтобы плавно передвинуть его.</p>
+<div id="arWave"><div id="arWaveIn"></div></div><p id="arWaveText" class="arnote"></p>
+<div class="dline"><button id="arSplit">✂︎ Разрезать по отметке</button></div>
+<div class="armix"><label for="arFi">Fade in</label><input type="range" id="arFi" min="0" step="0.1"><b id="arFiText"></b>
+<label for="arFo">Fade out</label><input type="range" id="arFo" min="0" step="0.1"><b id="arFoText"></b></div></div>
 <div class="bkc" id="arEdit"><h2 id="arEditName"></h2>
 <div class="dline"><label for="arClipLen">Тактов в блоке</label><select id="arClipLen"></select></div>
-<div class="dline"><button id="arLeft" aria-label="Сдвинуть блок левее">◀</button><button id="arRight" aria-label="Сдвинуть блок правее">▶</button><button id="arDup">Повторить</button><button id="arCutClip">Убрать</button></div>
 <div class="dline"><label for="arSnap">Сетка</label><select id="arSnap"><option value="12">Четверти</option><option value="6">Восьмые</option><option value="4">Триоли</option><option value="3">16-е</option></select></div>
 <div class="dline" id="arLenRow"><label for="arLen">Длина ноты</label><select id="arLen"><option value="0">1 клетка</option><option value="6">1/8</option><option value="12">1/4</option><option value="24">1/2</option><option value="48">Целая</option></select></div>
 <div id="arBrushRow"><div class="dline" id="arDbr" role="group" aria-label="Сила удара"><button data-v="1" aria-pressed="false">Тихо</button><button data-v="2" aria-pressed="true">Обычно</button><button data-v="3" aria-pressed="false">Акцент</button></div></div>
@@ -350,6 +381,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 <div class="dline"><button id="arAll">Всем нотам блока</button><button id="arNDel">Удалить ноту</button></div></div>
 <div class="dline"><button id="arClear">Стереть ноты блока</button></div></div>
 <div class="bkc" id="arTrack"><h2>Микшер</h2><div id="arMix"></div>
+<div id="arEqBox" hidden><h3 id="arEqName"></h3><div id="arEqB"></div><div class="dline"><button id="arEqReset">Сбросить EQ</button><button id="arEqClose">Закрыть</button></div></div>
 <div class="dline"><button id="arDel"></button></div></div>
 </section><section id="set" hidden><h2>Тема оформления</h2><div id="themes"></div></section></main><script>
 const L='CDEFGAB',P=[0,2,4,5,7,9,11];
@@ -559,7 +591,7 @@ let master,mc,mt,next=0,beat=0;
 const beats=()=>parseInt(sig.value);
 function setup(){bpm.textContent=tempo.value;dots.innerHTML='<i></i>'.repeat(beats());beat=0}
 function wire(){mc=SC();master=mc.createGain();master.connect(mc.destination);master.gain.value=(vol.value/100)**2*1.5;next=mc.currentTime+0.05}
-function plan(){while(next<mc.currentTime+0.1){const o=mc.createOscillator(),g=mc.createGain(),i=beat;
+function plan(){if(document.hidden)return resetAudio();while(next<mc.currentTime+0.1){const o=mc.createOscillator(),g=mc.createGain(),i=beat;
 o.frequency.value=i?880:1320;clicks.push(next);if(clicks.length>12)clicks.shift();g.gain.setValueAtTime(0,next);g.gain.linearRampToValueAtTime(i?0.5:0.9,next+0.004);g.gain.exponentialRampToValueAtTime(0.001,next+0.06);o.connect(g).connect(master);o.start(next);o.stop(next+0.07);
 setTimeout(()=>{if(mt)[...dots.children].forEach((d,k)=>d.className=k==i?'on':'')},(next-mc.currentTime)*1000);
 next+=60/tempo.value;beat=(beat+1)%beats()}}
@@ -685,6 +717,9 @@ p3Off();for(const x of new Set([sctx,kc,mc,cc,bctx,pax]))try{x&&x.state!='closed
 sctx=kc=mc=cc=bctx=pax=null;master=null;voice=null;ring=[];live=[];tmute=0;
 try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}}
 document.addEventListener('visibilitychange',resetAudio);
+function stopPlayers(){try{dstop()}catch(e){}try{bkStop()}catch(e){}try{arStop()}catch(e){}if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}}
+addEventListener('pagehide',resetAudio);document.addEventListener('freeze',resetAudio);
+if(matchMedia('(pointer:coarse)').matches)addEventListener('blur',e=>{if(e.target===window)stopPlayers()});
 addEventListener('pageshow',e=>{if(e.persisted)resetAudio()});
 
 // ===== клавиатура компьютера =====
@@ -951,7 +986,7 @@ else if(confirm('Удалить ритм «'+r.name+'» из библиотек�
 function mineList(){const a=mine(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 return '<h2>Мои ритмы</h2>'+(a.length?a.map(r=>`<div class="mine"><button data-mine="open" data-id="${esc(r.id)}">${esc(r.name)} <small>· тактов: ${r.bars.length}</small></button><button data-mine="ren" data-id="${esc(r.id)}" aria-label="Переименовать">✎</button><button data-mine="del" data-id="${esc(r.id)}" aria-label="Удалить">✕</button></div>`).join(''):'<p>Пока пусто. Собери партию в редакторе и нажми «Сохранить в библиотеку».</p>')}
 // --- воспроизведение ---
-function dschedule(){while(dwhen<dx.currentTime+.12){
+function dschedule(){if(document.hidden)return dstop();while(dwhen<dx.currentTime+.12){
 let[b,i,c]=dpos;if(donly.checked)b=dbar;if(b>=dbars.length)b=0;const bar=dbars[b];if(i>=bar.beats.length){i=0;c=0}
 const bt=bar.beats[i],cells=cellsOf(bar.sig,bt,i);if(c>=cells)c=0;
 const dur=(is8(bar.sig)?DSIG[bar.sig][i]:1)*60/dtempo.value/cells,k=tickOf(bt,c);
@@ -1035,7 +1070,7 @@ function pnNote(c,out,m,t,vol){const all=Object.keys(pnData).map(Number);if(!all
 const base=all.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a),x=pnData[base],src=c.createBufferSource(),g=c.createGain();
 src.buffer=x.buf;src.playbackRate.value=2**((m-base)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*x.norm,t+.003);
 src.connect(g).connect(out);src.start(t,x.off);return{src,g}}
-pnLoad();
+const pnLoaded=pnLoad();
 // ===== звук баса: свои ноты из sounds/bass-finger и sounds/bass-pick =====
 const BSSETS=[['bass-finger','Пальцами'],['bass-pick','Медиатором'],['synth','Синтезатор']];
 const BSNOTES={e1:28,a1:33,d2:38,g2:43,c3:48,f3:53,c4:60}; // e1 и c4 не обязательны
@@ -1129,7 +1164,7 @@ bar.beats.forEach((bt,i)=>{const cells=cellsOf(bar.sig,bt,i),len=(is8(bar.sig)?D
 for(let c=0;c<cells;c++)for(const id in bt.n){const v=bt.n[id][tickOf(bt,c)];if(v)bkDrum(id,t+c*len/cells,v)}t+=len});
 bkBassBar(ch,next,t0,(t-t0)/s,s);bkComp(ch,t0,(t-t0)*.95);return t-t0}
 let bkPlaying=0;
-function bkPlan(){while(bkNext<dx.currentTime+.25){const a=bkProg(),i=bkPos%a.length;if(!i)bkLap++;
+function bkPlan(){if(document.hidden)return bkStop();while(bkNext<dx.currentTime+.25){const a=bkProg(),i=bkPos%a.length;if(!i)bkLap++;
 if(!BST[bk.s]&&!mine().some(x=>'my:'+x.id==bk.s))bk.s='rock';
 const lap=bkLap,dur=bkBar(a[i],a[(i+1)%a.length],bkNext,bkPos);
 bkTimers.push(setTimeout(()=>{if(!bkT)return;bkPlaying=i;bkShow(i,true);bkInfo.textContent='Круг '+lap},Math.max(0,(bkNext-dx.currentTime)*1000)));if(bkTimers.length>24)bkTimers.shift();
@@ -1279,63 +1314,172 @@ if(b.dataset.solo){if(bkSolo[id])delete bkSolo[id];else bkSolo[id]=1}else if(b.d
 bkMixRender();bkStyles();bkRender();
 // ===== аранжировка: дорожки и пианоролл =====
 const ARQ=12,ARBAR=48; // долей сетки в четверти и в такте 4/4
-const ARTYPE={drums:'Барабаны',bass:'Бас',piano:'Пианино'};
+const ARTYPE={drums:'Барабаны',bass:'Бас',piano:'Пианино',audio:'Запись'};
 const ARRANGE={bass:[28,55],piano:[36,84]}; // ноты на экране: ми контроктавы … соль малой у баса, C2…C6 у пианино
 const ARSNAP={12:48,6:64,4:72,3:96}; // ширина четверти в точках при каждой сетке
 const arNew=()=>({bpm:100,bars:8,snap:6,len:12,loop:true,sel:0,clip:null,tracks:['drums','bass','piano'].map(t=>({id:newId(),type:t,v:80,pan:0,rv:0,m:false,clips:[]}))});
-let ar=null,arUndo=[],arBrush=2,arSolo={},arT=null,arG=null,arAt=0,arNext=0,arRaf=0,arFrom=0,arDrag=null,arMoved=false,arNote=null,arPick=false,arVuRaf=0;const arLevel={};
+let ar=null,arBrush=2,arSolo={},arT=null,arG=null,arAt=0,arNext=0,arRaf=0,arFrom=0,arDrag=null,arHold=null,arLive=null;const arOpen={},arSoloD={};let arMoved=false,arNote=null,arPick=false,arVuRaf=0;const arLevel={};
 try{const x=JSON.parse(localStorage.getItem('krug-arr'));
 if(x&&Array.isArray(x.tracks)&&x.bars>=1&&x.bars<=64&&ARSNAP[x.snap]){
 // аранжировка из прошлой версии: ноты дорожки целиком становятся одним блоком
 for(const t of x.tracks)if(!t.clips){t.clips=t.notes&&t.notes.length?[{id:newId(),start:0,len:x.bars,notes:t.notes}]:[];delete t.notes}
 if(x.tracks.every(t=>ARTYPE[t.type]&&Array.isArray(t.clips)&&t.clips.every(c=>Array.isArray(c.notes)&&c.len>0&&c.start>=0)))ar=x}}catch(e){}
 if(!ar)ar=arNew();
-const arSave=()=>{try{localStorage.setItem('krug-arr',JSON.stringify(ar));arMsg.textContent=''}catch(e){arMsg.textContent='Не удалось сохранить: нет места в памяти браузера.'}};
+const arSave=()=>{arExpOut.hidden=true;arExpMic.hidden=!ar.tracks.some(t=>t.type=='audio');try{localStorage.setItem('krug-arr',JSON.stringify(ar));arMsg.textContent=''}catch(e){arMsg.textContent='Не удалось сохранить: нет места в памяти браузера.'}};
 const arTr=()=>ar.tracks[ar.sel];
 const arClip=()=>arTr()?.clips.find(c=>c.id==ar.clip)||null;
-const arEnd=()=>ar.bars*ARBAR,arLenT=()=>(arClip()?.len||1)*ARBAR,arPx=()=>ARSNAP[ar.snap]/ARQ;
+// песня кончается там, где последний блок; поле показывает с запасом
+const arLast=()=>Math.ceil(Math.max(0,...ar.tracks.flatMap(t=>t.clips.map(c=>c.start+c.len)))-1e-3);
+const arFit=()=>Math.min(64,Math.max(8,arLast()+4));
+const arEnd=()=>(arLast()||8)*ARBAR,arLenT=()=>(arClip()?.len||1)*ARBAR,arPx=()=>ARSNAP[ar.snap]/ARQ;
 const arName=(t,i)=>ARTYPE[t.type]+(ar.tracks.filter(x=>x.type==t.type).length>1?' '+(ar.tracks.slice(0,i+1).filter(x=>x.type==t.type).length):'');
 // строки пианоролла сверху вниз
 function arRows(type){if(type=='drums')return DI.map(([id,name,short])=>({p:id,label:short,black:false}));
-const[lo,hi]=ARRANGE[type],a=[];for(let m=hi;m>=lo;m--)a.push({p:m,label:RN[m%12]+(Math.floor(m/12)-1),black:RN[m%12].length>1,c:m%12==0});return a}
-function arMark(){arUndo.push(JSON.stringify(ar.tracks));if(arUndo.length>40)arUndo.shift()}
+if(type=='audio')return[];const[lo,hi]=ARRANGE[type],a=[];for(let m=hi;m>=lo;m--)a.push({p:m,label:RN[m%12]+(Math.floor(m/12)-1),black:RN[m%12].length>1,c:m%12==0});return a}
 function arChange(){arSave();arFieldDraw();arTrackDraw();arRollDraw()}
 // --- поле: по строке на дорожку, блоки показывают, где она звучит ---
 const ARW=44; // ширина такта на поле
-function arMarks(t,c,len){const rows=arRows(t.type),y=p=>rows.findIndex(r=>r.p===p);
+function arMarks(t,c,len){if(t.type=='audio'){const n=Math.max(4,Math.min(1500,Math.round(len*ARW/2)));return`<svg viewBox="0 0 ${n} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${arWavePath(c,n)}"/></svg>`}
+const rows=arRows(t.type),y=p=>rows.findIndex(r=>r.p===p);
 return`<svg viewBox="0 0 ${len*ARBAR} ${rows.length+1}" preserveAspectRatio="none" aria-hidden="true">${c.notes.filter(n=>y(n.p)>=0&&n.t<len*ARBAR).map(n=>`<rect x="${n.t}" y="${y(n.p)}" width="${t.type=='drums'?4:Math.max(2,n.l-1)}" height="${t.type=='drums'?1:2}"/>`).join('')}</svg>`}
 // длина блока len: всё, что было в исходных src (длиной old тактов), повторяется до конца
 function arStretch(c,src,old,len){const base=src.filter(n=>n.t<old*ARBAR),out=base.map(n=>({...n}));
 for(let k=old;k<len;k+=old)for(const n of base)if(n.t+k*ARBAR<len*ARBAR)out.push({...n,t:n.t+k*ARBAR});
 c.len=len;c.notes=out.filter(n=>n.t<len*ARBAR)}
 const arBarsText=c=>c.len>1?'такты '+(c.start+1)+'–'+(c.start+c.len):'такт '+(c.start+1);
-function arFieldDraw(){const w=ar.bars*ARW,left=arField.scrollLeft;
+// запись не тянется вместе с темпом: длина в тактах считается из секунд, а начало может быть дробным
+const arBarSec=()=>240/ar.bpm;
+const arAudioFit=()=>{for(const t of ar.tracks)if(t.type=='audio')for(const c of t.clips){c.off=c.off||0;c.len=c.dur/arBarSec();c.start=Math.max(0,Math.min(c.start,Math.max(0,64-c.len)))}};
+// огибающая куска записи: n столбиков, высота от 1 до 50
+const arPeakCache=new Map();
+function arPeaks(c,n){const b=arBufs.get(c.audio);if(!b)return Array(n).fill(1);const key=c.audio+'|'+(c.off||0)+'|'+c.dur+'|'+n;let a=arPeakCache.get(key);
+if(!a){const d=b.getChannelData(0),from=Math.round((c.off||0)*b.sampleRate),step=c.dur*b.sampleRate/n,skip=Math.max(1,Math.floor(step/200));
+a=Array.from({length:n},(_,i)=>{let p=0;for(let j=Math.floor(from+i*step),e=Math.min(d.length,from+(i+1)*step);j<e;j+=skip)p=Math.max(p,Math.abs(d[j]));return Math.max(1,Math.round(p*50))});
+if(arPeakCache.size>200)arPeakCache.clear();arPeakCache.set(key,a)}return a}
+const arWavePath=(c,n)=>{const a=arPeaks(c,n).map((v,i)=>{const p=(i+.5)/n*c.dur;return+(v*Math.min(1,c.fi?p/c.fi:1,c.fo?(c.dur-p)/c.fo:1)).toFixed(1)});return'M0 50'+a.map((v,i)=>`L${i} ${50-v}L${i+1} ${50-v}`).join('')+a.map((v,i)=>`L${n-i} ${50+a[n-1-i]}L${n-i-1} ${50+a[n-1-i]}`).join('')+'Z'};
+const arCutText=()=>'Удалить '+(arTr().type=='audio'?'фрагмент':arBarsText(arClip()));
+function arFieldDraw(){arAudioFit();ar.bars=arFit();const w=ar.bars*ARW,left=arField.scrollLeft;
 arField.innerHTML=`<div class="arfr arfh"><div class="arfn"></div><div class="arfl arnum" style="width:${w}px">${Array.from({length:ar.bars},(_,i)=>`<span style="left:${i*ARW}px">${i+1}</span>`).join('')}</div></div>`+
 ar.tracks.map((t,i)=>{const rows=arRows(t.type),y=p=>rows.findIndex(r=>r.p===p);
 return`<div class="arfr${i==ar.sel?' on':''}"><div class="arfn"><button class="arsel" data-i="${i}" aria-pressed="${i==ar.sel}">${arName(t,i)}</button><div><button data-s="${i}" aria-pressed="${!!arSolo[t.id]}" aria-label="Соло">S</button><button data-m="${i}" aria-pressed="${!!t.m}" aria-label="Заглушить">M</button></div></div><div class="arfl" data-i="${i}" style="width:${w}px">`+
 t.clips.filter(c=>c.start<ar.bars).map(c=>{const len=Math.min(c.len,ar.bars-c.start);
-return`<button class="arclip${c.id==ar.clip?' cur':''}" data-i="${i}" data-c="${c.id}" style="left:${c.start*ARW+1}px;width:${len*ARW-2}px" aria-label="${arName(t,i)}, такт ${c.start+1}, длина ${len}">${arMarks(t,c,len)}<span class="argrip" aria-hidden="true"></span></button>`}).join('')+'</div></div>'}).join('')+`<div class="arfr arfadd" style="width:${88+w}px"><div class="arpick">`+(arPick?Object.entries(ARTYPE).map(([k,v])=>`<button data-add="${k}">${v}</button>`).join('')+'<button data-add="" aria-label="Отмена">✕</button>':'<button class="arplus" aria-label="Добавить дорожку" aria-expanded="false">＋</button>'+(arClip()?`<button class="arcut" data-cut="1">Удалить ${arBarsText(arClip())}</button>`:''))+'</div></div><div id="arLine"></div>';
-arField.scrollLeft=left;arLineSet(arT?arPos():arFrom);arBack.disabled=!arUndo.length}
-// микшер: канал на каждую дорожку
+return`<button class="arclip${t.type=='audio'?' au':''}${c.id==ar.clip?' cur':''}" data-i="${i}" data-c="${c.id}" style="left:${c.start*ARW+1}px;width:${Math.max(8,len*ARW-2)}px" aria-label="${arName(t,i)}, такт ${Math.floor(c.start)+1}, длина ${Math.round(len*10)/10}">${arMarks(t,c,len)}${t.type=='audio'?'':'<span class="argrip" aria-hidden="true"></span>'}</button>`}).join('')+'</div></div>'}).join('')+`<div class="arfr arfadd" style="width:${88+w}px"><div class="arpick">`+(arPick?Object.entries(ARTYPE).filter(([k])=>k!='audio').map(([k,v])=>`<button data-add="${k}">${v}</button>`).join('')+'<button data-add="" aria-label="Отмена">✕</button>':'<button class="arplus" aria-label="Добавить дорожку" aria-expanded="false">＋</button>'+(arClip()?`<button class="arcut" data-cut="1">${arCutText()}</button>`:''))+'</div></div><div id="arLine"></div>';
+arField.scrollLeft=left;arLineSet(arT?arPos():arFrom);arTakeDraw()}
+// микшер: канал на каждую дорожку, у барабанов за стрелкой канал на каждый инструмент
+const ARDI=[...DI].reverse(),arDC=(t,id)=>t.mx?.[id]||{};
+const arDV=(t,id)=>({v:arDC(t,id).v??100,pan:arDC(t,id).pan||0,rv:arDC(t,id).rv||0,m:!!arDC(t,id).m});
+const arDSet=(t,id,k,v)=>{((t.mx||(t.mx={}))[id]||(t.mx[id]={}))[k]=v};
+const arDHeard=(t,id)=>ARDI.some(([x])=>arSoloD[t.id+':'+x])?!!arSoloD[t.id+':'+id]:!arDC(t,id).m;
+function arStrip(i,d,vu,name,short,extra){return`<div class="ch${d?' sub':''}" data-i="${i}"${d?` data-d="${d}"`:''}><output></output><div class="fad"><input type="range" class="vol" min="0" max="150" step="5" aria-label="Громкость: ${name}" aria-orientation="vertical">${METER.replace('ID',vu)}</div>
+<input type="range" class="pan" min="-100" max="100" step="10" aria-label="Панорама: ${name}"><button class="panv" aria-label="Панораму по центру: ${name}"></button><input type="range" class="rev" min="0" max="100" step="5" aria-label="Реверберация: ${name}"><button class="revv" aria-label="Убрать реверберацию: ${name}"></button><div class="sm"><button data-solo="1" aria-label="Соло: ${name}">S</button><button data-mute="1" aria-label="Заглушить: ${name}">M</button></div><button class="eqb" aria-label="Эквалайзер: ${name}">EQ</button><span>${short}</span>${extra}</div>`}
 function arTrackDraw(){const t=arTr();arTrack.hidden=!t;if(!t)return;const left=arMix.scrollLeft;
-arMix.innerHTML=ar.tracks.map((t,i)=>{const name=arName(t,i);return`<div class="ch" data-id="${t.id}" data-i="${i}"><output></output><div class="fad"><input type="range" class="vol" min="0" max="150" step="5" aria-label="Громкость: ${name}" aria-orientation="vertical">${METER.replace('ID',t.id)}</div>
-<input type="range" class="pan" min="-100" max="100" step="10" aria-label="Панорама: ${name}"><button class="panv" aria-label="Панораму по центру: ${name}"></button><input type="range" class="rev" min="0" max="100" step="5" aria-label="Реверберация: ${name}"><button class="revv" aria-label="Убрать реверберацию: ${name}"></button><div class="sm"><button data-solo="${t.id}" aria-label="Соло: ${name}">S</button><button data-mute="${t.id}" aria-label="Заглушить: ${name}">M</button></div><span><button class="chn">${name}</button></span></div>`}).join('');
-arDel.textContent='Удалить дорожку «'+arName(t,ar.sel)+'»';arMixSync();arMix.scrollLeft=left}
-function arMixSync(){[...arMix.children].forEach((el,i)=>{const t=ar.tracks[i];if(!t)return;const v=el.querySelector('.vol'),p=el.querySelector('.pan'),r=el.querySelector('.rev');el.classList.toggle('on',i==ar.sel);
-v.value=t.v;fill(v);el.querySelector('output').textContent=v.value;p.value=t.pan;el.querySelector('.panv').textContent=bkPanText(t.pan);
-r.value=t.rv;r.style.setProperty('--v',r.value+'%');el.querySelector('.revv').textContent='Рев. '+r.value;
-el.querySelector('[data-solo]').setAttribute('aria-pressed',!!arSolo[t.id]);el.querySelector('[data-mute]').setAttribute('aria-pressed',!!t.m)})}
+arMix.innerHTML=ar.tracks.map((t,i)=>{const name=arName(t,i),open=!!arOpen[t.id];
+let h=arStrip(i,'',t.id,name,`<button class="chn">${name}</button>`,t.type=='drums'?`<button class="arexp" aria-expanded="${open}" aria-label="Инструменты: ${name}">${open?'◀︎':'▶︎'}</button>`:'');
+if(t.type=='drums'&&open)h+=ARDI.map(([id,n,short])=>arStrip(i,id,t.id+':'+id,n,short||n,'')).join('');return h}).join('');
+arDel.textContent='Удалить дорожку «'+arName(t,ar.sel)+'»';arMixSync();arEqDraw();arMix.scrollLeft=left}
+function arMixSync(){for(const el of arMix.children){const i=+el.dataset.i,d=el.dataset.d,t=ar.tracks[i];if(!t)continue;const x=d?arDV(t,d):t,v=el.querySelector('.vol'),p=el.querySelector('.pan'),r=el.querySelector('.rev');el.classList.toggle('on',!d&&i==ar.sel);
+v.value=x.v;fill(v);el.querySelector('output').textContent=v.value;p.value=x.pan;el.querySelector('.panv').textContent=bkPanText(x.pan);
+r.value=x.rv;r.style.setProperty('--v',r.value+'%');el.querySelector('.revv').textContent='Рев. '+r.value;
+el.querySelector('[data-solo]').setAttribute('aria-pressed',!!(d?arSoloD[t.id+':'+d]:arSolo[t.id]));el.querySelector('[data-mute]').setAttribute('aria-pressed',!!x.m);
+const q=el.querySelector('.eqb');q.classList.toggle('has',!!x.eq?.some(v=>v)||!!(d&&arDC(t,d).eq?.some(v=>v)));q.setAttribute('aria-pressed',!!arEqFor&&arEqFor.t==t.id&&arEqFor.d==(d||''))}}
+// панель эквалайзера выбранного канала
+let arEqFor=null;
+const arEqGet=(t,d)=>(d?arDC(t,d).eq:t.eq)||AREQ.map(()=>0),arDbText=v=>v>0?'+'+v:String(v).replace('-','−');
+function arEqDraw(){const t=arEqFor&&ar.tracks.find(x=>x.id==arEqFor.t);if(!t){arEqFor=null;arEqBox.hidden=true;return}const d=arEqFor.d,v=arEqGet(t,d);arEqBox.hidden=false;
+arEqName.textContent='EQ: '+(d?ARDI.find(x=>x[0]==d)[1]:arName(t,ar.tracks.indexOf(t)))+', дБ';
+arEqB.innerHTML=AREQ.map((f,i)=>{const n=f<1000?f:f/1000+'к';return`<label><b>${arDbText(v[i])}</b><input type="range" min="-12" max="12" step="1" value="${v[i]}" data-i="${i}" aria-label="${n} Гц" aria-orientation="vertical">${n}</label>`}).join('')}
+function arEqSet(vals){const t=ar.tracks.find(x=>x.id==arEqFor?.t);if(!t)return;if(arEqFor.d)arDSet(t,arEqFor.d,'eq',vals);else t.eq=vals;arLevels();arSave();arMixSync()}
+arEqB.oninput=e=>{const t=ar.tracks.find(x=>x.id==arEqFor.t),v=[...arEqGet(t,arEqFor.d)];v[+e.target.dataset.i]=+e.target.value;e.target.previousElementSibling.textContent=arDbText(+e.target.value);arEqSet(v)};
+arEqReset.onclick=()=>{arEqSet(AREQ.map(()=>0));arEqDraw()};
+arEqClose.onclick=()=>{arEqFor=null;arEqDraw();arMixSync()};
 // индикаторы уровня
-function arVu(){let busy=false;for(const t of ar.tracks){const a=arG&&arG[t.id]&&arG[t.id].an;let v=0;
+function arVu(){let busy=false;for(const el of arMix.querySelectorAll('[data-vu]')){const[id,d]=el.dataset.vu.split(':'),ch=arG&&arG[id],a=(d?ch&&ch.sub[d]:ch)?.an;let v=0;
 if(arT&&a&&dx.state=='running'){a.getFloatTimeDomainData(vuBuf);let p=0;for(const x of vuBuf)p=Math.max(p,Math.abs(x));if(p)v=Math.max(0,Math.min(1,(20*Math.log10(p*.75)+48)/48))}
-v=arLevel[t.id]=Math.max(v,(arLevel[t.id]||0)-.03);if(v>0)busy=true;
-const el=arMix.querySelector(`[data-vu="${t.id}"]`);if(el)el.style.clipPath=`inset(${((1-v)*100).toFixed(1)}% 0 0 0)`}
+const k=el.dataset.vu;v=arLevel[k]=Math.max(v,(arLevel[k]||0)-.03);if(v>0)busy=true;el.style.clipPath=`inset(${((1-v)*100).toFixed(1)}% 0 0 0)`}
 arVuRaf=busy||arT?requestAnimationFrame(arVu):0}
+// --- запись партии: на телефоне клавиши на экране, на компьютере клавиатура ---
+const arTouch=matchMedia('(pointer:coarse)').matches;
+const arKeyDown=new Map();let arTake=null,arLastTake=null,arKbFor='';
+// барабаны: белые клавиши слева направо, на компьютере средний ряд букв
+const ARDKEYS=['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote'];
+const arPlayTr=()=>arTake?ar.tracks.find(t=>t.id==arTake.id):arTr();
+// место воспроизведения в долях сетки с поправкой на задержку звука
+const arHeardAt=()=>arAt-(arNext-dx.currentTime+(dx.outputLatency||0)+(dx.baseLatency||0))/(60/ar.bpm/ARQ);
+function arKeyOn(id,p){const t=arPlayTr();if(!t||t.type=='audio'||arKeyDown.has(id))return;route();dctx();if(!arLive||arLive.ctx!=dx)arLive=arChain();arSet(arLive,t,true);
+const now=dx.currentTime,v={p};
+if(t.type=='drums')arPlayNote('drums',arLive,{p,v:arBrush},now,.4);
+else{const h=v.h=dx.createGain();h.connect(arLive.g);if(!(t.type=='bass'?bsPlay(dx,h,p,now,4,.9):pnNote(dx,h,p,now,.5)))bkOsc(h,t.type=='bass'?'sawtooth':'triangle',hz(p),now,1.5,.3,.6)}
+if(arTake&&arT){const q=arTake.q,at=arHeardAt();if(at>=arFrom-Math.max(q/2,2)){v.note={t:Math.max(arFrom,Math.round(at/q)*q),p};if(t.type=='drums')v.note.v=arBrush;else v.note.l=Math.max(q,3);arTake.notes.push(v.note)}}
+v.els=[arKeys.querySelector(`[data-p="${p}"]`),arKb.querySelector(`[data-k="${p}"]`)].filter(x=>x);v.els.forEach(x=>x.classList.add('down'));arKeyDown.set(id,v)}
+// cancel: палец начал листать клавиши, такое нажатие в запись не идёт
+function arKeyOff(id,cancel){const v=arKeyDown.get(id);if(!v)return;arKeyDown.delete(id);v.els.forEach(x=>x.classList.remove('down'));
+if(v.note&&arTake){const q=arTake.q;if(cancel)arTake.notes.splice(arTake.notes.indexOf(v.note),1);else if(v.note.l&&arT)v.note.l=Math.max(q,3,Math.round((arHeardAt()-v.note.t)/q)*q)}
+if(v.h){v.h.gain.setTargetAtTime(0,v.h.context.currentTime,.06);setTimeout(()=>v.h.disconnect(),600)}}
+function arKeysOff(){for(const id of[...arKeyDown.keys()])arKeyOff(id)}
+function arTakeToggle(){if(arTake){arStop();return}const t=arTr();if(!t||t.type=='audio')return;
+arStop();bkStop();dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}loud();dctx();
+arFrom=Math.floor(arFrom/ARBAR)*ARBAR;if(arFrom>=64*ARBAR)arFrom=0;const beat=60/ar.bpm,at=dx.currentTime+.15;
+arTake={id:t.id,q:+arQ.value,notes:[],t0:at+4*beat};arStart();for(let i=0;i<4;i++)bkOsc(arClickG,'sine',i?900:1400,at+i*beat,.06,.6,.3);
+arTakeDraw();arTakeMsg.textContent='Отсчёт: 4 удара…';const r=arTake;setTimeout(()=>{if(arTake===r)arTakeMsg.textContent='Идёт запись'},(r.t0-dx.currentTime)*1000)}
+// ноты дубля раскладываются по блокам; где блока нет, он появляется
+function arTakeEnd(){arKeysOff();const r=arTake;arTake=null;const t=ar.tracks.find(x=>x.id==r.id);if(!t){arTakeDraw();return}
+const notes=r.notes.filter(n=>n.t<64*ARBAR);if(!notes.length){arTakeDraw();arTakeMsg.textContent='Ни одной ноты не записано.';return}
+const before=JSON.stringify(t.clips),has=b=>t.clips.find(c=>b>=c.start&&b<c.start+c.len),bars=[...new Set(notes.map(n=>Math.floor(n.t/ARBAR)))].sort((a,b)=>a-b);
+for(let b=bars[0];b<=bars[bars.length-1];b++){if(has(b))continue;const prev=t.clips.find(c=>c.fresh&&c.start+c.len==b);if(prev)prev.len++;else if(bars.includes(b))t.clips.push({id:newId(),start:b,len:1,notes:[],fresh:1})}
+for(const n of notes){const c=has(Math.floor(n.t/ARBAR)),x=n.t-c.start*ARBAR,other={hc:'ho',ho:'hc'}[n.p];
+c.notes=c.notes.filter(m=>!(m.t==x&&(m.p==n.p||m.p==other)));c.notes.push({...n,t:x,...(n.l?{l:Math.min(n.l,c.len*ARBAR-x)}:{})})}
+t.clips.forEach(c=>delete c.fresh);arLastTake={id:t.id,before,after:JSON.stringify(t.clips)};
+ar.sel=ar.tracks.indexOf(t);ar.clip=has(bars[0]).id;arNote=null;arChange();arCenter();arTakeMsg.textContent='Записано нот: '+notes.length}
+// клавиши на экране и подсказка
+function arTakeDraw(){const t=arPlayTr(),on=!!t&&t.type!='audio';arTakeBox.hidden=!on;if(!on){arKbFor='';return}
+arTakeName.textContent='Запись партии: '+arName(t,ar.tracks.indexOf(t));arTakeB.textContent=arTake?'■ Стоп':'● Записать';arTakeB.setAttribute('aria-pressed',!!arTake);
+const u=arLastTake&&ar.tracks.find(x=>x.id==arLastTake.id);arTakeUndo.hidden=!!arTake||u!==t||JSON.stringify(u.clips)!=arLastTake.after;
+arKb.hidden=!arTouch;arKbHint.hidden=arTouch;
+arKbHint.textContent='R: запись, пробел: играть и стоп. '+(t.type=='drums'?'Удары: '+ARDI.map(([,n],i)=>(i<9?'ASDFGHJKL'[i]:i==9?';':'’')+' '+n).join(', ')+'.':'Ноты: A W S E D F T G Y H U J, октава Z и X.');
+if(!arTouch||arKbFor==t.type)return;arKeysOff();arKbFor=t.type;arKb.classList.toggle('dr',t.type=='drums');let x=0,h='';
+if(t.type=='drums')for(const[id,name,short]of ARDI){h+=`<button class="wh" data-k="${id}" style="left:${x}px" aria-label="${name}"><span>${short||name}</span></button>`;x+=52}
+else{const[lo,hi]=ARRANGE[t.type];for(let m=lo;m<=hi;m++){const n=RN[m%12],bk=n.length>1;h+=`<button class="${bk?'bk':'wh'}" data-k="${m}" style="left:${bk?x-14:x}px" aria-label="${n+(Math.floor(m/12)-1)}"><span>${bk?n:n+(Math.floor(m/12)-1)}</span></button>`;if(!bk)x+=44}}
+arKb.innerHTML=`<div style="width:${x}px">${h}</div>`;arKbScroll()}
+function arKbScroll(){if(!arKbFor||arsec.hidden)return;const k=arKbFor!='drums'&&arKb.querySelector(`[data-k="${arKbFor=='bass'?36:60}"]`);arKb.scrollLeft=k?k.offsetLeft-8:0}
+arTakeB.onclick=arTakeToggle;
+arTakeDel.onclick=()=>{const l=arLastTake,t=l&&ar.tracks.find(x=>x.id==l.id);if(!t)return;t.clips=JSON.parse(l.before);arLastTake=null;ar.clip=null;arNote=null;arChange();arTakeMsg.textContent='Последний дубль стёрт.'};
+arKb.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const k=b.dataset.k;arKeyOn(e.pointerId,arKbFor=='drums'?k:+k)};
+addEventListener('pointerup',e=>arKeyOff(e.pointerId));addEventListener('pointercancel',e=>arKeyOff(e.pointerId,true));
+const arTyping=e=>e.ctrlKey||e.metaKey||e.altKey||arsec.hidden||e.target&&(/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.type=='text');
+addEventListener('keydown',e=>{if(arTyping(e))return;if(e.code=='Space'||e.code=='KeyR'){e.preventDefault();if(e.repeat)return;if(e.code=='KeyR')arTakeToggle();else arT?arStop():arStart();return}
+if(e.repeat)return;const t=arPlayTr();if(!t||t.type=='audio')return;let p;
+if(t.type=='drums'){const i=ARDKEYS.indexOf(e.code);if(i<0)return;p=ARDI[i][0]}else{if(!(e.code in KM))return;p=12*(kbOct+(t.type=='bass'?-1:1))+KM[e.code]}
+e.preventDefault();arKeyOn(e.code,p)});
+// пробел не должен заодно нажимать кнопку, на которой стоит фокус
+addEventListener('keyup',e=>{if(e.code=='Space'&&!arTyping(e))e.preventDefault();arKeyOff(e.code)});
+addEventListener('blur',arKeysOff);
+
+// --- фрагмент записи: отметка разреза и точный сдвиг ---
+let arCutSec=0,arCutId='';const AWPX=80; // точек на секунду
+const arSec=v=>v.toFixed(2).replace('.',',')+' с';
+function arAudioDraw(){const t=arTr(),c=arClip(),on=!!c&&t.type=='audio';arAudio.hidden=!on;if(!on){arCutId='';return}
+if(arCutId!=c.id){arCutId=c.id;arCutSec=c.dur/2;arWave.scrollLeft=0}arCutSec=Math.min(arCutSec,c.dur);
+arAudioName.textContent=arName(t,ar.sel)+': фрагмент';const w=Math.max(arWave.clientWidth,Math.round(c.dur*AWPX)),n=Math.max(4,Math.min(3000,Math.round(w/3)));
+arWaveIn.style.width=w+'px';arWaveIn.innerHTML=`<svg viewBox="0 0 ${n} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${arWavePath(c,n)}"/></svg><div id="arCutAt"></div><div id="arWaveHead" hidden></div>`;
+arCutDraw();arFadeSync();arHeadSet(arT?arPos():arFrom)}
+function arCutDraw(){const c=arClip();if(!c)return;document.getElementById('arCutAt').style.left=arCutSec/c.dur*100+'%';
+const at=c.start*arBarSec();arWaveText.textContent='Начало: такт '+(Math.floor(c.start+1e-6)+1)+' + '+arSec((c.start-Math.floor(c.start+1e-6))*arBarSec())+'. Длина '+arSec(c.dur)+', отметка '+arSec(arCutSec);arSplit.disabled=arCutSec<.05||arCutSec>c.dur-.05}
+// нажатие ставит отметку и даёт услышать кусочек с этого места
+arWaveIn.onclick=e=>{const c=arClip();if(!c)return;const r=arWaveIn.getBoundingClientRect();arCutSec=Math.max(0,Math.min(c.dur,(e.clientX-r.left)/r.width*c.dur));arCutDraw();
+const buf=arBufs.get(c.audio);if(arT||!buf||arCutSec>c.dur-.02)return;route();dctx();if(!arPrev||arPrev.ctx!=dx)arPrev=arChain();arSet(arPrev,arTr(),true);
+for(const x of arPrev.srcs)try{x.stop()}catch(e){}arPrev.srcs=[arPlayAudio(arPrev.g,buf,c,dx.currentTime+.01,arCutSec,.7)]};
+arSplit.onclick=()=>{const c=arClip();if(!c||arCutSec<.05||arCutSec>c.dur-.05)return;const t=arTr(),d={id:newId(),audio:c.audio,notes:[],peaks:[],start:c.start+arCutSec/arBarSec(),off:(c.off||0)+arCutSec,dur:c.dur-arCutSec,len:1,fi:0,fo:Math.min(c.fo||0,c.dur-arCutSec)};
+c.dur=arCutSec;c.fo=0;c.fi=Math.min(c.fi||0,c.dur);t.clips.push(d);ar.clip=d.id;arChange()};
+// fade in и fade out вместе не длиннее фрагмента
+function arFadeSync(){const c=arClip();if(!c)return;for(const[el,txt,k]of[[arFi,arFiText,'fi'],[arFo,arFoText,'fo']]){el.max=Math.floor(Math.min(c.dur,15)*10)/10;el.value=c[k]||0;txt.textContent=arSec(c[k]||0).replace(/0 с$/,' с')}}
+for(const[el,k,other]of[[arFi,'fi','fo'],[arFo,'fo','fi']])el.oninput=()=>{const c=arClip();if(!c)return;c[k]=+el.value;c[other]=Math.max(0,Math.min(c[other]||0,c.dur-c[k]));arSave();arFadeSync();
+const svg=arWaveIn.querySelector('svg');svg.querySelector('path').setAttribute('d',arWavePath(c,svg.viewBox.baseVal.width))};
+for(const el of[arFi,arFo])el.onchange=()=>arFieldDraw();
+
 // --- пианоролл выбранного блока ---
-function arRollDraw(){const t=arTr(),c=arClip();arEdit.hidden=!c;if(!c)return;const rows=arRows(t.type),drums=t.type=='drums',px=arPx(),end=arLenT(),w=end*px,rh=drums?30:24,left=arRoll.scrollLeft,top=arRoll.scrollTop;
+function arRollDraw(){const t=arTr(),c=arClip();arEdit.hidden=!c||t.type=='audio';arAudioDraw();if(arEdit.hidden)return;const rows=arRows(t.type),drums=t.type=='drums',px=arPx(),end=arLenT(),w=end*px,rh=drums?30:24,left=arRoll.scrollLeft,top=arRoll.scrollTop;
 arEditName.textContent=arName(t,ar.sel)+', '+(c.len>1?'такты '+(c.start+1)+'–'+(c.start+c.len):'такт '+(c.start+1));
 arClipLen.innerHTML=Array.from({length:Math.max(c.len,arRoom(t,c.start,c))},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');arClipLen.value=c.len;
-arLeft.disabled=!arFree(t,c.start-1,c.len,c);arRight.disabled=!arFree(t,c.start+1,c.len,c);arDup.disabled=!arFree(t,c.start+c.len,c.len,c);
 arRuler.style.width=arGrid.style.width=w+'px';arGrid.style.height=rows.length*rh+'px';arGrid.dataset.rh=rh;
 arRuler.innerHTML=Array.from({length:c.len},(_,i)=>`<span style="left:${i*ARBAR*px}px;width:${ARBAR*px}px">${c.start+i+1}</span>`).join('');
 arKeys.innerHTML=rows.map(r=>`<button data-p="${r.p}" class="${r.black?'blk':''}" style="height:${rh}px">${r.label}</button>`).join('');
@@ -1354,17 +1498,18 @@ arNoteName.textContent=(row?row.label:n.p)+', такт '+(arClip().start+Math.fl
 arNv.value=n.g??100;arNp.value=n.pn||0;arNr.value=n.rv||0;arNvText.textContent=arNv.value;arNpText.textContent=bkPanText(n.pn||0);arNrText.textContent=arNr.value}
 function arNoteSet(key,v){if(!arNote)return;arNote[key]=v;arSave();arNoteDraw();const el=arGrid.querySelector('.arn.sel');if(el)el.style.opacity=arOpacity(arNote)}
 // --- где идёт воспроизведение ---
-function arPos(){const now=arAt-(arNext-dx.currentTime)/(60/ar.bpm/ARQ);return now<0?(ar.loop?((now%arEnd())+arEnd())%arEnd():0):now}
+function arPos(){const rec=arRec||arTake;if(rec&&dx.currentTime<rec.t0)return arFrom;const now=arAt-(arNext-dx.currentTime)/(60/ar.bpm/ARQ);return now<0&&!rec?(ar.loop?((now%arEnd())+arEnd())%arEnd():0):now}
 function arLineSet(tick){const l=document.getElementById('arLine');if(l)l.style.left=88+tick/ARBAR*ARW+'px'}
-function arHeadSet(tick){const h=document.getElementById('arHead'),c=arClip();if(!h||!c)return;const x=tick-c.start*ARBAR;h.hidden=x<0||x>=c.len*ARBAR;h.style.left=x*arPx()+'px'}
+function arHeadSet(tick){const c=arClip(),wh=document.getElementById('arWaveHead');if(wh&&c&&c.audio){const sec=(tick/ARBAR-c.start)*arBarSec();wh.hidden=!arT||sec<0||sec>c.dur;wh.style.left=sec/c.dur*100+'%'}
+const h=document.getElementById('arHead');if(!h||!c)return;const x=tick-c.start*ARBAR;h.hidden=x<0||x>=c.len*ARBAR;h.style.left=x*arPx()+'px'}
 // показать ноты блока, а в пустом блоке середину диапазона
-function arCenter(){const t=arTr(),c=arClip();if(!c||arsec.hidden)return;const rows=arRows(t.type),rh=+arGrid.dataset.rh;
+function arCenter(){const t=arTr(),c=arClip();if(!c||arsec.hidden||t.type=='audio')return;const rows=arRows(t.type),rh=+arGrid.dataset.rh;
 const ys=c.notes.map(n=>rows.findIndex(r=>r.p===n.p)).filter(y=>y>=0),mid=ys.length?(Math.min(...ys)+Math.max(...ys))/2:t.type=='piano'?rows.findIndex(r=>r.p==64):t.type=='bass'?rows.findIndex(r=>r.p==40):rows.length-4;
 arRoll.scrollTop=Math.max(0,mid*rh-arRoll.clientHeight/2);arRoll.scrollLeft=0}
-function arRender(){arBpm.textContent=arTempo.value=ar.bpm;arBars.value=ar.bars;arSnap.value=ar.snap;arLen.value=ar.len;arLoop.checked=ar.loop;ar.sel=Math.max(0,Math.min(ar.sel,ar.tracks.length-1));arFieldDraw();arTrackDraw();arRollDraw()}
+function arRender(){arExpMic.hidden=!ar.tracks.some(t=>t.type=='audio');arBpm.textContent=arTempo.value=ar.bpm;arSnap.value=ar.snap;arLen.value=ar.len;arLoop.setAttribute('aria-pressed',!!ar.loop);arClick.setAttribute('aria-pressed',!!ar.click);ar.sel=Math.max(0,Math.min(ar.sel,ar.tracks.length-1));arFieldDraw();arTrackDraw();arRollDraw()}
 // --- блоки ---
 // сколько тактов свободно начиная с start (сам блок self не мешает)
-function arRoom(t,start,self){let end=ar.bars;for(const c of t.clips)if(c!==self){if(c.start<=start&&start<c.start+c.len)return 0;if(c.start>start)end=Math.min(end,c.start)}return Math.max(0,end-start)}
+function arRoom(t,start,self){let end=64;for(const c of t.clips)if(c!==self){if(c.start<=start&&start<c.start+c.len)return 0;if(c.start>start)end=Math.min(end,c.start)}return Math.max(0,end-start)}
 const arFree=(t,start,len,self)=>start>=0&&arRoom(t,start,self)>=len;
 const arCopy=c=>c.notes.map(n=>({...n}));
 // новый блок повторяет ближайший предыдущий на этой дорожке
@@ -1374,55 +1519,140 @@ const c={id:newId(),start:bar,len:prev?Math.min(prev.len,room):1,notes:[]};if(pr
 const arHeard=t=>Object.keys(arSolo).length?!!arSolo[t.id]:!t.m;
 // дорожка: вход (стерео, чтобы не потерять панораму нот) → панорама → выход; отдельно посыл в реверберацию
 function arChain(){const g=dx.createGain(),send=dx.createGain(),rvin=dx.createGain();let pan=null;g.channelCount=2;g.channelCountMode='explicit';
-if(dx.createStereoPanner){pan=dx.createStereoPanner();g.connect(pan).connect(dout)}else g.connect(dout);
-(pan||g).connect(send);send.connect(dReverb());rvin.connect(dReverb());const an=dx.createAnalyser();an.fftSize=2048;g.connect(an);return{g,pan,send,rvin,an,ctx:dx,open:[]}}
-function arSet(c,t,on){const v=on?(t.v/100)**2:0;c.g.gain.value=v;if(c.pan)c.pan.pan.value=t.pan/100;c.send.gain.value=t.rv/40;c.rvin.gain.value=v}
+const tail=dx.createGain();g.connect(tail);
+if(dx.createStereoPanner){pan=dx.createStereoPanner();tail.connect(pan).connect(dout)}else tail.connect(dout);
+(pan||tail).connect(send);send.connect(dReverb());rvin.connect(dReverb());const an=dx.createAnalyser();an.fftSize=2048;tail.connect(an);return{tail,g,pan,send,rvin,an,ctx:dx,open:[],sub:{},t:null,on:{},srcs:[]}}
+// инструмент барабанов: регулятор → панорама → вход дорожки
+function arSub(c,id){let u=c.sub[id];if(u)return u;const g=dx.createGain(),rvin=dx.createGain(),send=dx.createGain(),an=dx.createAnalyser();let pan=null;g.channelCount=2;g.channelCountMode='explicit';
+const tail=dx.createGain();g.connect(tail);
+if(dx.createStereoPanner){pan=dx.createStereoPanner();tail.connect(pan).connect(c.g)}else tail.connect(c.g);
+(pan||tail).connect(send);send.connect(c.rvin);rvin.connect(c.rvin);an.fftSize=2048;tail.connect(an);u=c.sub[id]={tail,g,pan,send,rvin,an};arSubSet(c,id);return u}
+// десятиполосный эквалайзер: фильтры появляются только у канала, где он настроен
+const AREQ=[31,62,125,250,500,1000,2000,4000,8000,16000];
+function arEq(u,vals){if(!u.f){if(!vals||!vals.some(v=>v))return;u.f=AREQ.map(hz_=>{const f=u.g.context.createBiquadFilter();f.type='peaking';f.frequency.value=hz_;f.Q.value=1.4;return f});
+u.g.disconnect(u.tail);let p=u.g;for(const f of u.f){p.connect(f);p=f}p.connect(u.tail)}
+u.f.forEach((f,i)=>f.gain.value=vals?.[i]||0)}
+function arSubSet(c,id){const u=c.sub[id],t=c.t,x=arDV(t,id),v=arDHeard(t,id)?(x.v/100)**2:0;arEq(u,arDC(t,id).eq);u.g.gain.value=v;u.rvin.gain.value=v;if(u.pan)u.pan.pan.value=x.pan/100;u.send.gain.value=x.rv/40}
+function arSet(c,t,on){c.t=t;arEq(c,t.eq);for(const id in c.sub)arSubSet(c,id);const v=on?(t.v/100)**2:0;c.g.gain.value=v;if(c.pan)c.pan.pan.value=t.pan/100;c.send.gain.value=t.rv/40;c.rvin.gain.value=v}
 function arLevels(){if(!arG)return;for(const t of ar.tracks)arSet(arG[t.id]||(arG[t.id]=arChain()),t,arHeard(t));
 for(const id in arG)if(!ar.tracks.some(t=>t.id==id)){arCut(arG[id]);delete arG[id]}}
-function arCut(c){for(const x of[c.g,c.pan,c.send,c.rvin,c.an])x&&x.disconnect()}
+function arCut(c){for(const x of c.srcs)try{x.stop()}catch(e){}c.srcs=[];for(const u of[c,...Object.values(c.sub)])for(const x of[u.g,u.tail,u.pan,u.send,u.rvin,u.an,...u.f||[]])x&&x.disconnect()}
 // у ноты с собственными настройками свой маленький тракт перед дорожкой
 function arOut(c,n){const g=n.g??100,pn=n.pn||0,rv=n.rv||0;if(g==100&&!pn&&!rv)return c.g;
 const inp=dx.createGain();let out=inp;inp.gain.value=(g/100)**2;
 if(pn&&dx.createStereoPanner){const p=dx.createStereoPanner();inp.channelCount=1;inp.channelCountMode='explicit';inp.gain.value*=Math.SQRT2;p.pan.value=pn/100;inp.connect(p);out=p}
 out.connect(c.g);if(rv){const s=dx.createGain();s.gain.value=rv/40;out.connect(s);s.connect(c.rvin)}return inp}
-function arPlayNote(type,c,n,at,sec){const out=arOut(c,n);
+function arPlayNote(type,c,n,at,sec){const out=arOut(type=='drums'?arSub(c,n.p):c,n);
 if(type=='drums'){const id=n.p;if(id=='hc'||id=='ho'){c.open.forEach(g=>g.gain.setTargetAtTime(0,at,.012));c.open=[]}
 const own=drepo[id],g=own?dSample(own,at,DVEL[n.v],out):drumHit(dx,out,id,at,DVEL[n.v]);if(id=='ho')c.open.push(g);return}
 if(type=='bass'){if(bsPlay(dx,out,n.p,at,sec,.9))return;const lp=dFilt(dx,out,'lowpass',750);bkOsc(lp,'sawtooth',hz(n.p),at,sec,.3,.6);bkOsc(out,'sine',hz(n.p),at,sec,.55,.6);return}
 const own=pnNote(dx,out,n.p,at,.5);if(own){own.g.gain.setTargetAtTime(0,at+Math.max(.05,sec-.03),.08);own.src.stop(at+sec+.5);return}
 bkOsc(out,'triangle',hz(n.p),at,sec,.3,.5);bkOsc(out,'sine',hz(n.p)*2,at,sec,.09,.2)}
-let arPrev=null;
+// кусок записи с короткими фейдами, чтобы на разрезах не щёлкало
+function arPlayAudio(out,buf,c,at,late,max){const src=dx.createBufferSource(),g=dx.createGain(),from=(c.off||0)+late,len=Math.max(.01,Math.min(c.dur-late,buf.duration-from,max||1e9)),end=late+len,f=.005;
+const fi=Math.max(f,c.fi||0),fo=Math.max(f,c.fo||0),env=p=>Math.max(0,Math.min(1,p/fi,(c.dur-p)/fo));
+src.buffer=buf;g.gain.setValueAtTime(0,at);
+for(const p of[late+f,fi,c.dur-fo,end-f,end].filter(p=>p>late&&p<=end).sort((a,b)=>a-b))g.gain.linearRampToValueAtTime(p>=end?0:env(p),at+p-late);
+src.connect(g).connect(out);src.start(at,from,len);return src}
+let arPrev=null,arClickG=null;
 function arPreview(n){if(arT)return;route();dctx();if(!arPrev||arPrev.ctx!=dx)arPrev=arChain();const t=arTr();
 arSet(arPrev,t,true);arPlayNote(t.type,arPrev,n,dx.currentTime+.01,.4)}
 // планируем всё, что начинается в ближайшие четверть секунды; ноты берутся из дорожек прямо сейчас, поэтому правки слышны сразу
-function arPlan(){const tick=60/ar.bpm/ARQ;while(arNext<dx.currentTime+.25){
-if(arAt>=arEnd()){if(!ar.loop){if(dx.currentTime>arNext+.1)arStop();return}arAt=0}
-for(const t of ar.tracks){const ch=arG[t.id];if(!ch)continue;for(const c of t.clips){const x=arAt-c.start*ARBAR;if(x<0||x>=c.len*ARBAR)continue;
-for(const n of c.notes)if(n.t==x)arPlayNote(t.type,ch,n,arNext,Math.min(n.l||ar.snap,c.len*ARBAR-n.t,arEnd()-arAt)*tick*.97)}}
+function arPlan(){if(document.hidden)return arStop();const tick=60/ar.bpm/ARQ;while(arNext<dx.currentTime+.25){
+if(arRec||arTake){if(arAt>=64*ARBAR){arStop();return}}
+else if(arAt>=arEnd()){if(!ar.loop){if(dx.currentTime>arNext+.1)arStop();return}arAt=0;for(const id in arG)arG[id].on={}}
+if((ar.click||arTake)&&arClickG&&arAt%ARQ==0)bkOsc(arClickG,'sine',arAt%ARBAR?900:1400,arNext,.05,.6,.3);
+for(const t of ar.tracks){const ch=arG[t.id];if(!ch)continue;for(const c of t.clips){const x=arAt-c.start*ARBAR;if(x>=c.len*ARBAR||x<(t.type=='audio'?-.999:0))continue;
+if(t.type=='audio'){const buf=arBufs.get(c.audio),late=Math.max(0,x*tick);if(buf&&!ch.on[c.id]&&late<c.dur){ch.on[c.id]=1;
+const src=arPlayAudio(ch.g,buf,c,arNext+Math.max(0,-x*tick),late);if(ar.loop&&!arRec&&!arTake)src.stop(arNext+(arEnd()-arAt)*tick);ch.srcs.push(src)}continue}
+for(const n of c.notes)if(n.t==x)arPlayNote(t.type,ch,n,arNext,Math.min(n.l||ar.snap,c.len*ARBAR-n.t,arRec||arTake?c.len*ARBAR:arEnd()-arAt)*tick*.97)}}
 arNext+=tick;arAt++}}
 function arMove(){if(!arT){arRaf=0;return}const pos=arPos();arHeadSet(pos);arLineSet(pos);
 // поле и пианоролл догоняют воспроизведение
 const fx=pos/ARBAR*ARW-arField.scrollLeft;if(fx>arField.clientWidth-100||fx<0)arField.scrollLeft=Math.max(0,pos/ARBAR*ARW-8);
 const c=arClip();if(c&&!arDrag){const local=pos-c.start*ARBAR;if(local>=0&&local<c.len*ARBAR){const x=local*arPx()-arRoll.scrollLeft;if(x>arRoll.clientWidth-68||x<0)arRoll.scrollLeft=Math.max(0,local*arPx()-8)}}
 arRaf=requestAnimationFrame(arMove)}
-function arStart(){bkStop();dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}loud();dctx();arG={};arLevels();
-arAt=arFrom<arEnd()?arFrom:0;arNext=dx.currentTime+.08;arT=setInterval(arPlan,25);arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';arPlay.setAttribute('aria-label','Стоп');if(!arVuRaf)arVuRaf=requestAnimationFrame(arVu);arPlan();arRaf=requestAnimationFrame(arMove)}
-function arStop(){if(!arT)return;clearInterval(arT);arT=null;cancelAnimationFrame(arRaf);arRaf=0;if(arG){Object.values(arG).forEach(arCut);arG=null}arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';arPlay.setAttribute('aria-label','Играть');arHeadSet(arFrom);arLineSet(arFrom)}
+function arStart(){bkStop();dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}if(!arRec){loud();dctx()}arG={};arLevels();arClickG=dx.createGain();arClickG.connect(dout);
+arAt=arRec||arTake||arFrom<arEnd()?arFrom:0;arNext=arRec?arRec.t0:arTake?arTake.t0:dx.currentTime+.08;arT=setInterval(arPlan,25);arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';arPlay.setAttribute('aria-label','Стоп');if(!arVuRaf)arVuRaf=requestAnimationFrame(arVu);arPlan();arRaf=requestAnimationFrame(arMove)}
+function arStop(){if(!arT)return;clearInterval(arT);arT=null;cancelAnimationFrame(arRaf);arRaf=0;if(arG){Object.values(arG).forEach(arCut);arG=null}if(arClickG){arClickG.disconnect();arClickG=null}arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';arPlay.setAttribute('aria-label','Играть');arHeadSet(arFrom);arLineSet(arFrom);if(arRec)arRecEnd();if(arTake)arTakeEnd()}
 arPlay.onclick=()=>arT?arStop():arStart();
+// --- запись с микрофона: 4 удара метронома, дальше пишем поверх звучащей аранжировки ---
+let arRec=null,arRecBusy=false;const arBufs=new Map();
+let arDbP=null;
+const arDb=()=>arDbP||(arDbP=new Promise((ok,no)=>{const r=indexedDB.open('krug-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const arDbDo=async(mode,fn)=>{const db=await arDb();return new Promise((ok,no)=>{const x=db.transaction('a',mode),r=fn(x.objectStore('a'));x.oncomplete=()=>ok(r.result);x.onerror=x.onabort=()=>no(x.error)})};
+function arToBuf(sr,data){const b=new OfflineAudioContext(1,1,sr).createBuffer(1,data.length,sr),d=b.getChannelData(0);for(let i=0;i<data.length;i++)d[i]=data[i]/32767;return b}
+async function arLoadAudio(){for(const t of ar.tracks)if(t.type=='audio')for(const c of t.clips)if(!arBufs.has(c.audio))try{const x=await arDbDo('readonly',s=>s.get(c.audio));if(x)arBufs.set(c.audio,arToBuf(x.sr,x.data));else arMsg.textContent='Файл записи не найден в памяти браузера.'}catch(e){arMsg.textContent='Не удалось прочитать запись.'}}
+function arAudioDel(id){arBufs.delete(id);arDbDo('readwrite',s=>s.delete(id)).catch(()=>{})}
+const arSession=v=>{try{if(navigator.audioSession)navigator.audioSession.type=v}catch(e){}};
+function arCloseCtx(){try{dx&&dx.state!='closed'&&dx.close()}catch(e){}dx=null;dopen=[]}
+async function arRecord(){if(arRec){arStop();return}if(arRecBusy)return;if(ar.tracks.length>=12){arMsg.textContent='Не больше 12 дорожек.';return}
+arStop();bkStop();dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}loud();arRecBusy=true;let stream;
+try{arSession('play-and-record');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+await arLoadAudio();if(document.hidden||arsec.hidden)throw new Error('left');
+arCloseCtx();dctx();await dx.resume();
+const src=dx.createMediaStreamSource(stream),sp=dx.createScriptProcessor(2048,1,1),mute=dx.createGain(),beat=60/ar.bpm,t=dx.currentTime+.15;
+mute.gain.value=0;src.connect(sp);sp.connect(mute).connect(dx.destination);
+for(let i=0;i<4;i++)bkOsc(dout,'sine',i?900:1400,t+i*beat,.06,.6,.3);
+arFrom=Math.floor(arFrom/ARBAR)*ARBAR;if(arFrom>=64*ARBAR)arFrom=0;
+const r=arRec={stream,src,sp,mute,t0:t+4*beat,start:arFrom/ARBAR,chunks:[],first:null,sr:dx.sampleRate};
+sp.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);if(r.first===null)r.first=dx.currentTime-d.length/r.sr;r.chunks.push(d.slice());if(r.chunks.length*d.length>r.sr*300)arStop()};
+arRecB.setAttribute('aria-pressed',true);arStart();arMsg.textContent='Отсчёт: 4 удара…';setTimeout(()=>{if(arRec===r)arMsg.textContent='Идёт запись'},(r.t0-dx.currentTime)*1000)}
+catch(e){stream&&stream.getTracks().forEach(x=>x.stop());arSession('playback');if(e.message!='left')arMsg.textContent='Нет доступа к микрофону.'}
+arRecBusy=false}
+function arRecEnd(){const r=arRec;arRec=null;r.sp.onaudioprocess=null;const lag=(dx&&(dx.outputLatency||0)+(dx.baseLatency||0))||0;
+r.stream.getTracks().forEach(x=>x.stop());for(const x of[r.src,r.sp,r.mute])x.disconnect();arRecB.setAttribute('aria-pressed',false);arSession('playback');arCloseCtx();arMsg.textContent='';
+const all=new Float32Array(r.chunks.reduce((n,c)=>n+c.length,0));let o=0;for(const c of r.chunks){all.set(c,o);o+=c.length}
+// отрезаем отсчёт и задержку вывода звука
+const data=all.subarray(Math.max(0,Math.round((r.t0+lag-(r.first??r.t0))*r.sr)));
+if(data.length<r.sr*.3){arMsg.textContent='Запись остановлена до того, как что-то записалось.';return}
+let peak=0;for(const v of data)peak=Math.max(peak,Math.abs(v));
+// тихую запись с телефона подтягиваем по громкости
+const k=peak>.005?Math.min(8,.8/peak):1,pcm=new Int16Array(data.length);for(let i=0;i<data.length;i++)pcm[i]=Math.max(-1,Math.min(1,data[i]*k))*32767;
+const n=90,step=Math.floor(data.length/n),peaks=Array.from({length:n},(_,i)=>{let p=0;for(let j=i*step;j<(i+1)*step;j++)p=Math.max(p,Math.abs(pcm[j]));return Math.round(p/327.67)});
+const id=newId(),clip={id:newId(),start:r.start,len:1,notes:[],audio:id,dur:data.length/r.sr,peaks};
+arBufs.set(id,arToBuf(r.sr,pcm));
+ar.tracks.push({id:newId(),type:'audio',v:100,pan:0,rv:0,m:false,clips:[clip]});ar.sel=ar.tracks.length-1;ar.clip=clip.id;arNote=null;arChange();
+navigator.storage?.persist?.();arDbDo('readwrite',s=>s.put({sr:r.sr,data:pcm},id)).catch(()=>{arMsg.textContent='Запись не сохранилась: нет места в памяти браузера. Она пропадёт после закрытия.'});
+if(peak<=.005)arMsg.textContent='Микрофон ничего не услышал.'}
+arRecB.onclick=arRecord;
+// --- выгрузка: та же сборка звука, что при игре, но в файл ---
+function arWav(buf){const n=buf.length,ch=[0,1].map(i=>buf.getChannelData(Math.min(i,buf.numberOfChannels-1))),b=new ArrayBuffer(44+n*4),v=new DataView(b),str=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))};
+str(0,'RIFF');v.setUint32(4,36+n*4,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*4,true);
+let o=44;for(let i=0;i<n;i++)for(let c=0;c<2;c++){v.setInt16(o,Math.max(-1,Math.min(1,ch[c][i]))*32767,true);o+=2}return b}
+async function arRender_(micOnly){const tick=60/ar.bpm/ARQ,total=arLast()*ARBAR,rate=44100;
+const off=new OfflineAudioContext(2,Math.ceil((total*tick+2)*rate),rate),keep=[dx,dout,dRv,dopen];
+// на время сборки звук идёт в файл; всё до startRendering синхронно
+try{dx=off;dout=dMaster(off);dRv=null;
+for(const t of ar.tracks){if(micOnly?t.type!='audio'||t.m:!arHeard(t))continue;const ch=arChain();arSet(ch,t,true);
+if(t.type=='audio'){for(const c of t.clips){const b=arBufs.get(c.audio);if(b)arPlayAudio(ch.g,b,c,c.start*arBarSec(),0)}continue}
+const ev=t.clips.flatMap(c=>c.notes.filter(n=>n.t<c.len*ARBAR).map(n=>({n,c,at:c.start*ARBAR+n.t}))).sort((a,b)=>a.at-b.at);
+for(const{n,c,at}of ev)arPlayNote(t.type,ch,n,at*tick,Math.min(n.l||ar.snap,c.len*ARBAR-n.t,total-at)*tick*.97)}}
+finally{[dx,dout,dRv,dopen]=keep}
+return off.startRendering()}
+let arFile=null,arExpBusy=false;
+async function arExport(micOnly){if(arExpBusy)return;if(!arLast()){arMsg.textContent='Пока нечего выгружать: на поле нет блоков.';return}
+arExpBusy=true;arStop();arExpOut.hidden=true;arMsg.textContent='Собираю файл…';
+try{await arLoadAudio();await Promise.all([bsLoad(bsSet),pnLoaded]);const buf=await arRender_(micOnly);
+arFile=new File([arWav(buf)],micOnly?'Запись с микрофона.wav':'Аранжировка.wav',{type:'audio/wav'});arExpSave.textContent='Сохранить «'+arFile.name+'»';arExpOut.hidden=false;arMsg.textContent='Файл готов.'}
+catch(e){arMsg.textContent='Не получилось собрать файл.'}arExpBusy=false}
+arExp.onclick=()=>arExport(false);arExpMic.onclick=()=>arExport(true);
+// на телефоне открываем «Поделиться» (там есть «Сохранить в Файлы»), на компьютере просто скачиваем
+arExpSave.onclick=async()=>{if(!arFile)return;if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[arFile]}))try{await navigator.share({files:[arFile]});return}catch(e){if(e.name=='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(arFile);a.download=arFile.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)arStop()});
 // --- управление ---
-arTempo.oninput=()=>{ar.bpm=+arTempo.value;arBpm.textContent=ar.bpm;arSave()};
-arBars.innerHTML=Array.from({length:64},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
-arBars.onchange=()=>{ar.bars=+arBars.value;arFrom=0;if(arAt>=arEnd())arAt=0;if(arClip()&&arClip().start>=ar.bars)ar.clip=null;arChange()};
+arTempo.oninput=()=>{ar.bpm=+arTempo.value;arBpm.textContent=ar.bpm;arFieldDraw();arSave()};
+arClick.onclick=()=>{ar.click=!ar.click;arClick.setAttribute('aria-pressed',ar.click);arSave()};
 arSnap.onchange=()=>{ar.snap=+arSnap.value;arSave();arRollDraw()};
 arLen.onchange=()=>{ar.len=+arLen.value;arSave()};
-arLoop.onchange=()=>{ar.loop=arLoop.checked;arSave()};
-function arAddTrack(type){if(ar.tracks.length>=12){arMsg.textContent='Не больше 12 дорожек.';arFieldDraw();return}arMark();ar.tracks.push({id:newId(),type,v:80,pan:0,rv:0,m:false,clips:[]});ar.sel=ar.tracks.length-1;ar.clip=null;arLevels();arChange()}
+arLoop.onclick=()=>{ar.loop=!ar.loop;arLoop.setAttribute('aria-pressed',ar.loop);arSave()};
+function arAddTrack(type){if(ar.tracks.length>=12){arMsg.textContent='Не больше 12 дорожек.';arFieldDraw();return}ar.tracks.push({id:newId(),type,v:80,pan:0,rv:0,m:false,clips:[]});ar.sel=ar.tracks.length-1;ar.clip=null;arLevels();arChange()}
 function arPickTrack(i){if(ar.sel!=i){ar.sel=i;ar.clip=null;arNote=null}}
 // поле: пустой такт добавляет блок, блок открывается в пианоролле
 arField.onclick=e=>{const b=e.target.closest('button'),lane=e.target.closest('.arfl');
 if(arSized){arSized=false;return}
-if(b&&b.dataset.cut){arCutClip.onclick();return}
+if(b&&b.dataset.cut){arDelClip();return}
 if(b&&b.classList.contains('arclip')){arPickTrack(+b.dataset.i);ar.clip=b.dataset.c;arNote=null;arChange();arCenter();return}
 if(b&&(b.classList.contains('arplus')||b.dataset.add!==undefined)){arPick=b.classList.contains('arplus');if(b.dataset.add)arAddTrack(b.dataset.add);else arFieldDraw();return}
 if(b){const i=+(b.dataset.i??b.dataset.s??b.dataset.m),t=ar.tracks[i];
@@ -1430,51 +1660,71 @@ if(b.dataset.s!==undefined){if(arSolo[t.id])delete arSolo[t.id];else arSolo[t.id
 arLevels();arSave();arFieldDraw();arMixSync();return}
 if(!lane)return;const bar=Math.floor((e.clientX-lane.getBoundingClientRect().left)/ARW);
 // верхняя линейка ставит начало воспроизведения
-if(lane.classList.contains('arnum')){arFrom=Math.max(0,Math.min(ar.bars-1,bar))*ARBAR;if(arT){arStop();arStart()}else{arLineSet(arFrom);arHeadSet(arFrom)}return}
-const t=ar.tracks[+lane.dataset.i];if(bar<0||bar>=ar.bars||!arRoom(t,bar))return;arMark();arPickTrack(+lane.dataset.i);const c=arAddClip(t,bar);ar.clip=c.id;arNote=null;arChange();arCenter()};
-arMix.oninput=e=>{const x=e.target,t=ar.tracks[+x.closest('.ch').dataset.i];t[x.classList.contains('pan')?'pan':x.classList.contains('rev')?'rv':'v']=+x.value;arMixSync();arLevels();arSave()};
-arMix.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.ch').dataset.i,t=ar.tracks[i];
+if(lane.classList.contains('arnum')){arFrom=Math.max(0,Math.min(arEnd()/ARBAR-1,bar))*ARBAR;if(arT){arStop();arStart()}else{arLineSet(arFrom);arHeadSet(arFrom)}return}
+const t=ar.tracks[+lane.dataset.i];if(t.type=='audio'||bar<0||bar>=ar.bars||!arRoom(t,bar))return;arPickTrack(+lane.dataset.i);const c=arAddClip(t,bar);ar.clip=c.id;arNote=null;arChange();arCenter()};
+arMix.oninput=e=>{const x=e.target,el=x.closest('.ch'),t=ar.tracks[+el.dataset.i],d=el.dataset.d,k=x.classList.contains('pan')?'pan':x.classList.contains('rev')?'rv':'v';
+if(d)arDSet(t,d,k,+x.value);else t[k]=+x.value;arMixSync();arLevels();arSave()};
+arMix.onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=b.closest('.ch'),i=+el.dataset.i,t=ar.tracks[i],d=el.dataset.d;
+if(b.classList.contains('eqb')){const same=arEqFor&&arEqFor.t==t.id&&arEqFor.d==(d||'');arEqFor=same?null:{t:t.id,d:d||''};arEqDraw();arMixSync();return}
 if(b.classList.contains('chn')){arPickTrack(i);arChange();return}
-if(b.dataset.solo){if(arSolo[t.id])delete arSolo[t.id];else arSolo[t.id]=1}else if(b.dataset.mute)t.m=!t.m;else t[b.classList.contains('revv')?'rv':'pan']=0;
+if(b.classList.contains('arexp')){if(arOpen[t.id])delete arOpen[t.id];else arOpen[t.id]=1;arTrackDraw();if(arT&&!arVuRaf)arVuRaf=requestAnimationFrame(arVu);return}
+if(b.dataset.solo){const m=d?arSoloD:arSolo,k=d?t.id+':'+d:t.id;if(m[k])delete m[k];else m[k]=1}
+else if(b.dataset.mute){if(d)arDSet(t,d,'m',!arDC(t,d).m);else t.m=!t.m}
+else{const k=b.classList.contains('revv')?'rv':'pan';if(d)arDSet(t,d,k,0);else t[k]=0}
 arLevels();arSave();arFieldDraw();arMixSync()};
-arDel.onclick=()=>{if(!confirm('Удалить дорожку «'+arName(arTr(),ar.sel)+'»?'))return;arMark();delete arSolo[arTr().id];ar.tracks.splice(ar.sel,1);ar.sel=Math.max(0,ar.sel-1);ar.clip=null;arLevels();arChange()};
+arDel.onclick=()=>{if(!confirm('Удалить дорожку «'+arName(arTr(),ar.sel)+'»?'))return;arDropTrack()};
 // тянем за правый край: блок удлиняется или укорачивается, поле при нужде растёт
 let arSize=null,arSized=false;
-arField.onpointerdown=e=>{arSized=false;const grip=e.target.closest('.argrip');if(!grip||arSize)return;const el=grip.closest('.arclip'),t=ar.tracks[+el.dataset.i],c=t.clips.find(x=>x.id==el.dataset.c);
+arField.onpointerdown=e=>{arSized=false;const grip=e.target.closest('.argrip');if(!grip){arHoldStart(e);return}if(arSize||arHold)return;const el=grip.closest('.arclip'),t=ar.tracks[+el.dataset.i],c=t.clips.find(x=>x.id==el.dataset.c);
 let max=64-c.start;for(const x of t.clips)if(x.start>c.start)max=Math.min(max,x.start-c.start);
 arSize={id:e.pointerId,i:+el.dataset.i,t,c,el,max,len:c.len,old:c.len,src:c.notes,bars:ar.bars,x0:e.clientX,x:e.clientX,live:false,at:0,raf:0,dx:el.getBoundingClientRect().right-e.clientX}};
-function arSizeSet(len){const d=arSize;len=Math.max(1,Math.min(d.max,len));if(len==d.len)return;d.len=len;arStretch(d.c,d.src,d.old,len);
-const bars=Math.max(d.bars,d.c.start+len);if(bars!=ar.bars){ar.bars=bars;arBars.value=bars;const w=bars*ARW;
+function arWidth(bars){if(bars==ar.bars)return;ar.bars=bars;const w=bars*ARW;
 arField.querySelectorAll('.arfl').forEach(l=>l.style.width=w+'px');arField.querySelector('.arfadd').style.width=88+w+'px';
 arField.querySelector('.arnum').innerHTML=Array.from({length:bars},(_,i)=>`<span style="left:${i*ARW}px">${i+1}</span>`).join('')}
+function arSizeSet(len){const d=arSize;len=Math.max(1,Math.min(d.max,len));if(len==d.len)return;d.len=len;arStretch(d.c,d.src,d.old,len);
+arWidth(Math.max(d.bars,arFit()));
 d.el.style.width=len*ARW-2+'px';d.el.querySelector('svg').outerHTML=arMarks(d.t,d.c,len);
-const cut=arField.querySelector('.arcut');if(cut&&d.c.id==ar.clip)cut.textContent='Удалить '+arBarsText(d.c)}
+const cut=arField.querySelector('.arcut');if(cut&&d.c.id==ar.clip)cut.textContent=arCutText()}
 // у краёв поля длина меняется по такту, и поле прокручивается следом
 function arSizeTick(now){const d=arSize;if(!d)return;const r=arField.getBoundingClientRect(),dir=d.x>r.right-24?1:d.x<r.left+88+16?-1:0;
 if(dir){if(now-d.at>220){d.at=now;arSizeSet(d.len+dir);const edge=(d.c.start+d.len)*ARW+88-arField.scrollLeft;
 if(edge>arField.clientWidth-8)arField.scrollLeft+=edge-arField.clientWidth+8;else if(edge<88+24)arField.scrollLeft-=88+24-edge}}
 else{const lane=d.el.parentElement.getBoundingClientRect();arSizeSet(Math.round((d.x+d.dx-lane.left-d.c.start*ARW)/ARW))}
 d.raf=requestAnimationFrame(arSizeTick)}
-arField.onpointermove=e=>{const d=arSize;if(!d||e.pointerId!=d.id)return;d.x=e.clientX;if(d.live||Math.abs(d.x-d.x0)<6)return;
-d.live=true;arMark();arPickTrack(d.i);ar.clip=d.c.id;arNote=null;arField.setPointerCapture(d.id);
+arField.onpointermove=e=>{arHoldMove(e);const d=arSize;if(!d||e.pointerId!=d.id)return;d.x=e.clientX;if(d.live||Math.abs(d.x-d.x0)<6)return;
+d.live=true;arPickTrack(d.i);ar.clip=d.c.id;arNote=null;arField.setPointerCapture(d.id);
 arField.querySelectorAll('.arclip').forEach(x=>x.classList.toggle('cur',x===d.el));d.raf=requestAnimationFrame(arSizeTick)};
-const arSizeEnd=e=>{const d=arSize;if(!d||e.pointerId!=d.id)return;arSize=null;cancelAnimationFrame(d.raf);if(!d.live)return;
-// ничего не изменилось: не оставляем пустой шаг отмены
-if(d.len==d.old){d.c.notes=d.src;arUndo.pop()}
+const arSizeEnd=e=>{arHoldEnd(e);const d=arSize;if(!d||e.pointerId!=d.id)return;arSize=null;cancelAnimationFrame(d.raf);if(!d.live)return;
+if(d.len==d.old)d.c.notes=d.src;
 arSized=true;setTimeout(()=>arSized=false,350);arChange()};
 arField.onpointerup=arSizeEnd;arField.onpointercancel=arSizeEnd;
+// подержать блок и тянуть: переезжает по своей дорожке, не наезжая на соседей
+function arHoldStart(e){const el=e.target.closest('.arclip');if(!el||arHold||arSize||e.button>0)return;const t=ar.tracks[+el.dataset.i],c=t.clips.find(x=>x.id==el.dataset.c);
+const h=arHold={id:e.pointerId,i:+el.dataset.i,t,c,el,x0:e.clientX,y0:e.clientY,x:e.clientX,dx:e.clientX-el.getBoundingClientRect().left,live:false,at:0,raf:0,bars:ar.bars};
+h.timer=setTimeout(()=>{h.live=true;arPickTrack(h.i);ar.clip=c.id;arNote=null;arField.querySelectorAll('.arclip').forEach(x=>x.classList.toggle('cur',x===el));el.classList.add('lift');
+try{arField.setPointerCapture(h.id)}catch(x){}navigator.vibrate?.(15);h.raf=requestAnimationFrame(arHoldTick)},350)}
+// палец поехал раньше времени: это прокрутка поля
+function arHoldMove(e){const h=arHold;if(!h||e.pointerId!=h.id)return;h.x=e.clientX;if(!h.live&&Math.hypot(e.clientX-h.x0,e.clientY-h.y0)>8){clearTimeout(h.timer);arHold=null}}
+function arHoldTick(now){const h=arHold;if(!h)return;const r=arField.getBoundingClientRect(),dir=h.x>r.right-24?1:h.x<r.left+88+16?-1:0;
+if(dir&&now-h.at>60){h.at=now;arField.scrollLeft+=dir*10}
+const au=h.t.type=='audio',lane=h.el.parentElement.getBoundingClientRect(),raw=(h.x-h.dx-lane.left)/ARW,start=Math.max(0,Math.min(Math.max(0,64-h.c.len),au?raw:Math.round(raw)));
+if(start!=h.c.start&&(au||arFree(h.t,start,h.c.len,h.c))){h.c.start=start;arWidth(Math.max(h.bars,arFit()));h.el.style.left=start*ARW+1+'px';
+const cut=arField.querySelector('.arcut');if(cut)cut.textContent=arCutText()}
+h.raf=requestAnimationFrame(arHoldTick)}
+function arHoldEnd(e){const h=arHold;if(!h||e.pointerId!=h.id)return;arHold=null;clearTimeout(h.timer);cancelAnimationFrame(h.raf);if(!h.live)return;
+arSized=true;setTimeout(()=>arSized=false,350);arChange()}
+arField.addEventListener('touchmove',e=>{if(arHold&&arHold.live)e.preventDefault()},{passive:false});
 // действия с блоком
-function arClipDo(fn){const t=arTr(),c=arClip();if(!c)return;arMark();fn(t,c);arChange()}
+function arClipDo(fn){const t=arTr(),c=arClip();if(!c)return;fn(t,c);arChange()}
 arClipLen.onchange=()=>arClipDo((t,c)=>arStretch(c,c.notes,c.len,Math.min(+arClipLen.value,arRoom(t,c.start,c))));
-arLeft.onclick=()=>arClipDo((t,c)=>{if(arFree(t,c.start-1,c.len,c))c.start--});
-arRight.onclick=()=>arClipDo((t,c)=>{if(arFree(t,c.start+1,c.len,c))c.start++});
-arDup.onclick=()=>arClipDo((t,c)=>{if(!arFree(t,c.start+c.len,c.len,c))return;const d={id:newId(),start:c.start+c.len,len:c.len,notes:arCopy(c)};t.clips.push(d);ar.clip=d.id;arNote=null});
-arCutClip.onclick=()=>arClipDo((t,c)=>{t.clips=t.clips.filter(x=>x!==c);ar.clip=null;arNote=null});
+function arAudioDrop(id){if(!ar.tracks.some(t=>t.clips.some(c=>c.audio==id)))arAudioDel(id)}
+function arDelClip(){const t=arTr(),c=arClip();if(!c)return;const au=t.type=='audio';
+if((au||c.notes.length)&&!confirm(au?'Удалить этот фрагмент записи? Вернуть его будет нельзя.':'Удалить '+arBarsText(c)+' вместе с нотами?'))return;
+if(au&&t.clips.length<2){arDropTrack();return}arClipDo(t=>{t.clips=t.clips.filter(x=>x!==c);ar.clip=null;arNote=null});if(au)arAudioDrop(c.audio)}
+function arDropTrack(){const t=arTr();delete arSolo[t.id];ar.tracks.splice(ar.sel,1);ar.sel=Math.max(0,ar.sel-1);ar.clip=null;arLevels();arChange();if(t.type=='audio')t.clips.forEach(c=>arAudioDrop(c.audio))}
 arClear.onclick=()=>{if(!arClip().notes.length||!confirm('Стереть все ноты этого блока?'))return;arClipDo((t,c)=>{c.notes=[];arNote=null})};
-arBack.onclick=()=>{const x=arUndo.pop();if(!x)return;const now=ar.tracks;ar.tracks=JSON.parse(x);
-for(const t of ar.tracks){const c=now.find(y=>y.id==t.id);if(c)Object.assign(t,{v:c.v,pan:c.pan,rv:c.rv,m:c.m})}ar.sel=Math.max(0,Math.min(ar.sel,ar.tracks.length-1));arNote=null;arLevels();arChange()};
-// настройки ноты: одно движение ползунка — один шаг отмены
-for(const[el,key]of[[arNv,'g'],[arNp,'pn'],[arNr,'rv']]){let fresh=true;el.oninput=()=>{if(fresh){arMark();arBack.disabled=false;fresh=false}arNoteSet(key,+el.value)};el.onchange=()=>{fresh=true;arFieldDraw();arPreview(arNote)}}
+// настройки ноты
+for(const[el,key]of[[arNv,'g'],[arNp,'pn'],[arNr,'rv']]){el.oninput=()=>{arNoteSet(key,+el.value)};el.onchange=()=>{arFieldDraw();arPreview(arNote)}}
 arAll.onclick=()=>{const n=arNote;if(!n)return;arClipDo((t,c)=>{for(const m of c.notes)Object.assign(m,{g:n.g??100,pn:n.pn||0,rv:n.rv||0})})};
 arNDel.onclick=()=>{const n=arNote;if(n)arClipDo((t,c)=>{c.notes=c.notes.filter(m=>m!==n);arNote=null})};
 arDbr.onclick=e=>{const b=e.target.closest('button');if(!b)return;arBrush=+b.dataset.v;arDbr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
@@ -1482,23 +1732,23 @@ arKeys.onclick=e=>{const b=e.target.closest('button');if(b)arPreview({p:arTr().t
 arRuler.onclick=e=>{const x=e.clientX-arRuler.getBoundingClientRect().left;arFrom=Math.max(0,Math.min(arEnd()-ARQ,arClip().start*ARBAR+Math.floor(x/arPx()/ARQ)*ARQ));if(arT){arStop();arStart()}else{arHeadSet(arFrom);arLineSet(arFrom)}};
 // пустое место — новая нота; нота — выбрать, повторное нажатие убирает; ноту можно тащить, за правый край растягивать
 arGrid.onclick=e=>{const el=e.target.closest('.arn'),t=arTr(),c=arClip();if(arMoved){arMoved=false;return}
-if(el){const n=c.notes[+el.dataset.n];if(n===arNote){arMark();c.notes.splice(+el.dataset.n,1);arNote=null;arChange()}else{arNote=n;arRollDraw();arPreview(n)}return}
+if(el){const n=c.notes[+el.dataset.n];if(n===arNote){c.notes.splice(+el.dataset.n,1);arNote=null;arChange()}else{arNote=n;arRollDraw();arPreview(n)}return}
 const r=arGrid.getBoundingClientRect(),rows=arRows(t.type),row=rows[Math.floor((e.clientY-r.top)/+arGrid.dataset.rh)],tick=Math.floor((e.clientX-r.left)/arPx()/ar.snap)*ar.snap,end=arLenT();
-if(!row||tick<0||tick>=end)return;arMark();let n;
+if(!row||tick<0||tick>=end)return;let n;
 if(t.type=='drums'){const other={hc:'ho',ho:'hc'}[row.p];c.notes=c.notes.filter(m=>!(m.t==tick&&(m.p==row.p||m.p==other)));n={t:tick,p:row.p,v:arBrush}}
 else n={t:tick,p:row.p,l:Math.min(ar.len||ar.snap,end-tick)};
 c.notes.push(n);arNote=n;arPreview(n);arChange()};
 arGrid.onpointerdown=e=>{arMoved=false;const el=e.target.closest('.arn');if(!el)return;const n=arClip().notes[+el.dataset.n],r=el.getBoundingClientRect();
 arDrag={id:e.pointerId,el,n,x:e.clientX,y:e.clientY,t:n.t,p:n.p,l:n.l,size:arTr().type!='drums'&&e.clientX>r.right-Math.min(16,r.width*.4),live:false};el.setPointerCapture(e.pointerId)};
 arGrid.onpointermove=e=>{const d=arDrag;if(!d||e.pointerId!=d.id)return;const dx_=e.clientX-d.x,dy=e.clientY-d.y;
-if(!d.live){if(Math.hypot(dx_,dy)<7)return;d.live=true;arMark()}
+if(!d.live){if(Math.hypot(dx_,dy)<7)return;d.live=true;}
 const px=arPx(),step=Math.round(dx_/px/ar.snap)*ar.snap,rows=arRows(arTr().type),rh=+arGrid.dataset.rh,end=arLenT();
 if(d.size){d.n.l=Math.max(ar.snap,Math.min(d.l+step,end-d.n.t));d.el.style.width=d.n.l*px-1+'px'}
 else{d.n.t=Math.max(0,Math.min(d.t+step,end-ar.snap));const y0=rows.findIndex(r=>r.p===d.p),y=Math.max(0,Math.min(rows.length-1,y0+Math.round(dy/rh)));
 if(rows[y].p!==d.n.p){d.n.p=rows[y].p;arPreview(d.n)}d.el.style.left=d.n.t*px+'px';d.el.style.top=y*rh+1+'px'}};
 const arDrop=e=>{const d=arDrag;if(!d||e.pointerId!=d.id)return;arDrag=null;if(d.live){arMoved=true;arNote=d.n;arChange();setTimeout(()=>arMoved=false,350)}};
 arGrid.onpointerup=arDrop;arGrid.onpointercancel=arDrop;
-mar.onclick=()=>{tab(8);[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',false));bsLoad(bsSet);arRender();arCenter()};
+mar.onclick=()=>{tab(8);[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',false));bsLoad(bsSet);arRender();arCenter();arKbScroll();arLoadAudio().then(()=>{arFieldDraw();arAudioDraw()})};
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 burger.onclick=()=>openMenu(true);shade.onclick=()=>openMenu(false);
