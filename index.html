@@ -260,6 +260,8 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #arKb.pads kbd{font:700 12px system-ui;min-width:20px;padding:1px 5px;border:1px solid var(--line);border-radius:5px;color:var(--dim)}
 #arKb.pads button.down{filter:none;background:var(--prim);color:var(--onprim)}#arKb.pads button.down kbd{color:var(--onprim)}
 #arTakeMsg:empty{display:none}
+#arKb button.play,#arKb button.play.on{background:#e0a92e!important;color:#17222e!important}#arKb.pads button.play kbd{color:#17222e}
+#arKb.neck g.play{opacity:1}#arKb.neck g.play .dot{fill:#e0a92e;stroke:var(--ink);stroke-width:3}#arKb.neck g.play text{fill:#17222e}
 .arsg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;text-align:left;margin-top:4px}.arsg label{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;min-width:0;font-size:13px;color:var(--dim)}.arsg select{margin:0;min-width:0;font-size:16px}
 #arBassOpt,#arPnOpt{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0;text-align:left}#arBassOpt label,#arPnOpt label{margin:4px 0}
 #c4{margin-top:10px}
@@ -1647,13 +1649,24 @@ const src=arPlayAudio(ch.g,buf,c,arNext+Math.max(0,-x*tick),late);if(ar.loop&&!a
 for(const n of c.notes)if(n.t==x)arPlayNote(t.type,ch,n,arNext,Math.min(n.l||ar.snap,c.len*ARBAR-n.t,arRec||arTake?c.len*ARBAR:arEnd()-arAt)*tick*.97)}}
 arNext+=tick;arAt++}}
 function arMove(){if(!arT){arRaf=0;return}const pos=arPos();arHeadSet(pos);arLineSet(pos);
+const rec=arRec||arTake;arLit(rec&&dx.currentTime<rec.t0?-1:pos);
 // поле и пианоролл догоняют воспроизведение
 const fx=pos/ARBAR*ARW-arField.scrollLeft;if(fx>arField.clientWidth-100||fx<0)arField.scrollLeft=Math.max(0,pos/ARBAR*ARW-8);
 const c=arClip();if(c&&!arDrag){const local=pos-c.start*ARBAR;if(local>=0&&local<c.len*ARBAR){const x=local*arPx()-arRoll.scrollLeft;if(x>arRoll.clientWidth-68||x<0)arRoll.scrollLeft=Math.max(0,local*arPx()-8)}}
 arRaf=requestAnimationFrame(arMove)}
+// звучащие сейчас ноты выбранной дорожки горят на её клавишах, грифе или кнопках
+function arLit(pos){const t=arPlayTr(),els=new Set();
+if(pos>=0&&t&&t.type!='audio'&&arHeard(t))for(const c of t.clips){const x=pos-c.start*ARBAR;if(x<0||x>=c.len*ARBAR)continue;
+for(const n of c.notes){const l=t.type=='drums'?4:Math.max(2,(n.l||ar.snap)-1);if(n.t>x||x>=n.t+l||t.type=='drums'&&!arDHeard(t,n.p))continue;
+// на грифе берём первое место ноты, то есть ближнее к порожку
+const el=arKb.querySelector(t.type=='bass'?`[data-m="${n.p}"]`:`[data-k="${n.p}"]`);if(el)els.add(el)}}
+arKb.querySelectorAll('.play').forEach(el=>{if(!els.has(el))el.classList.remove('play')});
+for(const el of els){if(el.classList.contains('play'))continue;el.classList.add('play');
+// клавиша или лад за краем: прокручиваем к ним, если пальцем сейчас ничего не держат
+if(t.type!='drums'&&!arKeyDown.size){const r=el.getBoundingClientRect(),v=arKb.getBoundingClientRect();if(r.left<v.left||r.right>v.right)arKb.scrollLeft+=r.left+r.width/2-v.left-v.width/2}}}
 function arStart(){bkStop();dstop();if(mt){clearInterval(mt);mt=null;play.textContent='Старт';setup()}if(!arRec){loud();dctx()}arG={};arLevels();arClickG=dx.createGain();arClickG.connect(dout);
 arAt=arRec||arTake||arFrom<arEnd()?arFrom:0;arNext=arRec?arRec.t0:arTake?arTake.t0:dx.currentTime+.08;arT=setInterval(arPlan,25);arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';arPlay.setAttribute('aria-label','Стоп');if(!arVuRaf)arVuRaf=requestAnimationFrame(arVu);arPlan();arRaf=requestAnimationFrame(arMove)}
-function arStop(){if(!arT)return;clearInterval(arT);arT=null;cancelAnimationFrame(arRaf);arRaf=0;if(arG){Object.values(arG).forEach(arCut);arG=null}if(arClickG){arClickG.disconnect();arClickG=null}arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';arPlay.setAttribute('aria-label','Играть');arHeadSet(arFrom);arLineSet(arFrom);if(arRec)arRecEnd();if(arTake)arTakeEnd()}
+function arStop(){if(!arT)return;clearInterval(arT);arT=null;cancelAnimationFrame(arRaf);arRaf=0;if(arG){Object.values(arG).forEach(arCut);arG=null}if(arClickG){arClickG.disconnect();arClickG=null}arPlay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';arPlay.setAttribute('aria-label','Играть');arHeadSet(arFrom);arLineSet(arFrom);arLit(-1);if(arRec)arRecEnd();if(arTake)arTakeEnd()}
 arPlay.onclick=()=>arT?arStop():arStart();
 // --- запись с микрофона: 4 удара метронома, дальше пишем поверх звучащей аранжировки ---
 let arRec=null,arRecBusy=false;const arBufs=new Map();
