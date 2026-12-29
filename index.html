@@ -159,7 +159,7 @@ label{display:inline-flex;align-items:center;margin:8px 14px 0 0;cursor:pointer;
 #dots{margin:8px 0 2px;gap:6px}#dots i{width:12px;height:12px}
 .dline{display:flex;gap:6px;align-items:center;margin:6px 0}.dline button{padding:9px 6px;min-width:0}
 .dplayline{background:var(--card);border-radius:12px;padding:4px}
-#dplay{flex:0 0 108px}#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
+#dtempo{flex:1;min-width:0;accent-color:var(--prim)}#dbpm{width:2.6em;text-align:right;color:var(--prim);font:700 20px Georgia,serif}
 #dbr button{font-size:14px}#dsave1{flex:2;font-size:14px}#dcopy,#dnew{font-size:14px}
 #dname{width:100%;font:700 18px Georgia,serif;color:var(--prim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 input[type=text]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
@@ -261,11 +261,17 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #arKb.pads button.down{filter:none;background:var(--prim);color:var(--onprim)}#arKb.pads button.down kbd{color:var(--onprim)}
 #arTakeMsg:empty{display:none}
 .wsrc,#arBpm,.mrow #bpm{display:none!important}
-.wheel{position:relative;flex:none;width:72px;height:96px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none;cursor:ns-resize;border-radius:10px;border:1px solid var(--line);background:linear-gradient(transparent 32px,var(--min) 32px 64px,transparent 64px);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wheel{position:relative;flex:none;box-sizing:border-box;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none;cursor:ns-resize;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .wheel::-webkit-scrollbar{display:none}.wheel.drag{scroll-snap-type:none}
-.wheel i{display:block;height:32px;line-height:32px;text-align:center;font:600 17px/32px Georgia,serif;font-style:normal;color:var(--dim);scroll-snap-align:center}
-.wheel i:first-child{margin-top:32px}.wheel i:last-child{margin-bottom:32px}.wheel i.cur{font-size:24px;color:var(--prim)}
-#arsec .artr .wheel{margin-left:auto}.mrow .wheel{margin:0 auto}
+.wheel i{display:block;text-align:center;font-family:Georgia,serif;font-style:normal;font-weight:600;color:var(--dim);scroll-snap-align:center}.wheel i.cur{color:var(--prim)}
+/* широкий барабан: три числа, во всю ширину карточки */
+.wheel.wide{width:100%;height:98px;background:linear-gradient(transparent 32px,var(--min) 32px 64px,transparent 64px),var(--card)}
+.wheel.wide i{height:32px;line-height:32px;font-size:19px}.wheel.wide i:first-child{margin-top:32px}.wheel.wide i:last-child{margin-bottom:32px}.wheel.wide i.cur{font-size:28px}
+/* узкий барабан в ряду значков: ровно по высоте кнопок, видно одно число по центру, стрелки показывают, что его листают */
+.wheel.mini{box-shadow:var(--sh);width:56px;height:44px;padding-right:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='22'%3E%3Cpath d='M1 5l3-3 3 3M1 17l3 3 3-3' fill='none' stroke='%237d93a6' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat,var(--card)}
+.wheel.mini i{height:24px;line-height:24px;font:700 17px/24px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:transparent}
+.wheel.mini i:first-child{margin-top:9px}.wheel.mini i:last-child{margin-bottom:9px}.wheel.mini i.cur{color:var(--prim)}
+.mrow .wheel{flex:1}#dbpm,#bkBpm,label[for=bkTempo]{display:none}.dplayline{flex-wrap:wrap}#dplay{flex:1 0 100%}
 #arKb button.play,#arKb button.play.on{background:#e0a92e!important;color:#17222e!important}#arKb.pads button.play kbd{color:#17222e}
 #arKb.neck g.play{opacity:1}#arKb.neck g.play .dot{fill:#e0a92e;stroke:var(--ink);stroke-width:3}#arKb.neck g.play text{fill:#17222e}
 .arsg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;text-align:left;margin-top:4px}.arsg label{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;min-width:0;font-size:13px;color:var(--dim)}.arsg select{margin:0;min-width:0;font-size:16px}
@@ -1884,8 +1890,8 @@ for(const t of ar.tracks)if(t.type!='audio')for(const c of t.clips)c.notes=c.not
 arFrom=Math.floor(arFrom/old)*bar;arLastTake=null;arNote=null;arKeyDraw();arChange();arCenter()}
 mar.onclick=()=>{tab(8);[ba,bten,bb,bg].forEach(x=>x.setAttribute('aria-pressed',false));bsLoad(bsSet);arRender();arCenter();arKbScroll();arLoadAudio().then(()=>{arFieldDraw();arAudioDraw()})};
 // ===== барабан темпа: листаем вверх и вниз; сам ползунок спрятан и хранит значение =====
-function wheel(inp){const H=32,min=+inp.min,max=+inp.max,proto=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
-const w=document.createElement('div');w.className='wheel';w.tabIndex=0;w.setAttribute('role','spinbutton');w.setAttribute('aria-label','Темп, ударов в минуту');w.setAttribute('aria-valuemin',min);w.setAttribute('aria-valuemax',max);
+function wheel(inp,kind){const H=kind=='mini'?24:32,min=+inp.min,max=+inp.max,proto=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+const w=document.createElement('div');w.className='wheel '+kind;w.tabIndex=0;w.setAttribute('role','spinbutton');w.setAttribute('aria-label','Темп, ударов в минуту');w.setAttribute('aria-valuemin',min);w.setAttribute('aria-valuemax',max);
 for(let v=min;v<=max;v++){const i=document.createElement('i');i.textContent=v;w.append(i)}
 // значение меняет только прокрутка самим человеком: браузер и сам прокручивает, например когда раздел появляется
 let cur=null,user=false;for(const k of['pointerdown','touchstart','wheel','keydown'])w.addEventListener(k,()=>user=true,{passive:true});
@@ -1902,10 +1908,10 @@ let drag=null,moved=false;
 w.onpointerdown=e=>{moved=false;if(e.pointerType!='mouse')return;e.preventDefault();drag={y:e.clientY,top:w.scrollTop};w.setPointerCapture(e.pointerId);w.classList.add('drag')};
 w.onpointermove=e=>{if(!drag)return;if(Math.abs(e.clientY-drag.y)>3)moved=true;w.scrollTop=drag.top+drag.y-e.clientY};
 w.onpointerup=w.onpointercancel=e=>{if(!drag)return;drag=null;w.classList.remove('drag');
-if(!moved){const r=w.getBoundingClientRect();to(+proto.get.call(inp)+Math.floor((e.clientY-r.top)/H)-1)}else to(+proto.get.call(inp))};
+if(!moved){const r=w.getBoundingClientRect();to(+proto.get.call(inp)+Math.round((e.clientY-r.top-r.height/2)/H))}else to(+proto.get.call(inp))};
 w.onclick=e=>{const i=e.target.closest('i');if(i&&!moved&&e.pointerType!='mouse')to(+i.textContent)};
 w.onkeydown=e=>{const d={ArrowUp:1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(!d)return;e.preventDefault();inp.value=+inp.value+d;inp.dispatchEvent(new Event('input'))}}
-wheel(arTempo);wheel(tempo);
+wheel(arTempo,'mini');wheel(tempo,'wide');wheel(dtempo,'wide');wheel(bkTempo,'wide');
 // ===== меню и темы =====
 const openMenu=o=>{menu.hidden=shade.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 burger.onclick=()=>openMenu(true);shade.onclick=()=>openMenu(false);
