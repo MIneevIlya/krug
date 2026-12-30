@@ -292,6 +292,7 @@ details{margin-top:8px}summary{padding:8px 10px}#rdesc{margin:6px 0}
 #arTempo{flex:1;width:0;min-width:0;margin:0}#arBpm{flex:none;min-width:3ch;text-align:right}
 #arExpMsg:empty{display:none}@media(max-width:419px){.artr{gap:4px}#arsec .artr button{flex-basis:38px;width:38px}}@media(max-width:359px){#arsec .artr button{flex-basis:34px;width:34px}#arsec #arSetup #arScaleN:not(.many){flex-wrap:nowrap;font-size:18px;gap:0}}
 #arField .arfr.on .arfn,#arField .arfr.on .arfl{background-color:var(--min)}
+@media(max-width:599px){#arsec .bkc .artr button,#arsec .bkc .artr .wheel{flex:1 1 0;width:auto;min-width:0;margin-left:0;margin-right:0}#arsec .bkc .artr .wheel.mini{padding:0;background-position:right 2px center,0 0}}@media(max-width:359px){#arsec .bkc .artr .wheel.mini i{font-size:15px}}
 #arLine{position:absolute;top:0;bottom:0;left:104px;width:2px;z-index:2;background:#d9534f;pointer-events:none}
 #arRoll{max-height:390px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .artop{position:sticky;top:0;z-index:4;display:flex;width:max-content;height:24px;background:var(--card)}.arcorner{position:sticky;left:0;z-index:5;flex:0 0 56px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -1458,10 +1459,13 @@ arEqB.oninput=e=>{const t=ar.tracks.find(x=>x.id==arEqFor.t),v=[...arEqGet(t,arE
 arEqReset.onclick=()=>{arEqSet(AREQ.map(()=>0));arEqDraw()};
 arEqClose.onclick=()=>{arEqFor=null;arEqDraw();arMixSync()};
 // индикаторы уровня
-function arVu(){let busy=false;for(const el of arMix.querySelectorAll('[data-vu]')){const[id,d]=el.dataset.vu.split(':'),ch=arG&&arG[id],a=(d?ch&&ch.sub[d]:ch)?.an;let v=0;
-if(arT&&a&&dx.state=='running'){a.getFloatTimeDomainData(vuBuf);let p=0;for(const x of vuBuf)p=Math.max(p,Math.abs(x));if(p)v=Math.max(0,Math.min(1,(20*Math.log10(p*.75)+48)/48))}
+let arVuUntil=0;
+function arVuKick(){arVuUntil=performance.now()+500;if(!arVuRaf)arVuRaf=requestAnimationFrame(arVu)}
+function arPeak(a){if(!a||a.context!=dx||dx.state!='running')return 0;a.getFloatTimeDomainData(vuBuf);let p=0;for(const x of vuBuf)p=Math.max(p,Math.abs(x));return p?Math.max(0,Math.min(1,(20*Math.log10(p*.75)+48)/48)):0}
+function arVu(){let busy=false;for(const el of arMix.querySelectorAll('[data-vu]')){const[id,d]=el.dataset.vu.split(':'),an=c=>(d?c?.sub[d]:c)?.an;let v=arT?arPeak(an(arG&&arG[id])):0;
+for(const c of[arLive,arPrev])if(c&&c.t?.id==id)v=Math.max(v,arPeak(an(c)));
 const k=el.dataset.vu;v=arLevel[k]=Math.max(v,(arLevel[k]||0)-.03);if(v>0)busy=true;el.style.clipPath=`inset(${((1-v)*100).toFixed(1)}% 0 0 0)`}
-arVuRaf=busy||arT?requestAnimationFrame(arVu):0}
+arVuRaf=busy||arT||performance.now()<arVuUntil?requestAnimationFrame(arVu):0}
 // --- запись партии: на телефоне клавиши на экране, на компьютере клавиатура ---
 const arTouch=matchMedia('(pointer:coarse)').matches;
 const arKeyDown=new Map(),arRing=new Set();let arTake=null,arLastTake=null,arKbFor='';
@@ -1476,7 +1480,7 @@ if(v.piano)for(const x of arRing)if(x.p==p)arDamp(x);
 if(t.type=='drums')arPlayNote('drums',arLive,{p,v:arBrush},now,.4);
 else{const h=v.h=dx.createGain();h.connect(arLive.g);if(!(t.type=='bass'?bsPlay(dx,h,p,now,4,.9):pnNote(dx,h,p,now,.5)))bkOsc(h,t.type=='bass'?'sawtooth':'triangle',hz(p),now,1.5,.3,.6)}
 if(arTake&&arT){const q=arTake.q,at=arHeardAt();if(at>=arFrom-Math.max(q/2,2)){v.note={t:Math.max(arFrom,arQz(at,q,Math.round)),p};if(t.type=='drums')v.note.v=arBrush;else v.note.l=Math.max(q,3);arTake.notes.push(v.note)}}
-v.els=[arKeys.querySelector(`[data-p="${p}"]`),...el?[el]:arKb.querySelectorAll(t.type=='bass'?`[data-m="${p}"]`:`[data-k="${p}"]`)].filter(x=>x);v.els.forEach(x=>x.classList.add('down'));arKeyDown.set(id,v)}
+v.els=[arKeys.querySelector(`[data-p="${p}"]`),...el?[el]:arKb.querySelectorAll(t.type=='bass'?`[data-m="${p}"]`:`[data-k="${p}"]`)].filter(x=>x);v.els.forEach(x=>x.classList.add('down'));arKeyDown.set(id,v);arVuKick()}
 // cancel: палец начал листать клавиши, такое нажатие в запись не идёт
 function arKeyOff(id,cancel){const v=arKeyDown.get(id);if(!v)return;arKeyDown.delete(id);v.els.forEach(x=>x.classList.remove('down'));
 const ped=!cancel&&v.piano&&ar.ped;
@@ -1648,7 +1652,7 @@ src.buffer=buf;g.gain.setValueAtTime(0,at);
 for(const p of[late+f,fi,c.dur-fo,end-f,end].filter(p=>p>late&&p<=end).sort((a,b)=>a-b))g.gain.linearRampToValueAtTime(p>=end?0:env(p),at+p-late);
 src.connect(g).connect(out);src.start(at,from,len);return src}
 let arPrev=null,arClickG=null;
-function arPreview(n){if(arT)return;route();dctx();if(!arPrev||arPrev.ctx!=dx)arPrev=arChain();const t=arTr();
+function arPreview(n){if(arT)return;route();dctx();arVuKick();if(!arPrev||arPrev.ctx!=dx)arPrev=arChain();const t=arTr();
 arSet(arPrev,t,true);arPlayNote(t.type,arPrev,n,dx.currentTime+.01,.4)}
 // планируем всё, что начинается в ближайшие четверть секунды; ноты берутся из дорожек прямо сейчас, поэтому правки слышны сразу
 function arPlan(){if(document.hidden)return arStop();const tick=60/ar.bpm/ARQ;while(arNext<dx.currentTime+.25){
